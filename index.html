@@ -3211,12 +3211,13 @@ if((location.hash||'').toLowerCase()==='#week')setTimeout(openWk,900);
 /* Phone: "Take the tour" sits on the right, just under the header buttons (measured without Market pulse's extra row), and stays put across tabs */
 (function(){const btn=document.getElementById('tourbtn'),hd=document.querySelector('header'),hm=document.getElementById('hmode');if(!btn||!hd)return;
 let langX=null;function place(){if(innerWidth>760){const ln=document.getElementById('lens'),lr=ln&&ln.getBoundingClientRect();btn.style.top=(lr&&lr.height)?Math.round(lr.top+(lr.height-btn.offsetHeight)/2)+'px':'';const pn=document.getElementById('panel');const pl=pn?pn.getBoundingClientRect().left:innerWidth;let rr=Math.round(innerWidth-pl+14);if(langX!=null){const w=btn.offsetWidth,lf=Math.round(langX-w/2),lnR=lr?lr.right+14:0;if(lf>=lnR&&lf+w<=pl-14)rr=innerWidth-lf-w;}btn.style.right=pn?rr+'px':'';return;}btn.style.right='';
+ const cr=document.getElementById('crumbs');if(cr&&cr.offsetParent){const crr=cr.getBoundingClientRect();let lr2=crr.left;cr.querySelectorAll('*').forEach(e=>{const r=e.getBoundingClientRect();if(r.width>0&&r.right>lr2)lr2=r.right;});const bw=btn.offsetWidth,bl=innerWidth-bw-12;if(crr.height>0&&bl>=lr2+10){btn.style.top=Math.round(crr.top+(crr.height-btn.offsetHeight)/2)+'px';return;}}
  let mb=0;hd.querySelectorAll('*').forEach(e=>{if(e===btn||btn.contains(e)||!e.offsetParent)return;const cs=getComputedStyle(e);if(cs.position==='fixed'||cs.visibility==='hidden')return;const r=e.getBoundingClientRect();if(r.height>0&&r.bottom>mb&&r.bottom<innerHeight*.6)mb=r.bottom;});
  const hmShown=hm&&hm.offsetParent&&hm.getBoundingClientRect().height>0;
  const extra=hmShown?-(hm.getBoundingClientRect().height+8):0;
  btn.style.top=Math.round((mb||134)+extra+10)+'px';}
 let t=0;const q=()=>{clearTimeout(t);t=setTimeout(place,120);};addEventListener('message',e=>{const d=e.data;if(d&&d.type==='tag-lang'&&typeof d.x==='number'&&isFinite(d.x)&&d.x>0&&d.x<20000){langX=d.x;place();}});
-addEventListener('resize',q);addEventListener('orientationchange',q);setTimeout(place,400);place();const pn=document.getElementById('panel');if(pn&&window.MutationObserver){new MutationObserver(()=>{place();setTimeout(place,650);}).observe(pn,{attributes:true,attributeFilter:['class','style']});pn.addEventListener('transitionend',place);}})();
+addEventListener('resize',q);addEventListener('orientationchange',q);setTimeout(place,400);place();const pn=document.getElementById('panel');if(pn&&window.MutationObserver){new MutationObserver(()=>{place();setTimeout(place,650);}).observe(pn,{attributes:true,attributeFilter:['class','style']});pn.addEventListener('transitionend',place);}const crn=document.getElementById('crumbs');if(crn&&window.MutationObserver){new MutationObserver(q).observe(crn,{childList:true,subtree:true,characterData:true});}})();
 </script>
 
 <script id="talent-bench">
