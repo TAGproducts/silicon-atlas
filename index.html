@@ -1979,6 +1979,142 @@ Object.assign(ALTPART,{'iphone.2':'foundry','sd8.0':'dram','sd8.2':'foundry','sd
 Object.assign(ALTPROD,{mlcc:'mlcc',probecard:'probe',hbonder:'tcbond',tomahawk:'switch'});
 })();
 
+/* ---------- AMD product library, wave 3 (Dec 9 2026): Blender models, layouts illustrative ---------- */
+(function(){
+const GC={fab:'#2b3550',mem:'#2a2c31',pkg:'#1f4434',mat:'#8c939e',design:'#33406a',equip:'#c3c8cf',power:'#3b3f47',services:'#3b3f47',research:'#3a4260'};
+const mk=(k,o,parts,cat,alt,altp)=>{if(P[k])return;o.geo3=true;o.cat=cat||'chips';o.bl={src:'models/'+k+'.json'};
+ o.parts=parts.map(([n,seg,d,sup,ex])=>({n,seg,d,sup:sup.map(([sn,s,r])=>({n:sn,s,r})),ex,geo:[bx(4,.3,4,0,0,0,GC[seg]||'#3a4260',.4,.5)]}));P[k]=o;
+ if(alt)for(const i in alt)ALTPART[k+'.'+i]=alt[i];if(altp)ALTPROD[k]=altp;};
+const T4=["TSMC","tainan","N4-class wafers"],T6=["TSMC","taichung","N6 I/O die wafers"],TFP=["TF-AMD","penang","Assembly and test"],TFS=["TF-AMD","suzhou","Assembly and test"],
+ AMDD=["AMD","austin","Design"],LIDS=[["TF-AMD","penang","Lid attach in assembly"]],SUBS=[["Ibiden","ogaki","Substrate supplier class"],["Unimicron","taoyuan","Substrate supplier class"]];
+const cpu=(lid)=>[["Heat spreader",'pkg',"Nickel-plated copper lid soldered to the dies.",LIDS,[0,lid,0]],["Solder thermal interface",'mat',"Indium-based solder carries heat from the dies to the lid.",LIDS,[0,lid-2,0]]];
+
+mk('strixpt',{n:"Ryzen AI 9 HX 370 “Strix Point”",co:"amd",at:"penang",kind:"Chip",spec:"Zen 5 + Zen 5c · 12 cores · Radeon 890M (RDNA 3.5) · XDNA 2 NPU, 50 TOPS · monolithic N4P",
+ sites:["tainan","penang","suzhou"],d:"AMD's 2024 flagship laptop processor and the chip behind many Copilot+ PCs. Unlike desktop Ryzen it is one monolithic die, packaged as a BGA soldered straight to the laptop board next to LPDDR5X memory. Die layout is illustrative."},
+ [["SoC die (TSMC N4P)",'fab',"CPU cores, RDNA 3.5 graphics and the XDNA 2 neural engine on one die.",[T4,AMDD],[0,3,0]],
+  ["Package substrate",'pkg',"Organic BGA substrate.",SUBS,[0,0,0]],
+  ["Solder balls",'pkg',"Ball-grid array soldered directly to the laptop board.",[TFP,TFS],[0,-2.2,0]],
+  ["Laptop board and LPDDR5X",'mem',"Notebook makers pair it with LPDDR5X or DDR5 from the big three memory makers.",[["Samsung Electronics","pyeongtaek","LPDDR5X"],["SK hynix","icheon","LPDDR5X"],["Micron","hiroshima","LPDDR5X"]],[0,-5,0]]],
+ 'chips',{0:'foundry',1:'substrate',2:'osat',3:'dram'},'pccpu');
+
+mk('r9800x3d',{n:"Ryzen 7 9800X3D",co:"amd",at:"penang",kind:"Chip",spec:"8 Zen 5 cores · 96 MB L3 with 2nd-gen 3D V-Cache · AM5",
+ sites:["tainan","taichung","penang","suzhou"],d:"The gaming CPU that made 3D V-Cache mainstream. A 64 MB cache die sits beneath the core die, hybrid-bonded copper to copper, so the cores touch the lid directly. The I/O die is a separate 6 nm chip. Die placement is illustrative."},
+ cpu(9).concat([["Zen 5 core die (CCD)",'fab',"Eight Zen 5 cores on TSMC N4P.",[T4,AMDD],[0,5,0]],
+  ["3D V-Cache die",'fab',"64 MB of extra L3 cache, bonded under the core die with TSMC's SoIC hybrid bonding.",[["TSMC","zhunan","SoIC hybrid bonding"]],[0,3.2,0]],
+  ["I/O die",'fab',"Memory controllers, PCIe 5.0 and integrated graphics.",[T6],[0,2.2,0]],
+  ["Package substrate",'pkg',"Organic substrate routing core, cache and I/O dies.",SUBS,[0,0,0]],
+  ["AM5 land grid",'pkg',"1,718 gold pads meet the pins in the motherboard socket.",[TFP,TFS],[0,-2.5,0]]]),
+ 'chips',{2:'foundry',3:'advpkg',5:'substrate',6:'osat'},'pccpu');
+
+mk('threadripper',{n:"Ryzen Threadripper PRO 9995WX",co:"amd",at:"penang",kind:"Chip",spec:"96 Zen 5 cores · 12 CCDs · 8-channel DDR5 · 128 PCIe 5.0 lanes · sTR5",
+ sites:["tainan","taichung","penang","suzhou"],d:"AMD's workstation flagship for simulation, rendering and AI development. Twelve 8-core dies surround one large I/O die on a wide sTR5 package. Layout is illustrative."},
+ cpu(10).concat([["Twelve Zen 5 core dies",'fab',"Eight cores each on TSMC N4P.",[T4,AMDD],[0,5,0]],
+  ["I/O die",'fab',"Eight DDR5 channels and 128 PCIe lanes.",[T6],[0,3,0]],
+  ["Package substrate",'pkg',"Large organic substrate.",SUBS,[0,0,0]],
+  ["sTR5 land grid",'pkg',"4,844 pads.",[TFP],[0,-2.5,0]]]),
+ 'chips',{2:'foundry',4:'substrate',5:'osat'},'servercpu');
+
+mk('turindense',{n:"EPYC 9965 “Turin Dense”",co:"amd",at:"penang",kind:"Chip",spec:"192 Zen 5c cores · 12 CCDs on 3 nm · 12-channel DDR5 · SP5",
+ sites:["tainan","taichung","penang","suzhou"],d:"The densest x86 server chip: 192 compact Zen 5c cores for cloud providers who need the most threads per rack. Core dies use TSMC's 3 nm process; the I/O die is 6 nm. Layout is illustrative."},
+ cpu(10).concat([["Twelve Zen 5c core dies",'fab',"Sixteen compact cores each on TSMC N3.",[["TSMC","tainan","3 nm wafers"],AMDD],[0,5,0]],
+  ["I/O die",'fab',"Twelve DDR5 channels, PCIe 5.0 and CXL.",[T6],[0,3,0]],
+  ["Package substrate",'pkg',"Large organic substrate.",SUBS,[0,0,0]],
+  ["SP5 land grid",'pkg',"6,096 pads.",[TFP,TFS],[0,-2.5,0]]]),
+ 'chips',{2:'foundry',4:'substrate',5:'osat'},'servercpu');
+
+mk('epyc4005',{n:"EPYC 4005 “Grado”",co:"amd",at:"penang",kind:"Chip",spec:"Up to 16 Zen 5 cores · AM5 · for small business and hosting servers",
+ sites:["tainan","taichung","penang"],d:"An entry server CPU that reuses the desktop AM5 package: two core dies and an I/O die. It brings EPYC features to low-cost single-socket servers. Layout is illustrative."},
+ cpu(9).concat([["Two Zen 5 core dies",'fab',"Eight cores each on TSMC N4P.",[T4,AMDD],[0,4.8,0]],
+  ["I/O die",'fab',"DDR5, PCIe 5.0.",[T6],[0,3,0]],["Package substrate",'pkg',"Organic substrate.",SUBS,[0,0,0]],["AM5 land grid",'pkg',"1,718 pads.",[TFP],[0,-2.5,0]]]),
+ 'chips',{2:'foundry',4:'substrate',5:'osat'},'servercpu');
+
+mk('mi300a',{n:"Instinct MI300A APU",co:"amd",at:"penang",kind:"Chip",spec:"24 Zen 4 cores + CDNA 3 GPU · 128 GB HBM3 · 3D-stacked chiplets",
+ sites:["tainan","taichung","zhunan","chiayi","icheon","pyeongtaek","livermore"],d:"The chip inside El Capitan, the world's fastest supercomputer at Lawrence Livermore. CPU and GPU chiplets are stacked on four I/O base dies with TSMC's SoIC hybrid bonding, then mounted with eight HBM3 stacks on a silicon interposer (CoWoS). CPU and GPU share one pool of memory. Layout is illustrative."},
+ [["Lid",'pkg',"Copper lid over the whole assembly.",[TFP],[0,11,0]],
+  ["Eight HBM3 stacks",'mem',"128 GB of shared memory.",[["SK hynix","icheon","HBM3"],["Samsung Electronics","pyeongtaek","HBM3"]],[0,7,0]],
+  ["CPU and GPU chiplets",'fab',"Three Zen 4 CPU dies and six CDNA 3 GPU dies on TSMC N5.",[["TSMC","tainan","5 nm wafers"],AMDD],[0,5.2,0]],
+  ["Four I/O base dies",'fab',"6 nm dies with the Infinity Cache and fabric; chiplets are hybrid-bonded on top.",[T6,["TSMC","zhunan","SoIC stacking"]],[0,3.6,0]],
+  ["Silicon interposer",'pkg',"CoWoS-S interposer connecting base dies and HBM.",[["TSMC","chiayi","CoWoS packaging"]],[0,1.8,0]],
+  ["Package substrate",'pkg',"Large organic substrate.",SUBS,[0,0,0]]],
+ 'chips',{1:'hbm',2:'foundry',4:'advpkg',5:'substrate'},'aiaccel');
+
+mk('elcapblade',{n:"El Capitan compute blade (HPE Cray EX255a)",co:"hpe",at:"houston",kind:"System",spec:"MI300A APUs · Slingshot interconnect · direct liquid cooling",
+ sites:["houston","livermore","penang"],d:"El Capitan at Lawrence Livermore, built by HPE with AMD MI300A APUs, has topped the TOP500 list since Nov 2024. Each liquid-cooled blade carries several APUs and Slingshot network cards. Blade layout is illustrative."},
+ [["Cold plates and coolant loop",'equip',"Direct liquid cooling of every APU.",[["HPE","houston","Cray EX cooling design"]],[0,7,0]],
+  ["MI300A APUs",'fab',"Socketed APUs with HBM3 on package.",[["AMD","austin","MI300A"],TFP],[0,4.5,0]],
+  ["Slingshot NICs",'design',"HPE's 200 Gb/s network interface.",[["HPE","houston","Slingshot"]],[5,3,0]],
+  ["Blade board",'pkg',"Node board.",[["HPE","houston","Design"]],[0,0,0]],
+  ["Blade tray",'services',"Slides into an EX liquid-cooled cabinet.",[["Lawrence Livermore National Laboratory","livermore","El Capitan operator"]],[0,-3,0]]],
+ 'dc',{1:'aiaccel'});
+
+const gpu=(k,n,spec,d,die,mem,partners,at)=>mk(k,{n,co:"amd",at:at||"taipei",kind:"Card",spec,sites:["tainan","icheon","pyeongtaek","taipei"],d},
+ [["Shroud and fans",'design',"Cooler shroud and fans.",partners,[0,9,0]],["Heat sink",'mat',"Aluminium fins on a copper base.",partners,[0,5.5,0]],
+  ["GPU",'fab',die,[T4,AMDD],[0,3,0]],["GDDR6 memory",'mem',mem,[["Samsung Electronics","pyeongtaek","GDDR6"],["SK hynix","icheon","GDDR6"]],[0,2,2]],
+  ["Circuit board",'pkg',"PCIe 5.0 card with power stages.",partners,[0,0,0]]],'chips',{2:'foundry',3:'dram'},'gamegpu');
+gpu('r9700',"Radeon AI PRO R9700","Navi 48 · 64 CUs · 32 GB GDDR6 · blower cooler · PCIe 5.0","AMD's 2025 workstation card for local AI, with 32 GB of memory and a blower cooler so four can sit side by side. Cooler is a generic blower design.","Navi 48 (RDNA 4) on TSMC N4P with 128 AI accelerators.","Sixteen 16 Gb chips for 32 GB.",[["AMD","austin","Reference design; board partners also build it"]]);
+gpu('rx9060',"Radeon RX 9060 XT","Navi 44 · 32 CUs · 8 or 16 GB GDDR6 · PCIe 5.0","AMD's 2025 mainstream gaming card. AMD ships the chip and board partners design the cards. Cooler is a generic partner design.","Navi 44 (RDNA 4) on TSMC N4P.","Four or eight chips on a 128-bit bus.",[["ASUS","taipei","Board partner"]]);
+
+const fpga=(k,n,spec,d,lid,proc)=>{const ps=[];if(lid)ps.push(["Lid",'pkg',"Flip-chip lid.",[["AMD","sanjose","Packaging by subcontractors"]],[0,7,0]]);
+ ps.push(["Adaptive SoC die",'fab',"Programmable logic, Arm processors and hard IP blocks.",[["TSMC","hsinchu",proc],["AMD","sanjose","Design (former Xilinx)"]],[0,3.5,0]],["Package substrate",'pkg',"Flip-chip BGA substrate.",SUBS,[0,0,0]],["Solder balls",'pkg',"BGA to the system board.",[["ASE","kaohsiung","Assembly class"]],[0,-2.5,0]]);
+ mk(k,{n,co:"amd",at:"sanjose",kind:"Chip",spec,sites:["sanjose","hsinchu","kaohsiung"],d},ps,'chips',{[lid?1:0]:'foundry',[lid?2:1]:'substrate'});};
+fpga('versal',"Versal AI Edge Gen 2","Arm Cortex-A78AE + R52 · AI Engines · programmable logic","AMD's adaptive SoC for cars, robots and cameras, combining Arm processors, AI engines and FPGA fabric. Made by TSMC, as all former Xilinx parts are.",false,"Wafers");
+fpga('rfsoc',"Zynq UltraScale+ RFSoC","16 nm · direct-RF data converters · Arm processors · FPGA fabric","Puts multi-gigasample RF data converters next to FPGA logic, used in 5G radios, radar and electronic warfare. Built on TSMC's 16 nm FinFET process.",true,"16 nm wafers");
+fpga('spartan',"Spartan UltraScale+","16 nm · low-cost FPGA · small packages","AMD's cost-optimised FPGA family for I/O-heavy control and bridging. Built on TSMC's 16 nm process.",false,"16 nm wafers");
+
+const accel=(k,n,spec,d,chip,mem,altp)=>mk(k,{n,co:"amd",at:k==='salina'?"milpitas":"sanjose",kind:"Card",spec,sites:["sanjose","milpitas","hsinchu"],d},
+ [["Passive heat sink",'mat',"Cooled by server airflow.",[["AMD","sanjose","Card design"]],[0,6,0]],chip,mem,
+  ["Network cages",'pkg',"QSFP ports.",[["AMD","sanjose","Card design"]],[-4,1,0]],["Circuit board",'pkg',"Full-height PCIe card.",[["AMD","sanjose","Card design"]],[0,0,0]]],'dc',{1:'foundry'},altp);
+accel('alveo',"Alveo V80 compute accelerator","Versal HBM adaptive SoC · 32 GB HBM2e · 4 × 200G networking","An FPGA-based accelerator card for memory-bound work such as network processing, databases and HPC.",
+ ["Versal HBM adaptive SoC",'fab',"FPGA fabric with in-package HBM.",[["TSMC","hsinchu","Wafers"],["AMD","sanjose","Design"]],[0,3.6,0]],["HBM2e stacks",'mem',"32 GB in the package.",[["AMD","sanjose","Vendor not disclosed"]],[0,2.4,2]],null);
+accel('salina',"Pensando Salina 400 DPU","400G · Arm cores · programmable P4 pipeline · PCIe Gen5","AMD's third-generation data-processing unit, offloading networking, storage and security from host CPUs in cloud servers.",
+ ["Salina DPU",'design',"Programmable P4 packet engines and Arm cores.",[["AMD","milpitas","Pensando design; foundry not disclosed"]],[0,3.6,0]],["DDR5 memory",'mem',"On-card memory.",[["Micron","hiroshima","Supplier class"]],[0,2.4,2]],'nic');
+
+mk('xboxsx',{n:"Xbox Series X processor",co:"amd",at:"redmond",kind:"Chip",spec:"Custom SoC · 8 Zen 2 cores · 52 RDNA 2 CUs · 16 GB GDDR6 · 7 nm",
+ sites:["redmond","hsinchu","tainan"],d:"AMD's semi-custom chip for Microsoft's console: CPU and GPU on one 7 nm die with a 320-bit GDDR6 bus. Board layout is illustrative."},
+ [["Vapor-chamber heat sink",'mat',"Large vapor chamber under a central fan.",[["Microsoft","redmond","Console design"]],[0,8,0]],
+  ["Custom SoC",'fab',"Zen 2 CPU and RDNA 2 GPU on TSMC 7 nm.",[["TSMC","tainan","7 nm wafers"],["AMD","austin","Semi-custom design"]],[0,4.5,0]],
+  ["GDDR6 memory",'mem',"Ten chips, 16 GB total.",[["Samsung Electronics","pyeongtaek","GDDR6 (vendor varies)"]],[0,2.6,0]],
+  ["Motherboard",'pkg',"Power, storage and I/O.",[["Microsoft","redmond","Design"]],[0,0,0]]],'chips',{1:'foundry',2:'dram'},'consoleapu');
+
+const handheld=(k,n,co,at,spec,d,soc,mem,maker)=>mk(k,{n,co,at,kind:"Console",spec,sites:[at,"tainan","penang"],d},
+ [["Back shell",'services',"Molded housing.",[maker],[0,6,0]],["Fan and heat pipe",'mat',"Active cooling.",[maker],[0,4,0]],soc,mem,
+  ["Main board",'pkg',"Main logic board.",[maker],[0,0,0]],["Display",'design',"Built-in screen.",[maker],[0,-4,0]]],'chips',{2:'foundry',3:'dram'},'consoleapu');
+handheld('steamdeck',"Steam Deck OLED","valve","bellevue","Custom AMD APU · 4 Zen 2 cores · 8 RDNA 2 CUs · 6 nm · 16 GB LPDDR5","Valve's handheld PC runs on a semi-custom AMD APU, shrunk to 6 nm for the OLED model.",
+ ["Custom AMD APU",'fab',"Zen 2 CPU and RDNA 2 GPU on TSMC 6 nm.",[["TSMC","taichung","6 nm wafers"],["AMD","austin","Semi-custom design"]],[0,2.5,0]],["LPDDR5 memory",'mem',"16 GB at 6,400 MT/s.",[["Samsung Electronics","pyeongtaek","LPDDR5 (vendor varies)"]],[0,1.6,2]],["Valve","bellevue","Design"]);
+handheld('z2e',"ROG Xbox Ally X (Ryzen Z2 Extreme)","asus","taipei","Ryzen Z2 Extreme · Zen 5 + Zen 5c · RDNA 3.5 · 24 GB LPDDR5X","ASUS's 2025 Windows handheld built with Microsoft, on AMD's Ryzen Z2 Extreme.",
+ ["Ryzen Z2 Extreme",'fab',"Zen 5 cores, RDNA 3.5 graphics and an NPU on TSMC 4 nm.",[T4,["AMD","austin","Design"]],[0,2.5,0]],["LPDDR5X memory",'mem',"24 GB.",[["SK hynix","icheon","LPDDR5X (vendor varies)"]],[0,1.6,2]],["ASUS","taipei","Design and manufacturing"]);
+
+mk('teslamcu',{n:"Tesla infotainment computer (MCU 3)",co:"tesla",at:"austin",kind:"Module",spec:"AMD Ryzen embedded APU · Navi 23 discrete GPU (Model S/X) · GDDR6",
+ sites:["austin","malta","tainan"],d:"Since 2021 Tesla's center-screen computer has run on an AMD Ryzen embedded processor, with a discrete Navi 23 GPU in Model S and X for in-car gaming. The APU is made on GlobalFoundries' 14 nm process; the GPU on TSMC 7 nm. Layout is illustrative."},
+ [["Cover",'services',"Die-cast lid.",[["Tesla","austin","In-house design"]],[0,8,0]],
+  ["Ryzen embedded APU",'fab',"Zen CPU and Vega graphics.",[["GlobalFoundries","malta","14 nm wafers"],["AMD","austin","Design"]],[0,5,-2]],
+  ["Navi 23 GPU",'fab',"RDNA 2 discrete GPU.",[["TSMC","tainan","7 nm wafers"]],[0,5,2]],
+  ["GDDR6 memory",'mem',"Graphics memory.",[["Samsung Electronics","pyeongtaek","GDDR6 (vendor varies)"]],[0,3,2]],
+  ["Main board",'pkg',"Infotainment board.",[["Tesla","austin","In-house design"]],[0,0,0]],
+  ["Housing",'services',"Liquid-cooled aluminium housing.",[["Tesla","austin","In-house design"]],[0,-3.5,0]]],'chips',{1:'foundry',2:'foundry',3:'dram'});
+
+mk('kria',{n:"Kria K26 system-on-module",co:"amd",at:"sanjose",kind:"Module",spec:"Zynq UltraScale+ MPSoC · 4 GB DDR4 · vision and robotics",
+ sites:["sanjose","hsinchu"],d:"A credit-card-sized production module for smart cameras and robots: an FPGA-based MPSoC with memory and storage, plugged into a carrier board. Layout is illustrative."},
+ [["Zynq UltraScale+ MPSoC",'fab',"Quad Arm Cortex-A53, real-time cores, GPU, video codec and FPGA fabric on TSMC 16 nm.",[["TSMC","hsinchu","16 nm wafers"],["AMD","sanjose","Design"]],[0,4,0]],
+  ["DDR4 memory",'mem',"4 GB.",[["AMD","sanjose","Vendor not disclosed"]],[0,2.6,2]],
+  ["Flash storage",'mem',"eMMC and QSPI flash.",[["AMD","sanjose","Vendor not disclosed"]],[0,2,-2]],
+  ["Module board",'pkg',"Module PCB.",[["AMD","sanjose","Design"]],[0,0,0]],
+  ["Board-to-board connectors",'pkg',"Two high-density connectors to the carrier.",[["AMD","sanjose","Design"]],[0,-2.5,0]]],'chips',{0:'foundry',1:'dram'});
+
+mk('exynos',{n:"Exynos 2400 (AMD RDNA 3 graphics)",co:"samsung",at:"hwaseong",kind:"Chip",spec:"10-core CPU · Xclipse 940 GPU on AMD RDNA 3 · Samsung 4 nm · LPDDR5X",
+ sites:["hwaseong","pyeongtaek","austin"],d:"Samsung's 2024 phone processor (Galaxy S24) whose graphics come from AMD: the Xclipse 940 GPU is built on licensed RDNA 3 technology. A rare case of AMD IP inside another company's chip. Package layout is illustrative."},
+ [["LPDDR5X memory",'mem',"Stacked memory package.",[["Samsung Electronics","pyeongtaek","LPDDR5X"]],[0,5,0]],
+  ["Package-on-package interconnect",'pkg',"Joins memory to the SoC package.",[["Samsung Electronics","hwaseong","In-house packaging"]],[0,3,0]],
+  ["SoC die",'fab',"CPU, NPU and the Xclipse GPU (highlighted).",[["Samsung Electronics","hwaseong","4 nm wafers"],["AMD","austin","RDNA 3 graphics IP license"]],[0,1.6,0]],
+  ["Package substrate",'pkg',"Fan-out package.",[["Samsung Electronics","hwaseong","In-house packaging"]],[0,0,0]],
+  ["Solder balls",'pkg',"BGA to the phone board.",[["Samsung Electronics","hwaseong","In-house packaging"]],[0,-2.2,0]]],'chips',{0:'dram',2:'foundry'});
+
+if(ORG.amd&&ORG.samsung&&!LINKS.some(l=>l[0]==='amd'&&l[1]==='samsung'&&l[2]==='ip'))LINKS.push(["amd","samsung","ip","RDNA graphics IP for Exynos Xclipse GPUs"]);
+if(ORG.amd&&ORG.tesla&&!LINKS.some(l=>l[0]==='amd'&&l[1]==='tesla'))LINKS.push(["amd","tesla","chips","Ryzen embedded APU and Navi 23 GPU for infotainment"]);
+if(ORG.amd&&ORG.valve&&!LINKS.some(l=>l[0]==='amd'&&l[1]==='valve'))LINKS.push(["amd","valve","chips","Semi-custom APU for Steam Deck"]);
+if(ORG.amd&&ORG.llnl&&!LINKS.some(l=>l[0]==='amd'&&l[1]==='llnl'))LINKS.push(["amd","llnl","compute","MI300A APUs for El Capitan"]);
+})();
+
 /* ---------- what the arcs say ---------- */
 const SOLESRC=new Set();
 {for(const pk in ALTPROD)if(ALTPROD[pk][0]==='!'&&P[pk])SOLESRC.add(P[pk].co);
