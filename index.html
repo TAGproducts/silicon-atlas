@@ -3975,4 +3975,38 @@ addEventListener('resize',q);addEventListener('orientationchange',q);setTimeout(
  tick();})();
 </script>
 
+<style id="tour-orb-css">
+@media (max-width:760px){
+ #tourbtn.tb-orbing{animation:none;overflow:hidden;white-space:nowrap;text-overflow:clip;
+  transition:width .9s cubic-bezier(.65,0,.25,1),padding .9s cubic-bezier(.65,0,.25,1),color .35s ease,transform .6s cubic-bezier(.2,.8,.2,1),border-radius .9s ease}
+ #tourbtn.tb-orb{color:transparent;padding-left:0;padding-right:0;
+  background:radial-gradient(circle at 35% 30%,#ffe3f6 0%,#ff7ad9 32%,#9c8cff 62%,#5b7fe0 100%)}
+ #tourbtn.tb-orb::before{content:"";position:absolute;inset:-12px}
+ #tourbtn.tb-small{transform:scale(.5)}
+ #tourbtn.tb-pulse{animation:tbOrbPulse 1.8s ease-in-out infinite}
+ @keyframes tbOrbPulse{
+  0%{transform:scale(.5);box-shadow:0 0 0 0 rgba(255,122,217,.75),0 0 12px 2px rgba(122,168,255,.6)}
+  50%{transform:scale(.6);box-shadow:0 0 0 9px rgba(255,122,217,0),0 0 22px 6px rgba(122,168,255,.85)}
+  100%{transform:scale(.5);box-shadow:0 0 0 0 rgba(255,122,217,0),0 0 12px 2px rgba(122,168,255,.6)}}
+}
+@media (max-width:760px) and (prefers-reduced-motion:reduce){#tourbtn.tb-pulse{animation:none}}
+</style>
+<script id="tour-orb">
+/* Phone: after the tour button has flashed for 3 s, it folds right into a sphere, halves in size and pulses. A tap opens it back up; it folds again after 8 s if not used. */
+(function(){const btn=document.getElementById('tourbtn');if(!btn)return;
+const phone=()=>innerWidth<=760;let st='full',tm=[],idle=0;
+const T=(f,ms)=>{tm.push(setTimeout(f,ms));};const clr=()=>{tm.forEach(clearTimeout);tm=[];clearTimeout(idle);};
+function fold(){if(!phone()||st!=='full'||btn.hidden||!btn.offsetWidth){if(st==='full')idle=setTimeout(fold,4000);return;}
+ clr();st='folding';const w=btn.offsetWidth,h=btn.offsetHeight;btn.classList.remove('tb-intro');btn.style.width=w+'px';btn.style.height=h+'px';
+ btn.classList.add('tb-orbing');void btn.offsetWidth;btn.classList.add('tb-orb');btn.style.width=h+'px';
+ T(()=>{btn.classList.add('tb-small');},950);
+ T(()=>{btn.classList.add('tb-pulse');st='orb';btn.setAttribute('aria-label','Open the guided tour button');},1600);}
+function unfold(){clr();st='opening';btn.classList.remove('tb-pulse','tb-small');
+ T(()=>{btn.classList.remove('tb-orb');btn.style.width=btn.scrollWidth+'px';},450);
+ T(()=>{btn.classList.remove('tb-orbing');btn.style.width='';btn.style.height='';st='full';btn.setAttribute('aria-label','Take the guided tour');idle=setTimeout(fold,8000);},1400);}
+addEventListener('click',e=>{if(e.target!==btn&&!btn.contains(e.target))return;if(st==='full')return;e.stopPropagation();e.preventDefault();if(st==='orb'||st==='folding')unfold();},true);
+btn.addEventListener('click',()=>clearTimeout(idle));
+addEventListener('resize',()=>{if(!phone()&&st!=='full'){clr();btn.classList.remove('tb-pulse','tb-small','tb-orb','tb-orbing');btn.style.width='';btn.style.height='';st='full';}});
+idle=setTimeout(fold,1200+3000);})();
+</script>
 </body></html>
