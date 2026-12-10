@@ -3992,7 +3992,7 @@ addEventListener('resize',q);addEventListener('orientationchange',q);setTimeout(
 @media (max-width:760px) and (prefers-reduced-motion:reduce){#tourbtn.tb-pulse{animation:none}}
 </style>
 <script id="tour-orb">
-/* Phone: after the tour button has flashed for 3 s, it folds right into a sphere, halves in size and pulses. A tap opens it back up; it folds again after 8 s if not used. */
+/* Phone: after the tour button has flashed for 4.5 s, it folds right into a sphere, halves in size and pulses. A tap opens it back up; it folds again after 8 s if not used. */
 (function(){const btn=document.getElementById('tourbtn');if(!btn)return;
 const phone=()=>innerWidth<=760;let st='full',tm=[],idle=0;
 const T=(f,ms)=>{tm.push(setTimeout(f,ms));};const clr=()=>{tm.forEach(clearTimeout);tm=[];clearTimeout(idle);};
@@ -4007,6 +4007,6 @@ function unfold(){clr();st='opening';btn.classList.remove('tb-pulse','tb-small')
 addEventListener('click',e=>{if(e.target!==btn&&!btn.contains(e.target))return;if(st==='full')return;e.stopPropagation();e.preventDefault();if(st==='orb'||st==='folding')unfold();},true);
 btn.addEventListener('click',()=>clearTimeout(idle));
 addEventListener('resize',()=>{if(!phone()&&st!=='full'){clr();btn.classList.remove('tb-pulse','tb-small','tb-orb','tb-orbing');btn.style.width='';btn.style.height='';st='full';}});
-idle=setTimeout(fold,1200+3000);})();
+idle=setTimeout(fold,1200+4500);})();
 </script>
 </body></html>
