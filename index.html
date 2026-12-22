@@ -2660,6 +2660,19 @@ try{(function(){
  Object.assign(ALTPROD,{psemi_sw:'rfswitch',psemi_fem:'wififem',psemi_mmw:'mmwbf',psemi_pwr:'chgpump'});
  Object.assign(ALTPART,{'psemi_sw.2':'rfsoifab','psemi_sw.3':'soisub','psemi_mmw.0':'mmwbf','psemi_mmw.2':'rfswitch'});
 })();}catch(e){console.warn('pSemi block',e);}
+/* ---------- San Diego hub; pSemi in supply-chain stages (Dec 22 2026) ---------- */
+try{(function(){
+ if(!HUBS.some(h=>h.id==='sandiego'))HUBS.push({id:"sandiego",n:"San Diego",lat:32.9,lon:-117.2,h:.24,seg:"design",r:"North America",
+  d:"A wireless and RF design cluster: Qualcomm's headquarters, Murata's pSemi, which pioneered RF silicon-on-insulator, and ASML's Cymer, which builds the light sources inside lithography scanners.",
+  st:[["Qualcomm","headquarters"],["RF SOI","pSemi's UltraCMOS"]],eco:[]});
+ const sd=HUBS.find(h=>h.id==='sandiego');
+ const rows=[["pSemi","design","RF SOI switches and power ICs","psemi"],["Qualcomm","design","Headquarters: Snapdragon, modems and RF","qualcomm"],["Cymer (ASML)","equip","Lithography light sources","cymer"],["Fabric8Labs","equip","Electrochemical printing","fabric8"]];
+ rows.forEach(r=>{if(!ORG[r[3]])return;HUBS.forEach(h=>{if(h.id!=='sandiego'&&r[3]!=='qualcomm')h.eco=h.eco.filter(e=>e[3]!==r[3]);});if(!sd.eco.some(e=>e[3]===r[3]))sd.eco.push(r);ORG[r[3]].hub='sandiego';if(CO[r[3]])CO[r[3]].hub='sandiego';});
+ const addCo=(sid,ks)=>{const s=STG.find(x=>x.id===sid);if(!s)return;ks.forEach(k=>{if(ORG[k]&&!s.co.includes(k))s.co.push(k);});};
+ const addP=(sid,ks)=>{const s=STG.find(x=>x.id===sid);if(!s)return;s.p=s.p||[];ks.forEach(k=>{if(P[k]&&!s.p.includes(k))s.p.push(k);});};
+ addCo('design',['psemi','peraso']);addCo('pwrdev',['psemi']);addCo('wafer',['rubicon']);
+ addP('pwrdev',['psemi_sw','psemi_fem','psemi_mmw','psemi_pwr']);addP('e_cons',['psemi_sw','psemi_fem','psemi_pwr']);
+})();}catch(e){console.warn('San Diego hub block',e);}
 /* ---------- what the arcs say ---------- */
 const SOLESRC=new Set();
 {for(const pk in ALTPROD)if(ALTPROD[pk][0]==='!'&&P[pk])SOLESRC.add(P[pk].co);
