@@ -2896,6 +2896,91 @@ const DEPTH_LINKS=[
 ];
 (function(){DEPTH_LINKS.forEach(([a,b,t,w,u])=>{if(!ORG[a]||!ORG[b]||!TY[t])return;if(LINKS.some(x=>x[0]===a&&x[1]===b))return;LINKS.push([a,b,t,w,u]);});})();
 
+/* ---------- Supplier depth audit, batch 2 (Dec 22 2026): 16 new supplier companies with publicly sourced links ---------- */
+try{(function(){
+ const near=s0=>{let bd=1e9,id=null;HUBS.forEach(h=>{const d=(h.lat-s0[1])**2+((h.lon-s0[2])*Math.cos(s0[1]*Math.PI/180))**2;if(d<bd){bd=d;id=h.id;}});return id;};
+ Object.assign(S,Object.fromEntries(Object.entries({"pathumthani": ["Pathum Thani, TH", 14.07, 100.62]}).filter(([k])=>!S[k])));
+ const N={
+  "ferrotec":["Ferrotec Holdings", "equip", ["alt_ferrotec"], ["Ferrotec Corporation", "Ferrotec"], "Tokyo-based maker of vacuum feedthroughs (ferrofluidic seals), quartz, ceramics, CVD-SiC and silicon parts, plus parts cleaning and recycled wafers for chip equipment makers.", "Tool seals and parts"],
+  "foxsemicon":["Foxsemicon", "equip", ["zhunan"], ["Foxsemicon Integrated Technology", "FITI"], "Taiwanese maker of semiconductor equipment subsystems, modules and system integration, the chip-equipment components arm of the Foxconn group.", "Tool modules, contract build"],
+  "fujikin":["Fujikin", "equip", ["alt_fujikin"], ["Fujikin Incorporated"], "Osaka-based maker of high-purity valves, fittings and flow controllers combined into gas systems, serving semiconductor equipment and other industries.", "Gas valves and flow control"],
+  "wonikqnc":["Wonik QnC", "mat", ["gumi"], ["Wonik QnC Corporation"], "Korean maker of quartz ware for wafer processing and ceramic parts for chip and display equipment, plus parts cleaning; owns Momentive's former quartz and ceramics units.", "Quartz and ceramic parts"],
+  "tosohquartz":["Tosoh Quartz", "mat", ["portland"], ["Tosoh Quartz, Inc.", "Tosoh Quartz Corporation"], "Tosoh group company that makes and processes quartz glass parts used in semiconductor wafer processing equipment, with plants in Portland, Oregon and County Durham, UK.", "Quartz glass parts"],
+  "comet":["Comet", "equip", ["alt_comet"], ["Comet Holding AG", "Comet Plasma Control Technologies", "Comet AG"], "Swiss maker of RF power supplies (generators, matching networks, vacuum capacitors) that control plasma in chip tools, plus X-ray modules and inspection systems.", "RF plasma power, X-ray"],
+  "photronics":["Photronics", "mat", ["alt_photronics"], ["Photronics DNP Mask Corp.", "PDMC", "Xiamen American Japan Photronics Mask"], "US maker of photomasks for integrated circuits and flat-panel displays, with plants in the US, Europe, Taiwan, Korea and China (some run as joint ventures with DNP).", "Photomasks"],
+  "toppanphoto":["Tekscend Photomask", "mat", ["alt_toppanphotomask"], ["Toppan Photomasks", "Toppan Photomask"], "Tokyo-based photomask maker, formerly Toppan Photomasks, supplying photomasks and reticles for semiconductor lithography from plants in Asia, Europe and the US.", "Photomasks"],
+  "accretech":["Tokyo Seimitsu", "equip", ["alt_accretech"], ["Accretech", "ACCRETECH", "Accretech America"], "Japanese maker of semiconductor equipment, including wafer dicing machines, probing machines, grinders and CMP tools, plus metrology instruments.", "Dicing and probers"],
+  "henkel":["Henkel", "mat", ["alt_henkel"], ["Henkel Adhesive Technologies", "Loctite Ablestik"], "German adhesives and materials group whose electronics unit makes semiconductor packaging materials such as die-attach pastes and films and underfills.", "Die-attach materials"],
+  "okmetic":["Okmetic", "mat", ["alt_canatu"], ["Okmetic Oy"], "Finnish maker of advanced silicon wafers, including SOI and cavity SOI wafers, for MEMS, sensors, RF and power devices.", "Silicon and SOI wafers"],
+  "ulvac":["ULVAC", "equip", ["alt_ulvac"], ["ULVAC, Inc.", "ULVAC KOREA"], "Japanese vacuum-technology company making semiconductor equipment such as sputtering, ashing and etching systems, plus vacuum pumps and components.", "Vacuum deposition tools"],
+  "jcet":["JCET Group", "pkg", ["alt_jcet"], ["STATS ChipPAC", "JiangYin ChangDian", "Jiangyin Changdian Advanced Packaging"], "Chinese outsourced chip assembly and test company offering wafer probing, bumping, flip-chip, wafer-level, SiP and 2.5D/3D packaging and final test, with plants in China, South Korea and Singapore.", "Chip assembly and test"],
+  "psmc":["PSMC", "fab", ["alt_psmc"], ["Powerchip Semiconductor Manufacturing", "Powerchip"], "Taiwanese wafer foundry making memory, custom logic ICs and discrete devices in three 12-inch and two 8-inch fabs.", "Memory and logic foundry"],
+  "lumentum":["Lumentum", "fab", ["sanjose"], ["NeoPhotonics"], "US maker of optical and photonic products, including laser chips, transceivers, optical circuit switches and industrial lasers, built partly in its own wafer fabs.", "Lasers and optical parts"],
+  "fabrinet":["Fabrinet", "pkg", ["pathumthani"], [], "Contract manufacturer providing optical packaging and precision optical, electro-mechanical and electronic manufacturing for OEMs, with its main plants in Thailand.", "Optical contract manufacturing"]
+ };
+ for(const k in N){if(ORG[k])continue;const v=N[k];ORG[k]=[v[0],v[1],v[2],v[3]];const s0=S[v[2][0]];if(s0)ORG[k].hub=near(s0);
+  CO[k]={n:v[0],seg:v[1],hub:ORG[k].hub,sites:v[2],p:[],a:v[4],segLabel:v[5]};
+  const h=HUBS.find(x=>x.id===ORG[k].hub);if(h&&!h.eco.some(e=>e[3]===k))h.eco.push([v[0],v[1],v[5],k]);}
+ try{Object.assign(ORGURL,{"ferrotec": "https://www.ferrotec.co.jp/", "foxsemicon": "https://www.foxsemicon.com.tw/", "fujikin": "https://www.fujikin.co.jp/", "wonikqnc": "https://www.wonikqnc.com/", "tosohquartz": "https://www.tosohquartz.com/", "comet": "https://comet.tech/", "photronics": "https://www.photronics.com", "toppanphoto": "https://www.photomask.com", "accretech": "https://www.accretech.com", "henkel": "https://www.henkel.com", "okmetic": "https://www.okmetic.com", "ulvac": "https://www.ulvac.co.jp/en/", "jcet": "https://www.jcetglobal.com", "psmc": "https://www.powerchip.com", "lumentum": "https://www.lumentum.com", "fabrinet": "https://www.fabrinet.com"});}catch(e){}
+ const DEPTH2=[
+  ["ferrotec", "amat", "parts", "Applied supplier award for aftermarket support (Feb 2025)", "https://ir.appliedmaterials.com/news-releases/news-release-details/applied-materials-awards-suppliers-outstanding-performance-0"],
+  ["ferrotec", "lam", "parts", "Lam Supplier Excellence Scaling Award (Oct 2022)", "https://prnewswire.com/news-releases/lam-research-names-2022-supplier-excellence-award-recipients-301662873.html"],
+  ["momentive", "ferrotec", "mat", "Ferrotec supplier award to Momentive for quartz partnership (Apr 2024)", "https://www.momentivetech.com/news/momentive-technologies-honored-with-2023-excellent-supplier-service-stars-reward-at-ferrotec-global-suppliers-conference"],
+  ["foxsemicon", "amat", "parts", "Applied supplier award, best in class performance (Feb 2025)", "https://ir.appliedmaterials.com/news-releases/news-release-details/applied-materials-awards-suppliers-outstanding-performance-0"],
+  ["foxconn", "foxsemicon", "deal", "Foxsemicon is Foxconn group's chip-tool parts arm (Oct 2022)", "https://www.taipeitimes.com/News/biz/archives/2022/10/07/2003786597"],
+  ["fujikin", "amat", "parts", "Applied supplier award, best in class performance (Feb 2026)", "https://www.appliedmaterials.com/us/en/newsroom/press-releases/022426-applied-materials-awards-suppliers-outstanding-performance.html"],
+  ["fujikin", "lam", "parts", "Lam Overall Supplier Excellence award (Sep 2018)", "https://sst.semiconductor-digest.com/2018/09/lam-research-names-2018-supplier-excellence-award-recipients"],
+  ["wonikqnc", "intel", "parts", "Intel EPIC award for quartz parts (Mar 2026)", "https://www.intel.com/content/www/us/en/newsroom/news/corporate/intel-announces-2026-epic-supplier-award-recipients.html"],
+  ["wonikqnc", "lam", "parts", "Lam award for long-term commitment and investment (Sep 2023)", "https://www.prnewswire.com/apac/news-releases/lam-research-recognizes-2023-supplier-excellence-award-winners-301920258.html"],
+  ["momentive", "wonikqnc", "deal", "Wonik QnC buys Momentive quartz and ceramics units (Jan 2020)", "https://www.koreaherald.com/article/2195454"],
+  ["tosohquartz", "intel", "parts", "Intel EPIC award for quartz parts (Mar 2026)", "https://www.intel.com/content/www/us/en/newsroom/news/corporate/intel-announces-2026-epic-supplier-award-recipients.html"],
+  ["comet", "lam", "parts", "Lam Supplier Excellence General Excellence Award (Oct 2021)", "https://www.globenewswire.com/news-release/2021/10/26/2320991/0/en/Lam-Research-Names-2021-Supplier-Excellence-Award-Recipients.html"],
+  ["comet", "amat", "parts", "Applied Supplier of the Year, collaboration and innovation (Jul 2017)", "https://ir.appliedmaterials.com/news-releases/news-release-details/applied-materials-announces-2017-supplier-year-awards"],
+  ["comet", "naura", "parts", "NAURA Value Contribution award for RF power parts (May 2018)", "https://pct.comet.tech/en/news/18-05-naura-award"],
+  ["photronics", "umc", "mat", "IC photomasks; UMC supplier award to Photronics DNP Mask Corp. (Dec 2023)", "https://www.umc.com/en/News/press_release/Content/events/20231213"],
+  ["photronics", "samsung", "mat", "Photomasks; Samsung about 10% of Photronics revenue in FY2023 (Dec 2023)", "https://www.sec.gov/Archives/edgar/data/810136/000114036123059254/ef20012464_10k.htm"],
+  ["photronics", "smic", "mat", "Photomasks; SMIC about 13% of Photronics revenue in FY2023 (Dec 2023)", "https://www.sec.gov/Archives/edgar/data/810136/000114036123059254/ef20012464_10k.htm"],
+  ["photronics", "nanya", "mat", "Photomasks; Nanya Outstanding Mask Supplier Award (Jul 2020)", "https://www.globenewswire.com/news-release/2020/07/09/2060107/0/en/Photronics-Receives-Supplier-Award-from-Nanya-Technology.html"],
+  ["photronics", "micron", "mat", "Photomask outsource supply agreement after MP Mask JV ended (Mar 2015)", "https://contracts.justia.com/companies/photronics-inc-1048/contract/469488/"],
+  ["toppanphoto", "ti", "mat", "Photomasks and reticles; TI Supplier Excellence Award (Apr 2019)", "https://www.bisinfotech.com/texas-instruments-awards-11-suppliers-for-excellence/"],
+  ["toppanphoto", "gf", "mat", "Multi-year photomask supply deal; buys GF Burlington mask assets (Aug 2019)", "https://design-reuse.com/news/46616/toppan-photomasks-globalfoundries-supply-agreement.html"],
+  ["toppanphoto", "ibm", "deal", "Five-year joint R&D on 2nm and High-NA EUV photomasks (Feb 2024)", "https://www.prnewswire.com/apac/news-releases/toppan-photomask-signs-agreement-with-ibm-for-joint-rd-on-semiconductor-euv-photomasks-302055279.html"],
+  ["accretech", "ti", "equip", "Wafer and laser saws; TI Supplier Excellence Award (Apr 2019)", "https://www.bisinfotech.com/texas-instruments-awards-11-suppliers-for-excellence/"],
+  ["accretech", "advantest", "deal", "Joint development of a die-level prober for HPC chips (Dec 2025)", "https://www.advantest.com/en/news/2025/20251216.html"],
+  ["henkel", "ti", "mat", "Die-attach materials; TI 2024 Supplier Excellence Award (Apr 2025)", "https://www.henkel.com/press-and-media/press-releases-and-kits/2025-04-30-henkel-wins-texas-instruments-2024-supplier-excellence-award-2053172"],
+  ["henkel", "ase", "mat", "Semiconductor packaging materials; ASE 2024 Best Supplier Award (May 2025)", "https://www.henkel.com/press-and-media/press-releases-and-kits/2025-05-07-henkel-earns-ase-2024-best-supplier-award-recognized-for-its-part-in-carbon-verification-project-2057042"],
+  ["okmetic", "infineon", "wafer", "Silicon and SOI wafers; Infineon Best Wafer Supplier award 2023 (Feb 2024)", "https://www.okmetic.com/about-us/news-articles/okmetic-receives-infineons-best-wafer-supplier-award-2023/"],
+  ["okmetic", "skyworks", "wafer", "Advanced silicon wafers; Skyworks Appreciation Award (Jan 2022)", "https://okmetic.com/about-us/news-articles/okmetic-received-appreciation-award-from-skyworks-solutions"],
+  ["okmetic", "murata", "wafer", "Silicon wafers as platform for Murata Finland MEMS inclinometer (Feb 2021)", "https://www.okmetic.com/silicon-wafers/supplier-awards-and-collaboration-projects/"],
+  ["ulvac", "skhynix", "equip", "ENTRON sputtering system qualified as POR; SK hynix Best Partner Award (Nov 2025)", "https://www.ulvac.co.jp/en/news/20251121a/"],
+  ["ulvac", "tsmc", "equip", "Production support for capacity expansion; TSMC Excellent Performance Award (Dec 2025)", "https://www.ulvac.co.jp/en/news/20251218a/"],
+  ["ulvac", "samsung", "equip", "Semiconductor equipment; special recognition at Samsung Appreciation Day (Dec 2025)", "https://www.ulvac.co.jp/en/news/20251204a/"],
+  ["jcet", "ti", "pkg", "Bump and WCSP subcontract; TI Supplier Excellence Award (Jun 2020)", "https://www.ti.com/about-ti/newsroom/news-releases/2020/2020-06-23-texas-instruments-recognizes-17-suppliers-for-excellence.html"],
+  ["jcet", "qualcomm", "pkg", "STATS ChipPAC named a primary assembly and test supplier (Nov 2026)", "https://s204.q4cdn.com/645488518/files/content_files/QCOM-09-27-26-10-K_Final-v2-IR.pdf"],
+  ["jcet", "sandisk", "deal", "Bought 80% of SanDisk Shanghai NAND packaging and test plant (Mar 2024)", "https://www.trendforce.com/news/2024/03/07/news-chinese-packaging-giant-jcet-group-invests-cny-4-5-billion-to-enter-storage-market/"],
+  ["jcet", "montage", "pkg", "Back-end manufacturing via STATS ChipPAC Korea; Supplier of the Year (Jan 2022)", "https://jcetglobal.com/en/site/news-detail?id=1906"],
+  ["jcet", "skyworks", "pkg", "Outsourced assembly; Skyworks Best Outsourcing Supplier award (Jan 2011)", "https://jcetglobal.com/en/site/news-detail?id=1827"],
+  ["psmc", "tata", "deal", "Licenses fab tech and helps build Tata's Dholera fab (Sep 2024)", "https://www.tata.com/newsroom/business/tata-electronics-business-partners"],
+  ["psmc", "navitas", "foundry", "200mm GaN-on-silicon production of 100V-650V GaN parts (Jul 2025)", "https://www.globenewswire.com/news-release/2025/07/01/3108815/0/en/index.html"],
+  ["psmc", "micron", "deal", "Sells Tongluo P5 300mm fab site to Micron for DRAM, US$1.8B (Jan 2026)", "https://investors.micron.com/news-releases/news-release-details/micron-signs-letter-intent-purchase-tongluo-site-begin-0"],
+  ["psmc", "adi", "foundry", "Makes wafers for Maxim Integrated, now part of ADI (Aug 2019)", "https://www.sec.gov/Archives/edgar/data/743316/000074331619000024/maxim10-kfy2019.htm"],
+  ["lumentum", "nvidia", "parts", "Co-packaged optics partner for Spectrum-X and Quantum-X switches (Mar 2025)", "https://nvidianews.nvidia.com/news/nvidia-spectrum-x-co-packaged-optics-networking-switches-ai-factories"],
+  ["lumentum", "apple", "parts", "Optical/laser components; Apple 26% of revenue (Aug 2020)", "https://www.sec.gov/Archives/edgar/data/1633978/000163397820000011/lumentumfy20-10k.htm"],
+  ["lumentum", "google", "parts", "Optical communications components for Alphabet (Aug 2020)", "https://www.sec.gov/Archives/edgar/data/1633978/000163397820000011/lumentumfy20-10k.htm"],
+  ["lumentum", "cisco", "parts", "Optical communications components for Cisco (Aug 2020)", "https://www.sec.gov/Archives/edgar/data/1633978/000163397820000011/lumentumfy20-10k.htm"],
+  ["lumentum", "asml", "parts", "Lasers for ASML (Aug 2020)", "https://www.sec.gov/Archives/edgar/data/1633978/000163397820000011/lumentumfy20-10k.htm"],
+  ["lumentum", "kla", "parts", "Lasers for KLA (Aug 2020)", "https://www.sec.gov/Archives/edgar/data/1633978/000163397820000011/lumentumfy20-10k.htm"],
+  ["lumentum", "disco", "parts", "Lasers for DISCO (Aug 2020)", "https://www.sec.gov/Archives/edgar/data/1633978/000163397820000011/lumentumfy20-10k.htm"],
+  ["fabrinet", "nvidia", "pkg", "Assembly, test and packaging of Nvidia final products (Feb 2026)", "https://sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm"],
+  ["fabrinet", "cisco", "pkg", "Optical manufacturing; Cisco 19.9% of FY2026 revenue (Aug 2026)", "https://www.sec.gov/Archives/edgar/data/0001408710/000140871026000028/fn-20260626.htm"],
+  ["fabrinet", "amazon", "pkg", "Optical manufacturing; Amazon 10.5% of FY2026 revenue (Aug 2026)", "https://www.sec.gov/Archives/edgar/data/0001408710/000140871026000028/fn-20260626.htm"],
+  ["fabrinet", "lumentum", "pkg", "Contract manufacturing; Lumentum 10.3% of FY2022 revenue (Aug 2022)", "https://www.sec.gov/Archives/edgar/data/1408710/000140871022000045/fn-20220624.htm"]
+ ];
+ DEPTH2.forEach(([a,b,t,w,u])=>{if(!ORG[a]||!ORG[b]||!TY[t])return;if(LINKS.some(x=>x[0]===a&&x[1]===b))return;LINKS.push([a,b,t,w,u]);});
+ const addCo=(sid,ks)=>{const s=STG.find(x=>x.id===sid);if(!s)return;ks.forEach(k=>{if(ORG[k]&&!s.co.includes(k))s.co.push(k);});};
+ addCo("equip",["ferrotec", "foxsemicon", "fujikin", "comet", "accretech", "ulvac"]);addCo("procmat",["wonikqnc", "tosohquartz", "photronics", "toppanphoto", "henkel"]);addCo("wafer",["okmetic"]);addCo("pkg",["jcet", "fabrinet"]);addCo("fab",["psmc", "lumentum"]);
+})();}catch(e){console.warn('Supplier depth batch 2 block',e);}
+
 /* ---------- what the arcs say ---------- */
 const SOLESRC=new Set();
 {for(const pk in ALTPROD)if(ALTPROD[pk][0]==='!'&&P[pk])SOLESRC.add(P[pk].co);
