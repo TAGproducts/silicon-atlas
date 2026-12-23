@@ -3229,6 +3229,31 @@ try{(function(){
  
 })();}catch(e){console.warn('Supplier depth batch 8 block',e);}
 
+/* ---------- Supplier depth audit, batch 9 (Dec 23 2026): 0 new companies, 9 publicly sourced links ---------- */
+try{(function(){
+ const near=s0=>{let bd=1e9,id=null;HUBS.forEach(h=>{const d=(h.lat-s0[1])**2+((h.lon-s0[2])*Math.cos(s0[1]*Math.PI/180))**2;if(d<bd){bd=d;id=h.id;}});return id;};
+ Object.assign(S,Object.fromEntries(Object.entries({}).filter(([k])=>!S[k])));
+ const N={};
+ for(const k in N){if(ORG[k])continue;const v=N[k];ORG[k]=[v[0],v[1],v[2],v[3]];const s0=S[v[2][0]];if(s0)ORG[k].hub=near(s0);
+  CO[k]={n:v[0],seg:v[1],hub:ORG[k].hub,sites:v[2],p:[],a:v[4],segLabel:v[5]};
+  const h=HUBS.find(x=>x.id===ORG[k].hub);if(h&&!h.eco.some(e=>e[3]===k))h.eco.push([v[0],v[1],v[5],k]);}
+ try{Object.assign(ORGURL,{});}catch(e){}
+ const DL=[
+  ["tok", "intel", "mat", "Intel Preferred Quality Supplier award for photoresists and developers (Mar 2018)", "https://www.tok.co.jp/eng/news/2018/180308"],
+  ["linde", "infineon", "mat", "On-site green hydrogen, nitrogen and bulk gases for Villach fab (Aug 2021)", "https://www.linde.com/news-and-media/2021/linde-to-supply-green-hydrogen-to-the-semiconductor-industry"],
+  ["linde", "skhynix", "mat", "On-site fluorine plant for SK hynix M14 fab in Icheon (Jul 2015)", "https://www.prnewswire.com/news-releases/linde-to-install-worlds-largest-on-site-fluorine-plant-to-deliver-safety-and-process-benefits-at-sk-hynix-m14-plant-300109492.html"],
+  ["kyocera", "evg", "parts", "EVG Supplier Excellence Award for quality, service and lead time (Jun 2024)", "https://evgroup.com/fileadmin/media/company/news/2024/2024_06_18_Kyocera/Press_information_Kyocera_EVG_Supplier_Award.pdf"],
+  ["kyocera", "kioxia", "ip", "Optoelectronic packaging for Kioxia's PCIe 5.0 optical SSD prototype (Apr 2025)", "https://global.kyocera.com/newsroom/news/2025/001029.html"],
+  ["corning", "hemlock", "deal", "Owns 80.5% of Hemlock Semiconductor after DuPont stake redeemed (Sep 2020)", "https://s203.q4cdn.com/212458750/files/doc_news/2020/09/1/Update-on-Corning-s-Ownership-9-9-20.pdf"],
+  ["corning", "gf", "mat", "Glass wafers and GlassBridge edge couplers for GF Fotonix photonics (Sep 2025)", "https://www.corning.com/optical-communications/emea/en/home/news-and-events/news-releases/2025/09/corning-and-globalfoundries-collaborate.html"],
+  ["heraeus", "semikron", "mat", "Die Top System co-developed with Danfoss, used in Danfoss Bond Buffer modules (Mar 2022)", "https://heraeus.com/en/het/company_het/press_and_news_het/2022_1/02_apect2022_1.html"],
+  ["heraeus", "suss", "ip", "Joint development of inkjet-printed metal coatings for chipmaking (Mar 2024)", "https://siliconsemiconductor.net/article/118938/Heraeus_Printed_Electronics_and_SUSS_MicroTec_join_forces"]
+ ];
+ DL.forEach(([a,b,t,w,u])=>{if(!ORG[a]||!ORG[b]||!TY[t])return;if(LINKS.some(x=>x[0]===a&&x[1]===b))return;LINKS.push([a,b,t,w,u]);});
+ const addCo=(sid,ks)=>{const s=STG.find(x=>x.id===sid);if(!s)return;ks.forEach(k=>{if(ORG[k]&&!s.co.includes(k))s.co.push(k);});};
+ 
+})();}catch(e){console.warn('Supplier depth batch 9 block',e);}
+
 /* ---------- what the arcs say ---------- */
 const SOLESRC=new Set();
 {for(const pk in ALTPROD)if(ALTPROD[pk][0]==='!'&&P[pk])SOLESRC.add(P[pk].co);
