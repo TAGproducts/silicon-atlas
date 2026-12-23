@@ -3307,6 +3307,83 @@ try{(function(){
  addCo("design",["ceva"]);
 })();}catch(e){console.warn('Supplier depth batch 10 block',e);}
 
+/* ---------- Supplier depth audit, batch 11 (Dec 23 2026): 2 new companies, 61 publicly sourced links ---------- */
+try{(function(){
+ const near=s0=>{let bd=1e9,id=null;HUBS.forEach(h=>{const d=(h.lat-s0[1])**2+((h.lon-s0[2])*Math.cos(s0[1]*Math.PI/180))**2;if(d<bd){bd=d;id=h.id;}});return id;};
+ Object.assign(S,Object.fromEntries(Object.entries({}).filter(([k])=>!S[k])));
+ const N={"utac": ["UTAC", "pkg", ["singapore"], ["UTAC Group", "United Test and Assembly Center"], "Contract provider of semiconductor assembly and test services since 1997, working with chip designers, device makers and foundries.", "Assembly and test"], "bizlink": ["BizLink", "pkg", ["newtaipei"], ["BizLink Holding", "BizLink Technology"], "A leader in interconnectivity, making cable assemblies and connectivity solutions for data centers, industry and other markets.", "Cable assemblies"]};
+ for(const k in N){if(ORG[k])continue;const v=N[k];ORG[k]=[v[0],v[1],v[2],v[3]];const s0=S[v[2][0]];if(s0)ORG[k].hub=near(s0);
+  CO[k]={n:v[0],seg:v[1],hub:ORG[k].hub,sites:v[2],p:[],a:v[4],segLabel:v[5]};
+  const h=HUBS.find(x=>x.id===ORG[k].hub);if(h&&!h.eco.some(e=>e[3]===k))h.eco.push([v[0],v[1],v[5],k]);}
+ try{Object.assign(ORGURL,{"utac": "https://utacgroup.com/", "bizlink": "https://www.bizlinktech.com/"});}catch(e){}
+ const DL=[
+  ["tsmc", "sitime", "foundry", "Primary foundry for SiTime's CMOS analog wafers (Feb 2025)", "https://www.sec.gov/Archives/edgar/data/1451809/000145180925000034/sitm-20241231.htm"],
+  ["teledyne", "sitime", "foundry", "Teledyne Digital Imaging fabricates SiTime MEMS wafers (Feb 2025)", "https://www.sec.gov/Archives/edgar/data/1451809/000145180925000034/sitm-20241231.htm"],
+  ["ase", "sitime", "pkg", "Packaging, assembly and test incl. ceramic packages (Feb 2025)", "https://www.sec.gov/Archives/edgar/data/1451809/000145180925000034/sitm-20241231.htm"],
+  ["jcet", "sitime", "pkg", "Assembly and test via JCET's STATS ChipPAC unit (Feb 2025)", "https://www.sec.gov/Archives/edgar/data/1451809/000145180925000034/sitm-20241231.htm"],
+  ["utac", "sitime", "pkg", "Packaging, assembly and test contractor (Feb 2025)", "https://www.sec.gov/Archives/edgar/data/1451809/000145180925000034/sitm-20241231.htm"],
+  ["sitime", "arrow", "chips", "Arrow distributes SiTime timing chips, 19% of 2024 revenue (Feb 2025)", "https://www.sec.gov/Archives/edgar/data/1451809/000145180925000034/sitm-20241231.htm"],
+  ["sitime", "apple", "chips", "MEMS timing chips; Apple largest end customer, ~22% of revenue (Feb 2025)", "https://www.sec.gov/Archives/edgar/data/1451809/000145180925000034/sitm-20241231.htm"],
+  ["iqe", "macom", "wafer", "Long-term epitaxial wafer supply agreements plus £45M investment (Apr 2026)", "https://finviz.com/news/347917/macom-to-enter-into-agreements-to-further-strengthen-supply-chain"],
+  ["st", "macom", "foundry", "ST makes GaN-on-silicon wafers for MACOM RF products (Feb 2018)", "https://semiconductor-today.com/news_items/2018/feb/macom-st_070218.shtml"],
+  ["gf", "macom", "foundry", "GF 90WG silicon photonics process for MACOM L-PIC platform (Mar 2019)", "https://compoundsemiconductor.net/article/106562/Macom_and_GF_ramp_Silicon_Photonics_activities"],
+  ["tower", "macom", "foundry", "SiGe BiCMOS foundry; MACOM Supplier Excellence Award (Apr 2014)", "https://compoundsemiconductor.net/article/91873/MACOM_awards_TowerJazz_for_supplier_excellence"],
+  ["arm", "macom", "ip", "Arm technology licenses for AppliedMicro processor products (Nov 2018)", "https://www.sec.gov/Archives/edgar/data/1493594/000149359418000034/mtsi10-k2018.htm"],
+  ["synopsys", "macom", "ip", "Synopsys technology library licenses for AppliedMicro products (Nov 2018)", "https://www.sec.gov/Archives/edgar/data/1493594/000149359418000034/mtsi10-k2018.htm"],
+  ["macom", "huawei", "chips", "Huawei was a 10%+ direct customer in FY2016 and FY2017 (Nov 2018)", "https://www.sec.gov/Archives/edgar/data/1493594/000149359418000034/mtsi10-k2018.htm"],
+  ["macom", "arrow", "chips", "Principal distributor Richardson, an Arrow company, 12.5% of revenue (Nov 2018)", "https://www.sec.gov/Archives/edgar/data/1493594/000149359418000034/mtsi10-k2018.htm"],
+  ["samsung", "rambus", "foundry", "Rambus 56G SerDes PHY developed on Samsung 10nm LPP (Apr 2017)", "https://mcadcafe.com/nbc/articles/1/1499801/Rambus-Partners-With-Samsung-Develop-56G-SerDes-PHY-10nm-LPP-Process"],
+  ["gf", "rambus", "foundry", "Foundry partner in Rambus partner program (Dec 2026)", "https://www.rambus.com/about/rambus-partner-program"],
+  ["intel", "rambus", "foundry", "Intel Foundry Services is a Rambus foundry partner (Dec 2026)", "https://www.rambus.com/about/rambus-partner-program"],
+  ["synopsys", "rambus", "ip", "PHY IP partner for Rambus memory and I/O subsystems (Dec 2026)", "https://www.rambus.com/about/rambus-partner-program"],
+  ["arm", "rambus", "ip", "Microprocessor IP partner in Rambus partner program (Dec 2026)", "https://www.rambus.com/about/rambus-partner-program"],
+  ["rambus", "amd", "ip", "AMD licenses Rambus memory and interface patents (Feb 2025)", "https://www.sec.gov/Archives/edgar/data/917273/000091727325000021/rmbs-20241231.htm"],
+  ["rambus", "broadcom", "ip", "Broadcom licenses Rambus memory and interface patents (Feb 2025)", "https://www.sec.gov/Archives/edgar/data/917273/000091727325000021/rmbs-20241231.htm"],
+  ["rambus", "cxmt", "ip", "CXMT licenses Rambus memory and interface patents (Feb 2025)", "https://www.sec.gov/Archives/edgar/data/917273/000091727325000021/rmbs-20241231.htm"],
+  ["rambus", "ibm", "ip", "IBM licenses Rambus memory and interface patents (Feb 2025)", "https://www.sec.gov/Archives/edgar/data/917273/000091727325000021/rmbs-20241231.htm"],
+  ["rambus", "infineon", "ip", "Infineon licenses Rambus memory and interface patents (Feb 2025)", "https://www.sec.gov/Archives/edgar/data/917273/000091727325000021/rmbs-20241231.htm"],
+  ["rambus", "kioxia", "ip", "Kioxia licenses Rambus memory and interface patents (Feb 2025)", "https://www.sec.gov/Archives/edgar/data/917273/000091727325000021/rmbs-20241231.htm"],
+  ["rambus", "marvell", "ip", "Marvell licenses Rambus memory and interface patents (Feb 2025)", "https://www.sec.gov/Archives/edgar/data/917273/000091727325000021/rmbs-20241231.htm"],
+  ["rambus", "mediatek", "ip", "MediaTek licenses Rambus memory and interface patents (Feb 2025)", "https://www.sec.gov/Archives/edgar/data/917273/000091727325000021/rmbs-20241231.htm"],
+  ["rambus", "micron", "ip", "Micron licenses Rambus memory and interface patents (Feb 2025)", "https://www.sec.gov/Archives/edgar/data/917273/000091727325000021/rmbs-20241231.htm"],
+  ["rambus", "nanya", "ip", "Nanya licenses Rambus memory and interface patents (Feb 2025)", "https://www.sec.gov/Archives/edgar/data/917273/000091727325000021/rmbs-20241231.htm"],
+  ["rambus", "nvidia", "ip", "Nvidia licenses Rambus memory and interface patents (Feb 2025)", "https://www.sec.gov/Archives/edgar/data/917273/000091727325000021/rmbs-20241231.htm"],
+  ["rambus", "phison", "ip", "Phison licenses Rambus memory and interface patents (Feb 2025)", "https://www.sec.gov/Archives/edgar/data/917273/000091727325000021/rmbs-20241231.htm"],
+  ["rambus", "qualcomm", "ip", "Qualcomm licenses Rambus memory and interface patents (Feb 2025)", "https://www.sec.gov/Archives/edgar/data/917273/000091727325000021/rmbs-20241231.htm"],
+  ["rambus", "samsung", "ip", "Samsung licenses Rambus memory and interface patents (Feb 2025)", "https://www.sec.gov/Archives/edgar/data/917273/000091727325000021/rmbs-20241231.htm"],
+  ["rambus", "siliconmotion", "ip", "Silicon Motion licenses Rambus memory and interface patents (Feb 2025)", "https://www.sec.gov/Archives/edgar/data/917273/000091727325000021/rmbs-20241231.htm"],
+  ["rambus", "skhynix", "ip", "SK hynix licenses Rambus memory and interface patents (Feb 2025)", "https://www.sec.gov/Archives/edgar/data/917273/000091727325000021/rmbs-20241231.htm"],
+  ["rambus", "socionext", "ip", "Socionext licenses Rambus memory and interface patents (Feb 2025)", "https://www.sec.gov/Archives/edgar/data/917273/000091727325000021/rmbs-20241231.htm"],
+  ["rambus", "st", "ip", "ST licenses Rambus memory and interface patents (Feb 2025)", "https://www.sec.gov/Archives/edgar/data/917273/000091727325000021/rmbs-20241231.htm"],
+  ["rambus", "winbond", "ip", "Winbond licenses Rambus memory and interface patents (Feb 2025)", "https://www.sec.gov/Archives/edgar/data/917273/000091727325000021/rmbs-20241231.htm"],
+  ["amkor", "credo", "pkg", "IC packaging for Credo SerDes and DSP chips (Jun 2026)", "https://www.sec.gov/Archives/edgar/data/0001807794/000162828026043303/crdo-20260502.htm"],
+  ["ase", "credo", "pkg", "IC packaging for Credo chips (Jun 2026)", "https://www.sec.gov/Archives/edgar/data/0001807794/000162828026043303/crdo-20260502.htm"],
+  ["kyec", "credo", "pkg", "IC testing for Credo chips (Jun 2026)", "https://www.sec.gov/Archives/edgar/data/0001807794/000162828026043303/crdo-20260502.htm"],
+  ["bizlink", "credo", "parts", "Manufactures Credo active electrical cables under supply agreement (Jun 2026)", "https://www.sec.gov/Archives/edgar/data/0001807794/000162828026043303/crdo-20260502.htm"],
+  ["credo", "oracle", "chips", "Credo ZeroFlap optics developed with Oracle for its interconnect (Jun 2026)", "https://www.sec.gov/Archives/edgar/data/0001807794/000162828026043303/crdo-20260502.htm"],
+  ["credo", "tensorwave", "chips", "ZeroFlap active electrical cables and optics for AMD AI clusters (Mar 2026)", "https://www.nasdaq.com/articles/credo-tensorwave-team-power-next-gen-amd-ai-clusters"],
+  ["ase", "astera", "pkg", "Assembles, packages and tests Astera ICs (Feb 2026)", "https://www.sec.gov/Archives/edgar/data/1736297/000173629726000010/alab-20251231.htm"],
+  ["amkor", "astera", "pkg", "Assembles, packages and tests Astera ICs (Feb 2026)", "https://www.sec.gov/Archives/edgar/data/1736297/000173629726000010/alab-20251231.htm"],
+  ["astera", "amazon", "chips", "Switch, retimer and optical engine purchases tied to Amazon warrant (Feb 2026)", "https://www.tipranks.com/news/company-announcements/astera-labs-grants-amazon-strategic-performance-based-warrant-investment"],
+  ["tower", "skyworks", "foundry", "External foundry; Skyworks 2009 Supplier of the Year (Feb 2010)", "https://semiconductor-today.com/news_items/2010/FEB/TOWERJAZZ_180210.htm"],
+  ["soitec", "skyworks", "wafer", "Multi-year POI wafer supply for Skyworks Sky5 RF filters (Mar 2026)", "https://www.soitec.com/home/group/newsroom/press-releases/content/2026/03/05/soitec-secures-multi--year-agreement-to-supply-poi-wafers-for-skyworks--sky5-platform"],
+  ["luxshare", "skyworks", "pkg", "Assembly and test for Qorvo under supply agreement after buying its China sites (May 2025)", "https://ir.qorvo.com/static-files/395e0e3a-f355-4459-81cb-c7d8b3167e89"],
+  ["gf", "skyworks", "foundry", "GF 8SW RF SOI cited by Qorvo as platform for its RF products (Feb 2019)", "https://www.qorvo.com/about/news-events/news-releases/2019/globalfoundries-crosses-billion-dollar-design-win-threshold-with-8sw-rf-soi-technology"],
+  ["skyworks", "samsung", "rf", "Qorvo RF parts; Samsung 10% of Qorvo FY2025 revenue (May 2025)", "https://ir.qorvo.com/static-files/395e0e3a-f355-4459-81cb-c7d8b3167e89"],
+  ["skyworks", "lenovo", "rf", "RF and analog parts; Lenovo Outstanding Supplier award (Jul 2013)", "https://www.azom.com/news.aspx?newsID=37538"],
+  ["skyworks", "northrop", "rf", "Qorvo RF for defense radar; Northrop Supplier Excellence Award (Mar 2025)", "https://www.qorvo.com/about/news-events/news-releases/2025/qorvo-recognized-by-northrop-grumman-with-supplier-excellence-award"],
+  ["skyworks", "rtx", "rf", "Qorvo RF and GaN foundry; Raytheon Premier Award (Jun 2023)", "https://www.qorvo.com/about/news-events/news-releases/2023/qorvo-earns-raytheon-technologies-premier-award"],
+  ["skyworks", "baesys", "rf", "Qorvo RF parts; BAE Systems Partner 2 Win supplier award (May 2025)", "https://www.qorvo.com/about/news-events/news-releases/2025/qorvo-recognized-by-bae-systems-with-bronze-tier-partner2win-supplier-award"],
+  ["skyworks", "huawei", "rf", "Huawei was a 10%+ Skyworks customer in fiscal 2017 (Nov 2018)", "https://www.sec.gov/Archives/edgar/data/4127/000000412718000046/fy1810k92818.htm"],
+  ["skyworks", "foxconn", "rf", "Foxconn listed among Skyworks key customers (Nov 2018)", "https://www.sec.gov/Archives/edgar/data/4127/000000412718000046/fy1810k92818.htm"],
+  ["skyworks", "cisco", "rf", "Cisco listed among Skyworks key customers (Nov 2018)", "https://www.sec.gov/Archives/edgar/data/4127/000000412718000046/fy1810k92818.htm"],
+  ["skyworks", "amazon", "rf", "Amazon listed among Skyworks key customers (Nov 2018)", "https://www.sec.gov/Archives/edgar/data/4127/000000412718000046/fy1810k92818.htm"]
+ ];
+ DL.forEach(([a,b,t,w,u])=>{if(!ORG[a]||!ORG[b]||!TY[t])return;if(LINKS.some(x=>x[0]===a&&x[1]===b))return;LINKS.push([a,b,t,w,u]);});
+ const addCo=(sid,ks)=>{const s=STG.find(x=>x.id===sid);if(!s)return;ks.forEach(k=>{if(ORG[k]&&!s.co.includes(k))s.co.push(k);});};
+ addCo("pkg",["utac", "bizlink"]);
+})();}catch(e){console.warn('Supplier depth batch 11 block',e);}
+
 /* ---------- what the arcs say ---------- */
 const SOLESRC=new Set();
 {for(const pk in ALTPROD)if(ALTPROD[pk][0]==='!'&&P[pk])SOLESRC.add(P[pk].co);
