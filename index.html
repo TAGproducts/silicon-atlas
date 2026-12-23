@@ -3041,6 +3041,68 @@ try{(function(){
  addCo("procmat",["sumibake", "mkelectron", "furukawa", "tanaka", "haesungds", "mitsuihightec", "kantodenka"]);addCo("equip",["towa", "tokaicarbon", "shimadzu", "toto", "daihen", "smcpneu", "busch"]);addCo("pkg",["ardentec"]);
 })();}catch(e){console.warn('Supplier depth batch 3 block',e);}
 
+/* ---------- Supplier depth audit, batch 4 (Dec 23 2026): 0 new companies, 46 publicly sourced links ---------- */
+try{(function(){
+ const near=s0=>{let bd=1e9,id=null;HUBS.forEach(h=>{const d=(h.lat-s0[1])**2+((h.lon-s0[2])*Math.cos(s0[1]*Math.PI/180))**2;if(d<bd){bd=d;id=h.id;}});return id;};
+ Object.assign(S,Object.fromEntries(Object.entries({}).filter(([k])=>!S[k])));
+ const N={};
+ for(const k in N){if(ORG[k])continue;const v=N[k];ORG[k]=[v[0],v[1],v[2],v[3]];const s0=S[v[2][0]];if(s0)ORG[k].hub=near(s0);
+  CO[k]={n:v[0],seg:v[1],hub:ORG[k].hub,sites:v[2],p:[],a:v[4],segLabel:v[5]};
+  const h=HUBS.find(x=>x.id===ORG[k].hub);if(h&&!h.eco.some(e=>e[3]===k))h.eco.push([v[0],v[1],v[5],k]);}
+ try{Object.assign(ORGURL,{});}catch(e){}
+ const DL=[
+  ["entegris", "lam", "parts", "Lam Supplier Excellence Award for ramp performance (Nov 2020)", "https://www.businesswire.com/news/home/20201103005117/en/Entegris-Receives-2020-Supplier-Excellence-Award-from-Lam-Research"],
+  ["entegris", "kioxia", "ip", "Expanded materials and process collaboration for future BiCS flash (Nov 2026)", "https://goldesel.de/aktien/news/entegris-aktie-partnerschaft-mit-kioxia-soll-ki-gestutzten-speicher-voranbringen"],
+  ["entegris", "onsemi", "mat", "Long-term supply deal for SiC CMP slurries, pads, brushes and cleans (Aug 2024)", "https://www.businesswire.com/news/home/20240807514328/en/Entegris-Enters-Into-Long-Term-Supply-Agreement-with-onsemi/"],
+  ["imec", "entegris", "ip", "Named research collaborator in Entegris 10-K (Feb 2026)", "https://www.sec.gov/Archives/edgar/data/1101302/000110130226000012/entg-20251231.htm"],
+  ["cealeti", "entegris", "ip", "Named research collaborator in Entegris 10-K (Feb 2026)", "https://www.sec.gov/Archives/edgar/data/1101302/000110130226000012/entg-20251231.htm"],
+  ["jsr", "entegris", "ip", "JSR/Inpria cross-license of metal oxide EUV resist patents (May 2026)", "https://jsr.co.jp/jsr_e/news/2026/20260527.html"],
+  ["jxam", "emd", "mat", "EMD Electronics Supplier Award, tantalum/niobium materials via Taniobis (Feb 2026)", "https://oberflaeche.de/en/news/all-news/article/taniobis-receives-supplier-award-from-emd-electronics"],
+  ["emd", "micron", "mat", "Merck supplies low-GWP etch gas that Micron tests in production (Aug 2022)", "https://www.semi.org/en/news-resources/press/Merck-Micron_gas_solutions_low_GWP"],
+  ["emd", "skhynix", "mat", "Merck names SK hynix a close semiconductor materials customer (Feb 2025)", "https://view.asiae.co.kr/en/article/2025022015232338530"],
+  ["ajinomoto", "samsungem", "mat", "ABF build-up film for FC-BGA substrate layers (Sep 2026)", "https://www.tomshardware.com/tech-industry/semiconductors/the-state-of-abf-substrates-in-data-center-silicon-in-2026-solving-the-supply-crunch-and-material-wall-beneath-every-ai-accelerator"],
+  ["shinetsu", "soitec", "wafer", "Shin-Etsu Handotai is strategic supplier of 200/300 mm bulk wafers (Jun 2024)", "https://www.soitec.com/docs/default-source/agm-documents/2024/agm-2024-07-23/urd.2024.pdf"],
+  ["soitec", "shinetsu", "ip", "Smart Cut patent licence to Shin-Etsu Handotai, renewed for 10 years in 2023 (Jun 2024)", "https://www.soitec.com/docs/default-source/agm-documents/2024/agm-2024-07-23/urd.2024.pdf"],
+  ["soitec", "samsung", "wafer", "Expanded FD-SOI wafer supply for Samsung Foundry 28FDS (Jan 2019)", "https://www.globenewswire.com/news-release/2019/01/21/1703005/0/en/SOITEC-Soitec-Expands-Collaboration-with-Samsung-Foundry-on-FD-SOI-Wafer-Supply.html"],
+  ["amat", "soitec", "ip", "Joint development of SiC engineered substrates, pilot line at CEA-Leti (Nov 2019)", "https://www.semiconductor-today.com/news_items/2019/nov/soitec-271119.shtml"],
+  ["soitec", "qualcomm", "wafer", "Sales agreement to supply POI substrates for RF filters (Jun 2024)", "https://www.soitec.com/docs/default-source/agm-documents/2024/agm-2024-07-23/urd.2024.pdf"],
+  ["soitec", "globalwafers", "ip", "Licensed Smart Cut SOI patents; Soitec ended the licence Oct 2023 (Jun 2024)", "https://www.soitec.com/docs/default-source/agm-documents/2024/agm-2024-07-23/urd.2024.pdf"],
+  ["imec", "soitec", "ip", "Research partner for substrate R&D platforms (Jun 2024)", "https://www.soitec.com/docs/default-source/agm-documents/2024/agm-2024-07-23/urd.2024.pdf"],
+  ["astarime", "soitec", "ip", "Research partner for substrate R&D (Jun 2024)", "https://www.soitec.com/docs/default-source/agm-documents/2024/agm-2024-07-23/urd.2024.pdf"],
+  ["globalwafers", "samsung", "wafer", "Samsung named as wafer customer keeping orders on track (Jun 2022)", "https://taipeitimes.com/News/biz/archives/2022/06/22/2003780287"],
+  ["globalwafers", "apple", "wafer", "Apple committed to buy wafers from the Sherman, Texas plant (Aug 2025)", "https://www.igorslab.de/usa-holen-sich-das-silizium-zurueck-globalwafers-startet-erste-heimische-wafer-produktion/"],
+  ["globalwafers", "infineon", "wafer", "Top-10 wafer customer, as SunEdison Semiconductor (Mar 2016)", "https://www.sec.gov/Archives/edgar/data/1585854/000158585416000093/ssl-123115x10xk.htm"],
+  ["globalwafers", "intel", "wafer", "Top-10 wafer customer, as SunEdison Semiconductor (Mar 2016)", "https://www.sec.gov/Archives/edgar/data/1585854/000158585416000093/ssl-123115x10xk.htm"],
+  ["globalwafers", "nxp", "wafer", "Top-10 wafer customer, as SunEdison Semiconductor (Mar 2016)", "https://www.sec.gov/Archives/edgar/data/1585854/000158585416000093/ssl-123115x10xk.htm"],
+  ["globalwafers", "st", "wafer", "About 11% of 2015 sales, as SunEdison Semiconductor (Mar 2016)", "https://www.sec.gov/Archives/edgar/data/1585854/000158585416000093/ssl-123115x10xk.htm"],
+  ["hemlock", "sumco", "wafer", "SUMCO Supplier of the Year 2022 award for hyper-pure polysilicon (Jul 2023)", "https://www.hscpoly.com/?p=4439"],
+  ["sumco", "intel", "wafer", "Intel SCQI award for 200/300 mm epitaxial and polished wafers (Mar 2015)", "https://www.intc.com/news-events/press-releases/detail/358/intel-honors-11-companies-with-supplier-continuous-quality"],
+  ["airliquide", "micron", "mat", "Ultra-pure nitrogen and gases plant for Micron's Idaho fab (Jun 2024)", "https://electronics.airliquide.com/air-liquide-signed-major-contract-support-semiconductor-industry-us-investment-more-250-million"],
+  ["airliquide", "vsmc", "mat", "Long-term supply of ultra-high-purity nitrogen, oxygen, argon in Singapore (Jun 2025)", "https://electronics.airliquide.com/air-liquide-signs-long-term-gas-supply-agreement-vsmc-support-singapores-semiconductor-industry"],
+  ["airliquide", "intel", "mat", "Intel SCQI Achievement Award for availability of supply (Mar 2018)", "https://electronics.airliquide.com/air-liquide-receives-intels-supplier-achievement-award"],
+  ["airliquide", "ti", "mat", "TI 2021 Supplier Excellence Award (Apr 2022)", "https://usa.airliquide.com/air-liquide-recognized-supplier-excellence-texas-instruments"],
+  ["airliquide", "st", "mat", "ST Technoday supplier award for best innovative partnership (Sep 2019)", "https://electronics.airliquide.com/air-liquide-awarded-stmicroelectronics-category-best-innovative-partnership"],
+  ["jsr", "micron", "mat", "Micron Global Supplier Award for front-end quality in materials (Nov 2024)", "https://news.jsrmicro.com/244639-jsr-receives-micron-global-supplier-award-for-outstanding-performance-in-front-end-quality"],
+  ["jsr", "tower", "mat", "TowerJazz 2015 Best Quality Supplier award for photo materials (Feb 2016)", "https://news.jsrmicro.com/222271-jsr-micro-receives-towerjazz-s-2015-best-quality-supplier-of-the-year-award"],
+  ["imec", "jsr", "ip", "Joint venture to make and qualify EUV resists on imec's EUV scanner (Feb 2016)", "https://www.imec-int.com/en/articles/sr-and-imec-formalize-joint-venture-for-euv-lithography-resist-solutions"],
+  ["lam", "jsr", "ip", "Cross-license and collaboration on EUV dry resist and ALE/ALD materials (Sep 2025)", "https://www.jsr.co.jp/jsr_e/news/2025/20250916.html"],
+  ["ibm", "jsr", "ip", "Joint AI research program for semiconductor materials development (Nov 2025)", "https://jsr.co.jp/jsr_e/news/2025/20251104.html"],
+  ["synopsys", "samsung", "ip", "AI-driven EDA flows and IP for Samsung Foundry 2nm-class processes (May 2026)", "https://news.synopsys.com/2026-05-28-Synopsys-Advances-Power-and-Performance-for-AI-and-Multi-Die-Designs-on-Latest-Samsung-Foundry-Processes-at-SAFE-Forum-2026"],
+  ["synopsys", "gf", "deal", "GF completes purchase of Synopsys ARC processor IP business (Jun 2026)", "https://www.nasdaq.com/press-release/globalfoundries-completes-acquisition-synopsys-processor-ip-solutions-business"],
+  ["synopsys", "rapidus", "ip", "EDA flows and interface/foundation IP for Rapidus 2nm GAA process (Dec 2024)", "https://prnewswire.com/news-releases/rapidus-collaborates-with-synopsys-to-shorten-semiconductor-design-cycles-302327894.html"],
+  ["synopsys", "amd", "ip", "3DIC Compiler, memory IP and ZeBu emulation for AMD Instinct MI455X (Jul 2026)", "https://news.synopsys.com/2026-07-23-Synopsys-Enables-AMD-Instinct-TM-MI455X-GPU-Design-with-Comprehensive-Multi-Die-Solution"],
+  ["microsoft", "synopsys", "compute", "Azure HXv2 instances built with Synopsys for EDA workloads (Jul 2026)", "https://news.synopsys.com/2026-07-23-Synopsys-Enables-AMD-Instinct-TM-MI455X-GPU-Design-with-Comprehensive-Multi-Die-Solution"],
+  ["synopsys", "infineon", "ip", "ARC EV processor IP for AURIX MCU AI accelerator (Sep 2019)", "https://news.synopsys.com/2019-09-17-Infineon-and-Synopsys-Collaborate-to-Accelerate-Artificial-Intelligence-in-Automotive-Applications?asPDF=1"],
+  ["synopsys", "renesas", "ip", "Fusion Compiler deployed for Renesas automotive SoCs and MCUs (Mar 2019)", "https://news.synopsys.com/2019-03-14-Synopsys-Fusion-Compiler-Enables-Renesas-to-Accelerate-Delivery-of-Next-Generation-Automotive-Designs?asPDF=1"],
+  ["synopsys", "nxp", "ip", "NXP adopts Synopsys automotive design tools for safety-critical SoCs (Oct 2019)", "https://www.automotiveworld.com/news/nxp-to-adopt-synopsys-native-automotive-design-solutions-for-next-generation-safety-critical-socs/"],
+  ["synopsys", "kioxia", "ip", "Kioxia uses RTL Architect and PrimeClosure for SoC design (Apr 2026)", "https://www.synopsys.com/blogs/chip-design/kioxia-innovates-soc-design-eda-ai-technologies.html"],
+  ["synopsys", "skhynix", "ip", "IP and AI design tools for custom HBM logic dies, per Korean press (Aug 2025)", "https://www.synopsys.com/ko-kr/korean/press-releases/synopsys-support-customized-hbm-samsung-sk.html"]
+ ];
+ DL.forEach(([a,b,t,w,u])=>{if(!ORG[a]||!ORG[b]||!TY[t])return;if(LINKS.some(x=>x[0]===a&&x[1]===b))return;LINKS.push([a,b,t,w,u]);});
+ const addCo=(sid,ks)=>{const s=STG.find(x=>x.id===sid);if(!s)return;ks.forEach(k=>{if(ORG[k]&&!s.co.includes(k))s.co.push(k);});};
+ 
+})();}catch(e){console.warn('Supplier depth batch 4 block',e);}
+
 /* ---------- what the arcs say ---------- */
 const SOLESRC=new Set();
 {for(const pk in ALTPROD)if(ALTPROD[pk][0]==='!'&&P[pk])SOLESRC.add(P[pk].co);
