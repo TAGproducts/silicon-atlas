@@ -3601,6 +3601,49 @@ try{(function(){
  addCo("fab",["xmc"]);
 })();}catch(e){console.warn('Supplier depth batch 16 block',e);}
 
+/* ---------- Supplier depth audit, batch 17 (Dec 23 2026): 0 new companies, 27 publicly sourced links ---------- */
+try{(function(){
+ const near=s0=>{let bd=1e9,id=null;HUBS.forEach(h=>{const d=(h.lat-s0[1])**2+((h.lon-s0[2])*Math.cos(s0[1]*Math.PI/180))**2;if(d<bd){bd=d;id=h.id;}});return id;};
+ Object.assign(S,Object.fromEntries(Object.entries({}).filter(([k])=>!S[k])));
+ const N={};
+ for(const k in N){if(ORG[k])continue;const v=N[k];ORG[k]=[v[0],v[1],v[2],v[3]];const s0=S[v[2][0]];if(s0)ORG[k].hub=near(s0);
+  CO[k]={n:v[0],seg:v[1],hub:ORG[k].hub,sites:v[2],p:[],a:v[4],segLabel:v[5]};
+  const h=HUBS.find(x=>x.id===ORG[k].hub);if(h&&!h.eco.some(e=>e[3]===k))h.eco.push([v[0],v[1],v[5],k]);}
+ try{Object.assign(ORGURL,{});}catch(e){}
+ const DL=[
+  ["dell", "cerebras", "compute", "PowerEdge servers for Cerebras MemoryX storage (Jun 2024)", "https://www.cerebras.ai/press-release/cerebras-enables-faster-training-of-industrys-leading-largest-ai-models"],
+  ["amd", "cerebras", "chips", "EPYC CPUs in Cerebras MemoryX memory nodes (Jun 2024)", "https://www.cerebras.ai/press-release/cerebras-enables-faster-training-of-industrys-leading-largest-ai-models"],
+  ["cerebras", "openai", "compute", "About 750 MW of low-latency inference compute through 2028 (Jan 2026)", "https://openai.com/index/cerebras-partnership/"],
+  ["cerebras", "meta", "compute", "Fast inference powering Meta's Llama API (Apr 2025)", "https://www.cerebras.ai/press-release/meta-collaborates-with-cerebras-to-drive-fast-inference-for-developers-in-new-llama-api"],
+  ["cerebras", "amazon", "compute", "CS-3 systems in AWS data centers for Bedrock inference decode (Mar 2026)", "https://press.aboutamazon.com/aws/2026/3/aws-and-cerebras-collaboration-aims-to-set-a-new-standard-for-ai-inference-speed-and-performance-in-the-cloud"],
+  ["cerebras", "sandia", "ip", "NNSA-funded R&D to expand wafer-scale engine memory, round three (Aug 2025)", "https://www.sandia.gov/research/news/advanced-memory-technology-program-kicks-off-round-three-with-cerebras/"],
+  ["sifive", "tenstorrent", "ip", "SiFive Intelligence X280 RISC-V cores licensed for AI processors (Apr 2021)", "https://www.sifive.com/press/tenstorrent-selects-sifive-intelligence-x280-for-next-generation"],
+  ["rapidus", "tenstorrent", "ip", "Joint development of 2nm AI edge chip design assets (Nov 2023)", "https://tenstorrent.com/vision/rapidus-and-tenstorrent-partner-to-accelerate-development-of-ai-edge-device-domain-based-on-2nm-logi"],
+  ["hyundai", "tenstorrent", "deal", "Hyundai Motor Group invests in $693M Series D (Dec 2024)", "https://view.asiae.co.kr/en/article/2024120409540725188"],
+  ["groq", "nvidia", "ip", "Non-exclusive license of Groq LPU inference technology to Nvidia (Dec 2025)", "https://groq.com/newsroom/groq-and-nvidia-enter-non-exclusive-inference-technology-licensing-agreement-to-accelerate-ai-inference-at-global-scale"],
+  ["groq", "meta", "compute", "LPU inference powering the official Llama API (Apr 2025)", "https://groq.com/news/meta-and-groq-collaborate-to-deliver-fast-inference-for-the-official-llama-api"],
+  ["groq", "humain", "compute", "Inference platform in HUMAIN's Saudi data centers (Aug 2025)", "https://www.arabnews.com/node/2610991"],
+  ["intel", "sambanova", "deal", "Intel Capital joins Series E; Xeon-based inference collaboration (Feb 2026)", "https://www.intel.com/content/www/us/en/newsroom/news/data-center/intel-and-sambanova-planning-multi-year-collaboration-for-xeon-based-ai-inference.html"],
+  ["sambanova", "llnl", "compute", "Additional SambaNova dataflow AI system for Livermore Computing (May 2023)", "https://www.llnl.gov/article/49821/llnl-sambanova-systems-announce-additional-ai-hardware-support-labs-cognitive"],
+  ["ampere", "microsoft", "chips", "Ampere Altra CPUs in Azure Dpsv5/Epsv5 VMs (Aug 2022)", "https://azure.microsoft.com/en-us/blog/azure-virtual-machines-with-ampere-altra-arm-based-processors-generally-available/"],
+  ["ampere", "google", "chips", "Ampere Altra CPUs in Google Cloud Tau T2A VMs (Jul 2022)", "https://cloud.google.com/blog/products/compute/tau-t2a-is-first-compute-engine-vm-on-an-arm-chip"],
+  ["ampere", "hpe", "chips", "Altra and Altra Max CPUs in HPE ProLiant RL300 Gen11 (Jun 2022)", "https://www.hpe.com/us/en/newsroom/press-release/2022/06/hewlett-packard-enterprise-expands-compute-portfolio-with-new-servers-based-on-cloud-native-silicon.html"],
+  ["oracle", "ampere", "deal", "About 29% stake plus $341M convertible debt in Ampere (Jun 2025)", "https://www.sec.gov/Archives/edgar/data/1341439/000095017025087926/R27.htm"],
+  ["tsmc", "cambricon", "foundry", "Main wafer supplier for Cambricon chips, per STAR prospectus (Jul 2020)", "https://pdf.dfcfw.com/pdf/H2_AN202007131391420914_1.pdf"],
+  ["cadence", "cambricon", "ip", "Chip IP and EDA tools, per STAR prospectus (Jul 2020)", "https://pdf.dfcfw.com/pdf/H2_AN202007131391420914_1.pdf"],
+  ["synopsys", "cambricon", "ip", "Chip IP and EDA tools, per STAR prospectus (Jul 2020)", "https://pdf.dfcfw.com/pdf/H2_AN202007131391420914_1.pdf"],
+  ["arm", "cambricon", "ip", "Processor IP, per STAR prospectus (Jul 2020)", "https://pdf.dfcfw.com/pdf/H2_AN202007131391420914_1.pdf"],
+  ["ase", "cambricon", "pkg", "Packaging and test services, per STAR prospectus (Jul 2020)", "https://pdf.dfcfw.com/pdf/H2_AN202007131391420914_1.pdf"],
+  ["amkor", "cambricon", "pkg", "Packaging and test services, per STAR prospectus (Jul 2020)", "https://pdf.dfcfw.com/pdf/H2_AN202007131391420914_1.pdf"],
+  ["jcet", "cambricon", "pkg", "Packaging and test services, per STAR prospectus (Jul 2020)", "https://pdf.dfcfw.com/pdf/H2_AN202007131391420914_1.pdf"],
+  ["cambricon", "huawei", "ip", "Cambricon-1A/1H NPU IP licensed to HiSilicon, since ended (Jul 2020)", "https://pdf.dfcfw.com/pdf/H2_AN202007131391420914_1.pdf"],
+  ["cambricon", "lenovo", "chips", "MLU accelerators used in Lenovo server products (Jul 2020)", "https://pdf.dfcfw.com/pdf/H2_AN202007131391420914_1.pdf"]
+ ];
+ DL.forEach(([a,b,t,w,u])=>{if(!ORG[a]||!ORG[b]||!TY[t])return;if(LINKS.some(x=>x[0]===a&&x[1]===b))return;LINKS.push([a,b,t,w,u]);});
+ const addCo=(sid,ks)=>{const s=STG.find(x=>x.id===sid);if(!s)return;ks.forEach(k=>{if(ORG[k]&&!s.co.includes(k))s.co.push(k);});};
+ 
+})();}catch(e){console.warn('Supplier depth batch 17 block',e);}
+
 /* ---------- what the arcs say ---------- */
 const SOLESRC=new Set();
 {for(const pk in ALTPROD)if(ALTPROD[pk][0]==='!'&&P[pk])SOLESRC.add(P[pk].co);
