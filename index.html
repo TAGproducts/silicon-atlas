@@ -3540,6 +3540,41 @@ try{(function(){
  
 })();}catch(e){console.warn('Supplier depth batch 14 block',e);}
 
+/* ---------- Supplier depth audit, batch 15 (Dec 23 2026): 0 new companies, 19 publicly sourced links ---------- */
+try{(function(){
+ const near=s0=>{let bd=1e9,id=null;HUBS.forEach(h=>{const d=(h.lat-s0[1])**2+((h.lon-s0[2])*Math.cos(s0[1]*Math.PI/180))**2;if(d<bd){bd=d;id=h.id;}});return id;};
+ Object.assign(S,Object.fromEntries(Object.entries({}).filter(([k])=>!S[k])));
+ const N={};
+ for(const k in N){if(ORG[k])continue;const v=N[k];ORG[k]=[v[0],v[1],v[2],v[3]];const s0=S[v[2][0]];if(s0)ORG[k].hub=near(s0);
+  CO[k]={n:v[0],seg:v[1],hub:ORG[k].hub,sites:v[2],p:[],a:v[4],segLabel:v[5]};
+  const h=HUBS.find(x=>x.id===ORG[k].hub);if(h&&!h.eco.some(e=>e[3]===k))h.eco.push([v[0],v[1],v[5],k]);}
+ try{Object.assign(ORGURL,{});}catch(e){}
+ const DL=[
+  ["ase", "adi", "pkg", "Top Performer award for back-end contracted manufacturing at ADI Supplier Day (Jun 2019)", "https://analogdevices.gcs-web.com/news-releases/news-release-details/analog-devices-honors-top-suppliers-inaugural-supplier-day-2019"],
+  ["globalwafers", "adi", "wafer", "Top Performer award for front-end materials at ADI Supplier Day (Jun 2019)", "https://analogdevices.gcs-web.com/news-releases/news-release-details/analog-devices-honors-top-suppliers-inaugural-supplier-day-2019"],
+  ["utac", "adi", "pkg", "ADI award for support during the Linear Technology integration (Jun 2019)", "https://analogdevices.gcs-web.com/news-releases/news-release-details/analog-devices-honors-top-suppliers-inaugural-supplier-day-2019"],
+  ["vis", "adi", "foundry", "ADI awards for Linear Tech integration support and service responsiveness (Jun 2019)", "https://analogdevices.gcs-web.com/news-releases/news-release-details/analog-devices-honors-top-suppliers-inaugural-supplier-day-2019"],
+  ["tel", "adi", "equip", "Best in Quality award, established supplier, at ADI Supplier Day (Jun 2019)", "https://analogdevices.gcs-web.com/news-releases/news-release-details/analog-devices-honors-top-suppliers-inaugural-supplier-day-2019"],
+  ["asmpt", "adi", "equip", "Best in Service and Responsiveness award at ADI Supplier Day (Jun 2019)", "https://analogdevices.gcs-web.com/news-releases/news-release-details/analog-devices-honors-top-suppliers-inaugural-supplier-day-2019"],
+  ["photronics", "adi", "mat", "Best in New Product Support award at ADI Supplier Day (Jun 2019)", "https://analogdevices.gcs-web.com/news-releases/news-release-details/analog-devices-honors-top-suppliers-inaugural-supplier-day-2019"],
+  ["ase", "cirrus", "pkg", "Named a primary assembly and test house in Cirrus Logic's FY2026 annual report (Mar 2026)", "https://s21.q4cdn.com/307563939/files/doc_financials/2026/ar/2026-Annual-Report.pdf"],
+  ["amkor", "cirrus", "pkg", "Named a primary assembly and test house in Cirrus Logic's FY2026 annual report (Mar 2026)", "https://s21.q4cdn.com/307563939/files/doc_financials/2026/ar/2026-Annual-Report.pdf"],
+  ["spil", "cirrus", "pkg", "Named a primary assembly and test house in Cirrus Logic's FY2026 annual report (Mar 2026)", "https://s21.q4cdn.com/307563939/files/doc_financials/2026/ar/2026-Annual-Report.pdf"],
+  ["jcet", "cirrus", "pkg", "STATS ChipPAC named a primary assembly and test house in FY2026 annual report (Mar 2026)", "https://s21.q4cdn.com/307563939/files/doc_financials/2026/ar/2026-Annual-Report.pdf"],
+  ["cadence", "socionext", "ip", "InnoStack AI agent for physical design of a large 3nm SoC (Oct 2026)", "https://iconnect007.com/article/152081/cadence-innostack-ai-agent-supports-socionexts-3nm-soc-design/152078/smt"],
+  ["arm", "socionext", "ip", "Neoverse CSS used for 32-core 2nm CPU chiplet built at TSMC (Oct 2023)", "https://www.eenewseurope.com/en/socionext-collaborates-with-arm-and-tsmc-on-2nm-chiplet-development/"],
+  ["synopsys", "socionext", "ip", "DesignWare HBM2E IP for 5nm AI and HPC SoCs (Jan 2021)", "https://news.synopsys.com/2021-01-12-Synopsys-and-Socionext-Expand-Collaboration-to-Deploy-HBM2E-IP-for-5-Nanometer-Process-in-AI-and-High-Performance-Computing-SoCs"],
+  ["intel", "socionext", "foundry", "Intel 18A-P added to Socionext's foundry mix for next-gen SoCs (Aug 2026)", "https://www.trendforce.com/news/2026/08/20/news-japans-socionext-adds-intels-18a-p-to-foundry-mix-alongside-tsmc/"],
+  ["arteris", "socionext", "ip", "FlexNoC interconnect and Resilience Package in 5nm automotive SoCs (Feb 2021)", "https://design-reuse.com/news/49420/arteris-ip-flexnoc-interconnect-resilience-package-socionext-5nm-automotive-chip.html"],
+  ["arteris", "renesas", "ip", "FlexNoC network-on-chip IP in R-Car Gen 5 X5H automotive SoC (Mar 2026)", "https://www.arteris.com/press-releases/arteris-network-on-chip-ip-deployed-in-renesas-next-gen-r-car-automotive-technology/"],
+  ["sifive", "renesas", "ip", "License to SiFive RISC-V core IP for automotive chips (Apr 2021)", "https://www.renesas.com/en/about/press-room/renesas-and-sifive-partner-jointly-develop-next-generation-high-end-risc-v-solutions-automotive"],
+  ["arm", "renesas", "ip", "Cortex-A720AE and Cortex-R52 cores in 3nm R-Car X5H SoC (Nov 2024)", "https://www.renesas.com/en/about/newsroom/renesas-unveils-industry-s-first-automotive-multi-domain-soc-built-3-nm-process-technology"]
+ ];
+ DL.forEach(([a,b,t,w,u])=>{if(!ORG[a]||!ORG[b]||!TY[t])return;if(LINKS.some(x=>x[0]===a&&x[1]===b))return;LINKS.push([a,b,t,w,u]);});
+ const addCo=(sid,ks)=>{const s=STG.find(x=>x.id===sid);if(!s)return;ks.forEach(k=>{if(ORG[k]&&!s.co.includes(k))s.co.push(k);});};
+ 
+})();}catch(e){console.warn('Supplier depth batch 15 block',e);}
+
 /* ---------- what the arcs say ---------- */
 const SOLESRC=new Set();
 {for(const pk in ALTPROD)if(ALTPROD[pk][0]==='!'&&P[pk])SOLESRC.add(P[pk].co);
