@@ -3714,6 +3714,36 @@ try{(function(){
  
 })();}catch(e){console.warn('Supplier depth batch 19 block',e);}
 
+/* ---------- Supplier depth audit, batch 20 (Dec 23 2026): 0 new companies, 14 publicly sourced links ---------- */
+try{(function(){
+ const near=s0=>{let bd=1e9,id=null;HUBS.forEach(h=>{const d=(h.lat-s0[1])**2+((h.lon-s0[2])*Math.cos(s0[1]*Math.PI/180))**2;if(d<bd){bd=d;id=h.id;}});return id;};
+ Object.assign(S,Object.fromEntries(Object.entries({}).filter(([k])=>!S[k])));
+ const N={};
+ for(const k in N){if(ORG[k])continue;const v=N[k];ORG[k]=[v[0],v[1],v[2],v[3]];const s0=S[v[2][0]];if(s0)ORG[k].hub=near(s0);
+  CO[k]={n:v[0],seg:v[1],hub:ORG[k].hub,sites:v[2],p:[],a:v[4],segLabel:v[5]};
+  const h=HUBS.find(x=>x.id===ORG[k].hub);if(h&&!h.eco.some(e=>e[3]===k))h.eco.push([v[0],v[1],v[5],k]);}
+ try{Object.assign(ORGURL,{});}catch(e){}
+ const DL=[
+  ["advantest", "kyec", "equip", "Verigy (now Advantest) V93000 SOC testers installed at KYEC for RF test (Sep 2010)", "https://www.globenewswire.com/news-release/2010/09/02/923442/0/en/Verigy-Installs-Multiple-V93000-SOC-Testers-at-KYEC.html"],
+  ["tel", "kyec", "equip", "KYEC bought 197 sets of production equipment from Tokyo Electron, about NT$1.03B (Apr 2026)", "https://wantrich.chinatimes.com/news/20260415900650-420101"],
+  ["tel", "pti", "equip", "Powertech ordered production equipment and parts from Tokyo Electron, NT$531M (Dec 2024)", "https://tw.stock.yahoo.com/news/%E5%85%AC%E5%91%8A-%E5%8A%9B%E6%88%90%E8%A8%82%E8%B3%BC%E6%A9%9F%E5%99%A8%E8%A8%AD%E5%82%99-070355963.html"],
+  ["towa", "pti", "equip", "Powertech ordered packaging equipment and parts from TOWA (Feb 2026)", "https://wantrich.chinatimes.com/news/20260223900442-420101"],
+  ["kla", "pti", "equip", "Powertech ordered packaging equipment and parts from KLA, NT$504M (Jun 2026)", "https://wantrich.chinatimes.com/news/20260602900606-420101"],
+  ["advantest", "pti", "equip", "Powertech test unit ordered test equipment from Advantest, NT$647M (Jul 2026)", "https://fubon-ebrokerdj.fbs.com.tw//z/zc/zcv/zcvz/zcvz_C0BC9AB6-9E33-4107-9774-A7051E54042E.djhtm"],
+  ["amat", "kinsus", "equip", "Kinsus ordered production equipment from Applied NEXX (Applied Materials), NT$544M (Jul 2026)", "https://fubon-ebrokerdj.fbs.com.tw//z/zc/zcv/zcvz/zcvz_AC4706E6-0FD2-412E-B745-7626632ACF36.djhtm"],
+  ["pti", "micron", "pkg", "Memory packaging and test; Micron named a key Powertech customer (Aug 2026)", "https://www.trendforce.com/news/2026/08/31/news-powertech-plans-nt70b-push-for-worlds-first-panel-level-ai-chip-packaging-in-2027-potentially-ahead-of-tsmc/"],
+  ["pti", "kioxia", "pkg", "Memory packaging and test; Kioxia named a key Powertech customer (Aug 2026)", "https://www.trendforce.com/news/2026/08/31/news-powertech-plans-nt70b-push-for-worlds-first-panel-level-ai-chip-packaging-in-2027-potentially-ahead-of-tsmc/"],
+  ["pti", "sandisk", "pkg", "Memory packaging and test; SanDisk named a key Powertech customer (Aug 2026)", "https://www.trendforce.com/news/2026/08/31/news-powertech-plans-nt70b-push-for-worlds-first-panel-level-ai-chip-packaging-in-2027-potentially-ahead-of-tsmc/"],
+  ["pti", "broadcom", "pkg", "Broadcom booked Powertech 2027 panel-level packaging capacity; planned JV (Aug 2026)", "https://www.trendforce.com/news/2026/08/31/news-powertech-plans-nt70b-push-for-worlds-first-panel-level-ai-chip-packaging-in-2027-potentially-ahead-of-tsmc/"],
+  ["chipmos", "samsung", "pkg", "Assembly and test services; Samsung named a ChipMOS customer (Aug 2017)", "https://www.taipeitimes.com/News/biz/archives/2017/08/15/2003676525"],
+  ["chipmos", "novatek", "pkg", "Display driver IC assembly and test for Novatek (Aug 2017)", "https://www.taipeitimes.com/News/biz/archives/2017/08/15/2003676525"],
+  ["pegatron", "kinsus", "deal", "Pegatron is Kinsus's parent company (Jun 2020)", "https://www.taipeitimes.com/News/biz/archives/2020/06/15/2003738214"]
+ ];
+ DL.forEach(([a,b,t,w,u])=>{if(!ORG[a]||!ORG[b]||!TY[t])return;if(LINKS.some(x=>x[0]===a&&x[1]===b))return;LINKS.push([a,b,t,w,u]);});
+ const addCo=(sid,ks)=>{const s=STG.find(x=>x.id===sid);if(!s)return;ks.forEach(k=>{if(ORG[k]&&!s.co.includes(k))s.co.push(k);});};
+ 
+})();}catch(e){console.warn('Supplier depth batch 20 block',e);}
+
 /* ---------- what the arcs say ---------- */
 const SOLESRC=new Set();
 {for(const pk in ALTPROD)if(ALTPROD[pk][0]==='!'&&P[pk])SOLESRC.add(P[pk].co);
