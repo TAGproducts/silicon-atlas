@@ -3432,6 +3432,61 @@ try{(function(){
  addCo("fab",["epson"]);addCo("design",["nuvoton", "elmos"]);
 })();}catch(e){console.warn('Supplier depth batch 12 block',e);}
 
+/* ---------- Supplier depth audit, batch 13 (Dec 23 2026): 2 new companies, 39 publicly sourced links ---------- */
+try{(function(){
+ const near=s0=>{let bd=1e9,id=null;HUBS.forEach(h=>{const d=(h.lat-s0[1])**2+((h.lon-s0[2])*Math.cos(s0[1]*Math.PI/180))**2;if(d<bd){bd=d;id=h.id;}});return id;};
+ Object.assign(S,Object.fromEntries(Object.entries({"campbell": ["Campbell, CA", 37.29, -121.95]}).filter(([k])=>!S[k])));
+ const N={"arteris": ["Arteris", "design", ["campbell"], ["Arteris IP", "Arteris Inc."], "Arteris makes interconnect and cache IP for chips, plus software that automates SoC assembly, for AI, automotive and enterprise silicon.", "Network-on-chip IP"], "mips": ["MIPS", "design", ["santaclara"], ["MIPS Technologies", "MIPS by GF"], "MIPS develops highly scalable RISC and RISC-V processor IP for high-end automotive, computing and communications applications.", "RISC-V CPU IP"]};
+ for(const k in N){if(ORG[k])continue;const v=N[k];ORG[k]=[v[0],v[1],v[2],v[3]];const s0=S[v[2][0]];if(s0)ORG[k].hub=near(s0);
+  CO[k]={n:v[0],seg:v[1],hub:ORG[k].hub,sites:v[2],p:[],a:v[4],segLabel:v[5]};
+  const h=HUBS.find(x=>x.id===ORG[k].hub);if(h&&!h.eco.some(e=>e[3]===k))h.eco.push([v[0],v[1],v[5],k]);}
+ try{Object.assign(ORGURL,{"arteris": "https://www.arteris.com", "mips": "https://mips.com"});}catch(e){}
+ const DL=[
+  ["st", "mobileye", "foundry", "Makes or sources all EyeQ chips and designs their back-end package (Feb 2026)", "https://www.sec.gov/Archives/edgar/data/1910139/000110465926014300/mbly-20251227x10k.htm"],
+  ["quanta", "mobileye", "pkg", "Develops and assembles Mobileye ECUs incl. SuperVision reference design (Feb 2026)", "https://www.sec.gov/Archives/edgar/data/1910139/000110465926014300/mbly-20251227x10k.htm"],
+  ["intel", "mobileye", "deal", "Majority owner and strategic partner; gives access to mmWave radar tech (Feb 2026)", "https://www.sec.gov/Archives/edgar/data/1910139/000110465926014300/mbly-20251227x10k.htm"],
+  ["mobileye", "intel", "chips", "Sells EyeQ SoCs to Intel for internal use under master agreement (Feb 2026)", "https://www.sec.gov/Archives/edgar/data/1910139/000110465926014300/mbly-20251227x10k.htm"],
+  ["arteris", "mobileye", "ip", "FlexNoC interconnect IP licensed for EyeQ5 ADAS SoC (Sep 2016)", "https://www.arteris.com/press-releases/mobileye-licenses-arteris-flexnoc-physical-and-resilience-ip-for-eyeq5-adas/"],
+  ["mips", "mobileye", "ip", "eVocore P8700 CPU IP for next-gen EyeQ; MIPS cores since EyeQ2 (Dec 2022)", "https://www.mips.com/news/mips-partners-with-mobileye-to-accelerate-next-generation-autonomous-driving-technologies-and-advanced-driver-assistance-systems"],
+  ["psmc", "omnivision", "foundry", "Powerchip makes image-sensor wafers alongside TSMC (Jun 2015)", "https://www.sec.gov/Archives/edgar/data/0001106851/000104746915005854/a2225024z10-k.htm"],
+  ["huahong", "omnivision", "foundry", "Shanghai Huali (Hua Hong group) makes image-sensor wafers (Jun 2015)", "https://www.sec.gov/Archives/edgar/data/0001106851/000104746915005854/a2225024z10-k.htm"],
+  ["kyec", "omnivision", "pkg", "Primary wafer probe testing for image sensors (Jun 2015)", "https://www.sec.gov/Archives/edgar/data/0001106851/000104746915005854/a2225024z10-k.htm"],
+  ["omnivision", "foxconn", "chips", "Image sensors; Foxconn was a 10%+ revenue OEM customer (Jun 2015)", "https://www.sec.gov/Archives/edgar/data/0001106851/000104746915005854/a2225024z10-k.htm"],
+  ["omnivision", "wpg", "chips", "World Peace (WPG) was a 10%+ revenue distributor of its sensors (Jun 2015)", "https://www.sec.gov/Archives/edgar/data/0001106851/000104746915005854/a2225024z10-k.htm"],
+  ["gf", "nordic", "foundry", "Second source for 22nm nRF54 Series wafers alongside TSMC (Mar 2025)", "https://nordicsemi.com/-/media/Investor-Relations-and-QA/Annual-Reports/2024/Annual-Report-2024.pdf"],
+  ["imagination", "nordic", "deal", "Nordic acquired Imagination's Wi-Fi assets (Mar 2025)", "https://nordicsemi.com/-/media/Investor-Relations-and-QA/Annual-Reports/2024/Annual-Report-2024.pdf"],
+  ["arm", "nordic", "ip", "Multi-year Arm Total Access license; Cortex-M cores in nRF chips (Feb 2024)", "https://www.nordicsemi.com/Nordic-news/2024/02/Nordic-Semiconductor-and-Arm-reaffirm-partnership"],
+  ["arm", "synaptics", "ip", "Cortex-A55, Cortex-M52 and Mali GPU IP in Astra SL2610 processors (Oct 2025)", "https://www.synaptics.com/sl2610-press-release"],
+  ["google", "synaptics", "ip", "Coral NPU RISC-V ML accelerator IP in Astra SL2610 (Oct 2025)", "https://www.synaptics.com/sl2610-press-release"],
+  ["broadcom", "synaptics", "deal", "Synaptics bought Broadcom GPS technology assets (Aug 2024)", "https://sec.gov/Archives/edgar/data/817720/000095017024100261/syna-20240629.htm"],
+  ["renesas", "synaptics", "deal", "Synaptics acquired Renesas SP Drivers display-driver business (Nov 2015)", "https://www.macrumors.com/2015/11/05/apple-orders-lcd-driver-ics-synaptics-iphone-7/"],
+  ["synaptics", "apple", "chips", "LCD display driver chips for iPhones (Nov 2015)", "https://www.macrumors.com/2015/11/05/apple-orders-lcd-driver-ics-synaptics-iphone-7/"],
+  ["synaptics", "dell", "chips", "Touch and human-interface chips; leading OEM customer (Aug 2017)", "https://www.sec.gov/Archives/edgar/data/817720/000156459017017839/syna-10k_20170624.htm"],
+  ["synaptics", "hp", "chips", "Touch and human-interface chips; leading OEM customer (Aug 2017)", "https://www.sec.gov/Archives/edgar/data/817720/000156459017017839/syna-10k_20170624.htm"],
+  ["synaptics", "huawei", "chips", "Touch and display chips; leading OEM customer (Aug 2017)", "https://www.sec.gov/Archives/edgar/data/817720/000156459017017839/syna-10k_20170624.htm"],
+  ["synaptics", "lenovo", "chips", "Touch and human-interface chips; leading OEM customer (Aug 2017)", "https://www.sec.gov/Archives/edgar/data/817720/000156459017017839/syna-10k_20170624.htm"],
+  ["synaptics", "xiaomi", "chips", "Touch and display chips; leading OEM customer (Aug 2017)", "https://www.sec.gov/Archives/edgar/data/817720/000156459017017839/syna-10k_20170624.htm"],
+  ["synaptics", "digikey", "chips", "Authorized distributor of Synaptics chips (Dec 2026)", "https://www.synaptics.com/company/partnerships"],
+  ["synaptics", "mouser", "chips", "Authorized distributor of Synaptics chips (Dec 2026)", "https://www.synaptics.com/company/partnerships"],
+  ["synaptics", "macnica", "chips", "Distribution partner for Synaptics chips (Dec 2026)", "https://www.synaptics.com/company/partnerships"],
+  ["synaptics", "wpg", "chips", "Distribution partner for Synaptics chips (Dec 2026)", "https://www.synaptics.com/company/partnerships"],
+  ["nxp", "goodix", "deal", "Goodix bought NXP's Voice and Audio Solutions business for $165M (Aug 2019)", "https://bits-chips.com/article/nxp-sells-audio-business-to-chinese-firm/"],
+  ["goodix", "samsung", "chips", "Goodix sensor, touch and connectivity chips used in Samsung products (Mar 2025)", "https://static.cninfo.com.cn/finalpage/2025-03-21/1222858298.PDF"],
+  ["goodix", "google", "chips", "Goodix sensor, touch and connectivity chips used in Google products (Mar 2025)", "https://static.cninfo.com.cn/finalpage/2025-03-21/1222858298.PDF"],
+  ["goodix", "amazon", "chips", "Goodix sensor, touch and connectivity chips used in Amazon products (Mar 2025)", "https://static.cninfo.com.cn/finalpage/2025-03-21/1222858298.PDF"],
+  ["goodix", "dell", "chips", "Goodix sensor, touch and connectivity chips used in Dell products (Mar 2025)", "https://static.cninfo.com.cn/finalpage/2025-03-21/1222858298.PDF"],
+  ["goodix", "huawei", "chips", "Goodix sensor, touch and connectivity chips used in Huawei products (Mar 2025)", "https://static.cninfo.com.cn/finalpage/2025-03-21/1222858298.PDF"],
+  ["goodix", "xiaomi", "chips", "Goodix sensor, touch and connectivity chips used in Xiaomi products (Mar 2025)", "https://static.cninfo.com.cn/finalpage/2025-03-21/1222858298.PDF"],
+  ["goodix", "lenovo", "chips", "Goodix sensor, touch and connectivity chips used in Lenovo products (Mar 2025)", "https://static.cninfo.com.cn/finalpage/2025-03-21/1222858298.PDF"],
+  ["umc", "allegro", "foundry", "Long-term deal making UMC Allegro's primary foundry wafer maker (Jul 2018)", "https://www.allegromicro.com/en/about-allegro/newsroom/press-releases/2018/allegro-umc-pr"],
+  ["ase", "allegro", "pkg", "Added as assembly site for Allegro motor-driver ICs (Apr 2023)", "https://www.mouser.com/PCN/Allegro_MicroSystems_ASE_Assembly_addition_Information_note.pdf"],
+  ["allegro", "geely", "chips", "Geely named Allegro a Best Cooperation Supplier of 2022 (Jan 2023)", "https://www.allegromicro.com/en/about-allegro/newsroom/press-releases/2023/allegro-awards"]
+ ];
+ DL.forEach(([a,b,t,w,u])=>{if(!ORG[a]||!ORG[b]||!TY[t])return;if(LINKS.some(x=>x[0]===a&&x[1]===b))return;LINKS.push([a,b,t,w,u]);});
+ const addCo=(sid,ks)=>{const s=STG.find(x=>x.id===sid);if(!s)return;ks.forEach(k=>{if(ORG[k]&&!s.co.includes(k))s.co.push(k);});};
+ addCo("design",["arteris", "mips"]);
+})();}catch(e){console.warn('Supplier depth batch 13 block',e);}
+
 /* ---------- what the arcs say ---------- */
 const SOLESRC=new Set();
 {for(const pk in ALTPROD)if(ALTPROD[pk][0]==='!'&&P[pk])SOLESRC.add(P[pk].co);
