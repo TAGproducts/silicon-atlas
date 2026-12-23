@@ -3782,6 +3782,42 @@ try{(function(){
  
 })();}catch(e){console.warn('Supplier depth batch 21 block',e);}
 
+/* ---------- Supplier depth audit, batch 22 (Dec 23 2026): 1 new companies, 20 publicly sourced links ---------- */
+try{(function(){
+ const near=s0=>{let bd=1e9,id=null;HUBS.forEach(h=>{const d=(h.lat-s0[1])**2+((h.lon-s0[2])*Math.cos(s0[1]*Math.PI/180))**2;if(d<bd){bd=d;id=h.id;}});return id;};
+ Object.assign(S,Object.fromEntries(Object.entries({}).filter(([k])=>!S[k])));
+ const N={"adeia": ["Adeia", "services", ["sanjose"], ["Xperi (IP licensing)", "Invensas"], "A leading R&D and intellectual property licensing company whose portfolios include semiconductor hybrid bonding patents.", "Hybrid bonding IP"]};
+ for(const k in N){if(ORG[k])continue;const v=N[k];ORG[k]=[v[0],v[1],v[2],v[3]];const s0=S[v[2][0]];if(s0)ORG[k].hub=near(s0);
+  CO[k]={n:v[0],seg:v[1],hub:ORG[k].hub,sites:v[2],p:[],a:v[4],segLabel:v[5]};
+  const h=HUBS.find(x=>x.id===ORG[k].hub);if(h&&!h.eco.some(e=>e[3]===k))h.eco.push([v[0],v[1],v[5],k]);}
+ try{Object.assign(ORGURL,{"adeia": "https://adeia.com"});}catch(e){}
+ const DL=[
+  ["ibm", "rapidus", "ip", "2nm process partner; transfers chiplet packaging tech to Rapidus (Jun 2024)", "https://newsroom.ibm.com/2024-06-03-Rapidus-and-IBM-Expand-Collaboration-to-Chiplet-Packaging-Technology-for-2nm-Generation-Semiconductors"],
+  ["siemenseda", "rapidus", "ip", "Calibre-based 2nm PDK and design-to-manufacturing reference flow (Jun 2025)", "https://news.siemens.com/de-ch/rapidus-siemens-eda/"],
+  ["keysight", "rapidus", "ip", "Parametric test and yield analytics for high-precision 2nm GAA PDK (Aug 2025)", "https://www.prnewswire.com/news-releases/rapidus-announces-strategic-collaboration-with-keysight-to-improve-yield-and-achieve-high-precision-pdk-for-2nm-gaa-semiconductors-302537950.html"],
+  ["fujifilm", "rapidus", "mat", "Resists, CMP slurries, cleaners and process co-development; ¥5B investor (Feb 2026)", "https://www.fujifilm.com/uk/en/news/hq/13377"],
+  ["cealeti", "rapidus", "ip", "Joint research on 1nm-class transistor structures with Rapidus (Nov 2023)", "https://www.tomshardware.com/tech-industry/manufacturing/rapidus-to-develop-1nm-process-technology-with-leti-and-the-university-of-tokyo"],
+  ["imec", "rapidus", "ip", "R&D partner extending Rapidus process research (Aug 2026)", "https://futurumgroup.com/insights/rapidus-iim-1-fab-construction-is-completed-will-cadence-make-it-the-first-agentic-foundry/"],
+  ["arm", "rapidus", "ip", "IP associate in Rapidus CORE 2nm design ecosystem (Dec 2026)", "https://futurumgroup.com/insights/rapidus-doubles-its-ecosystem-can-core-challenge-tsmc-at-2nm/"],
+  ["advantest", "rapidus", "pkg", "Test partner in Rapidus CORE chiplet-solution ecosystem (Dec 2026)", "https://futurumgroup.com/insights/rapidus-doubles-its-ecosystem-can-core-challenge-tsmc-at-2nm/"],
+  ["kyocera", "rapidus", "pkg", "Package substrate partner in Rapidus CORE chiplet-solution ecosystem (Dec 2026)", "https://futurumgroup.com/insights/rapidus-doubles-its-ecosystem-can-core-challenge-tsmc-at-2nm/"],
+  ["sony", "rapidus", "deal", "Existing Rapidus shareholder, expected to invest more (Jan 2026)", "https://www.trendforce.com/news/2026/01/21/news-jx-advanced-metals-reportedly-plans-%C2%A55b-investment-in-rapidus-along-with-critical-materials-supply/"],
+  ["st", "sanan", "deal", "Chongqing 200mm SiC device JV with Sanan; Sanan to supply its substrates (Jun 2023)", "https://www.sec.gov/Archives/edgar/data/932787/000094787123000665/ss2156489_6k.htm"],
+  ["nxp", "vsmc", "deal", "Holds 40% of the VSMC 300mm Singapore joint venture with VIS (May 2025)", "https://marklapedus.substack.com/p/tsmc-to-sell-equipment-to-new-foundry"],
+  ["infineon", "semikron", "chips", "IGBT and diode chipsets for EV traction inverter power modules (Jul 2023)", "https://www.semikron-danfoss.com/ja-jp/about-semikron-danfoss/news-events/news/infineon-and-semikron-danfoss-strengthen-partnership"],
+  ["st", "semikron", "chips", "STPOWER SiC MOSFET bare dice for Semikron eMPack EV modules (May 2022)", "https://www.eejournal.com/industry_news/stmicroelectronics-cooperates-with-semikron-to-integrate-silicon-carbide-power-technology-in-next-generation-electric-vehicle-drives/"],
+  ["melco", "semikron", "ip", "Jointly developed new standard 3-level power module package (Jun 2026)", "https://www.mitsubishielectric.com/en/pr/2026/0608_sd/"],
+  ["semikron", "zf", "power", "Si and SiC power modules for ZF e-drive volume projects (Nov 2019)", "https://www.danfoss.com/en-us/about-danfoss/news/cf/zf-and-danfoss-seal-strategic-partnership"],
+  ["semikron", "vincotech", "ip", "Renewed MiniSKiiP package cooperation for multiple sourcing (Jun 2024)", "https://www.vincotech.com/company/news-events/vincotech-and-semikron-danfoss-renew-cooperation-agreement-for-miniskiip-packaging-technology/"],
+  ["rohm", "lapis", "deal", "Parent company; LAPIS runs ROHM's Miyazaki No.2 SiC plant (Nov 2024)", "https://www.rohm.com/media/241105"],
+  ["adeia", "lapis", "ip", "DBI Ultra hybrid bonding know-how transfer and patent license (May 2022)", "https://investor.xperi.com/news/news-details/2022/Xperi-and-LAPIS-a-ROHM-Group-Company-Enter-into-Hybrid-Bonding-License-Agreement/default.aspx"],
+  ["magnachip", "samsung", "chips", "Standard products; Samsung Display a top customer per FY2024 10-K (Mar 2025)", "https://www.sec.gov/Archives/edgar/data/1325702/000119312525054851/d920621d10k.htm"]
+ ];
+ DL.forEach(([a,b,t,w,u])=>{if(!ORG[a]||!ORG[b]||!TY[t])return;if(LINKS.some(x=>x[0]===a&&x[1]===b))return;LINKS.push([a,b,t,w,u]);});
+ const addCo=(sid,ks)=>{const s=STG.find(x=>x.id===sid);if(!s)return;ks.forEach(k=>{if(ORG[k]&&!s.co.includes(k))s.co.push(k);});};
+ 
+})();}catch(e){console.warn('Supplier depth batch 22 block',e);}
+
 /* ---------- what the arcs say ---------- */
 const SOLESRC=new Set();
 {for(const pk in ALTPROD)if(ALTPROD[pk][0]==='!'&&P[pk])SOLESRC.add(P[pk].co);
