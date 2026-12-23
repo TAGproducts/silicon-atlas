@@ -3254,6 +3254,59 @@ try{(function(){
  
 })();}catch(e){console.warn('Supplier depth batch 9 block',e);}
 
+/* ---------- Supplier depth audit, batch 10 (Dec 23 2026): 1 new companies, 37 publicly sourced links ---------- */
+try{(function(){
+ const near=s0=>{let bd=1e9,id=null;HUBS.forEach(h=>{const d=(h.lat-s0[1])**2+((h.lon-s0[2])*Math.cos(s0[1]*Math.PI/180))**2;if(d<bd){bd=d;id=h.id;}});return id;};
+ Object.assign(S,Object.fromEntries(Object.entries({"rockville": ["Rockville, US", 39.08, -77.15]}).filter(([k])=>!S[k])));
+ const N={"ceva": ["Ceva", "design", ["rockville"], ["CEVA", "Ceva, Inc.", "CEVA DSP"], "Ceva creates and licenses silicon and software IP for wireless connectivity, smart sensing and edge AI.", "DSP and wireless IP"]};
+ for(const k in N){if(ORG[k])continue;const v=N[k];ORG[k]=[v[0],v[1],v[2],v[3]];const s0=S[v[2][0]];if(s0)ORG[k].hub=near(s0);
+  CO[k]={n:v[0],seg:v[1],hub:ORG[k].hub,sites:v[2],p:[],a:v[4],segLabel:v[5]};
+  const h=HUBS.find(x=>x.id===ORG[k].hub);if(h&&!h.eco.some(e=>e[3]===k))h.eco.push([v[0],v[1],v[5],k]);}
+ try{Object.assign(ORGURL,{"ceva": "https://www.ceva-ip.com/"});}catch(e){}
+ const DL=[
+  ["vis", "mps", "foundry", "VIS makes MPS power chips on 200mm wafers in Singapore and Taiwan (Dec 2022)", "https://www.streetinsider.com/Press+Releases/Monolithic+Power+Systems+Signs+Agreement+with+Vanguard+International+to+Secure+Semiconductor+Supply/20955775.html"],
+  ["mps", "mouser", "chips", "Mouser is an authorized distributor of MPS power ICs (Dec 2026)", "https://www.mouser.com/monolithicpowersystems/"],
+  ["tsmc", "lattice", "foundry", "TSMC develops and makes Lattice FPGAs on 16nm (Feb 2024)", "https://www.sec.gov/Archives/edgar/data/855658/000143774924004522/lscc20231206_10k.htm"],
+  ["umc", "lattice", "foundry", "UMC and its Japan fab USJC make Lattice FPGA wafers (Feb 2024)", "https://www.sec.gov/Archives/edgar/data/855658/000143774924004522/lscc20231206_10k.htm"],
+  ["ase", "lattice", "pkg", "ASE is Lattice's primary assembly and test supplier (Feb 2024)", "https://www.sec.gov/Archives/edgar/data/855658/000143774924004522/lscc20231206_10k.htm"],
+  ["amkor", "lattice", "pkg", "Amkor is a qualified second-source assembly partner for Lattice (Feb 2024)", "https://www.sec.gov/Archives/edgar/data/855658/000143774924004522/lscc20231206_10k.htm"],
+  ["kyec", "lattice", "pkg", "KYEC in Taiwan is Lattice's second source for wafer sort (Feb 2024)", "https://www.sec.gov/Archives/edgar/data/855658/000143774924004522/lscc20231206_10k.htm"],
+  ["synopsys", "lattice", "ip", "Multi-year OEM deal for Synplify FPGA synthesis in Lattice tools (Sep 2019)", "https://design-reuse.com/news/46823/lattice-synopsys-fpga-synthesis-tools-partnership.html"],
+  ["siemenseda", "lattice", "ip", "Mentor ModelSim OEM simulator bundled in Lattice Radiant software (Nov 2020)", "https://latticesemi.com/en/About/Newsroom/PressReleases/2020/202033Radiant"],
+  ["smic", "silabs", "foundry", "SMIC and TSMC make most of Silicon Labs' wafers (Feb 2026)", "https://www.sec.gov/Archives/edgar/data/1038074/000103807426000005/slab-20260103.htm"],
+  ["vis", "silabs", "foundry", "Vanguard is a Silicon Labs foundry partner (Feb 2015)", "https://www.sec.gov/Archives/edgar/data/0001038074/000104746915000641/a2222910z10-k.htm"],
+  ["gf", "silabs", "foundry", "GF to make Silicon Labs wireless SoCs on 40nm ULP in Malta, NY (Oct 2025)", "https://news.silabs.com/2025-10-30-GlobalFoundries-and-Silicon-Labs-Expand-Partnership-to-Accelerate-Wireless-Connectivity-Solutions-and-Strengthen-U-S-Chip-Manufacturing?asPDF=1"],
+  ["ase", "silabs", "pkg", "ASE Chung-Li is an assembly, test and ship site for Silicon Labs (Nov 2023)", "https://silabs.com/documents/public/pcns/2311221491-Additional-Assembly-Test-Ship-Site-for-EFM8BB5152-QFN-3x3QFN-5x5.pdf"],
+  ["spil", "silabs", "pkg", "SPIL added as an assembly site for Silicon Labs Si44xx parts (Nov 2016)", "https://www.silabs.com/documents/public/pcns/PCN-1611164-Additional-Assembly-Test-Ship-site-for-Si44xx-(20QFN-4x4)-SPIL-KYEC.pdf"],
+  ["kyec", "silabs", "pkg", "KYEC Tongluo added as assembly and test site for Silicon Labs Si44xx (Nov 2016)", "https://www.silabs.com/documents/public/pcns/PCN-1611164-Additional-Assembly-Test-Ship-site-for-Si44xx-(20QFN-4x4)-SPIL-KYEC.pdf"],
+  ["silabs", "arrow", "chips", "Arrow Electronics is a major distributor of Silicon Labs chips (Feb 2026)", "https://www.sec.gov/Archives/edgar/data/1038074/000103807426000005/slab-20260103.htm"],
+  ["silabs", "avnet", "chips", "Avnet was a top distributor of Silicon Labs chips, 12% of revenue (Feb 2015)", "https://www.sec.gov/Archives/edgar/data/0001038074/000104746915000641/a2222910z10-k.htm"],
+  ["ti", "silabs", "deal", "Texas Instruments agrees to acquire Silicon Labs for about $7.5B (Feb 2026)", "https://news.silabs.com/2026-02-04-Texas-Instruments-to-acquire-Silicon-Labs"],
+  ["umc", "realtek", "foundry", "Realtek raised Wi-Fi chip orders with UMC as inventories ran out (May 2024)", "https://www.trendforce.com/news/2024/05/27/news-umcs-global-and-local-orders-surge-amid-u-s-tariffs-on-china-and-networking-market-recovery/"],
+  ["imagination", "realtek", "ip", "Realtek licensed IMG BXE-4-32 GPU for its DTV SoC (Jul 2021)", "https://www.imaginationtech.com/news/realtek-selects-imagination-gpu-for-use-in-dtv/"],
+  ["cadence", "realtek", "ip", "Realtek licensed Cadence Tensilica HiFi audio/voice DSP core (Aug 2013)", "https://us.design-reuse.com/news/32666/realtek-cadence-tensilica-hifi-audio-voice-dsp.html"],
+  ["tsmc", "novatek", "foundry", "Novatek builds DTV SoCs on TSMC 22nm ULP (Mar 2019)", "https://developer.arm.com/community/arm-community-blogs/b/soc-design-and-simulation-blog/posts/novatek-advancing-digital-television-with-arm-pop-ip-on-tsmc-22nm-ulp"],
+  ["arm", "novatek", "ip", "Novatek uses Arm Artisan POP physical IP for DTV SoCs (Mar 2019)", "https://developer.arm.com/community/arm-community-blogs/b/soc-design-and-simulation-blog/posts/novatek-advancing-digital-television-with-arm-pop-ip-on-tsmc-22nm-ulp"],
+  ["synopsys", "novatek", "ip", "Synopsys MIPI IP and memories in Novatek mobile display SoC (May 2022)", "https://synopsys.com/success-stories/novatek-achieves-first-pass-silicon-success-for-mobile-display-soc.html"],
+  ["ceva", "novatek", "ip", "Novatek licensed Ceva SP500 sensor-hub DSP for IP camera SoC (Dec 2022)", "https://us.design-reuse.com/news/53125/novatek-ceva-sensor-hub-dsp-multi-sensor-ip-camera-soc.html"],
+  ["novatek", "huawei", "chips", "Novatek supplied OLED display driver ICs for Huawei phones (Mar 2020)", "https://thelec.net/news/articleView.html?idxno=756"],
+  ["gf", "ambarella", "foundry", "GlobalFoundries supplies some Ambarella products (Mar 2022)", "https://www.sec.gov/Archives/edgar/data/1280263/000156459022013224/amba-10k_20220131.htm"],
+  ["jcet", "ambarella", "pkg", "STATS ChipPAC assembles and tests Ambarella SoCs made by Samsung (Mar 2022)", "https://www.sec.gov/Archives/edgar/data/1280263/000156459022013224/amba-10k_20220131.htm"],
+  ["ase", "ambarella", "pkg", "ASE assembles Ambarella chips, including GF-made products (Mar 2022)", "https://www.sec.gov/Archives/edgar/data/1280263/000156459022013224/amba-10k_20220131.htm"],
+  ["kyec", "ambarella", "pkg", "KYEC handles final testing of Ambarella products (Mar 2022)", "https://www.sec.gov/Archives/edgar/data/1280263/000156459022013224/amba-10k_20220131.htm"],
+  ["arm", "ambarella", "ip", "Ambarella SoCs feature up to 16 Arm CPU cores (Mar 2022)", "https://www.sec.gov/Archives/edgar/data/1280263/000156459022013224/amba-10k_20220131.htm"],
+  ["tsmc", "ambarella", "foundry", "TSMC made Ambarella chips supplied through GUC (Mar 2015)", "https://www.sec.gov/Archives/edgar/data/0001280263/000156459015002116/amba-10k_20150131.htm"],
+  ["guc", "ambarella", "foundry", "GUC supplied Ambarella SoCs made at TSMC (Mar 2015)", "https://www.sec.gov/Archives/edgar/data/0001280263/000156459015002116/amba-10k_20150131.htm"],
+  ["pti", "ambarella", "pkg", "Powertech assembled GUC-supplied Ambarella products (Mar 2015)", "https://www.sec.gov/Archives/edgar/data/0001280263/000156459015002116/amba-10k_20150131.htm"],
+  ["cadence", "ambarella", "ip", "Ambarella adopted Cadence Clarity 3D Solver for AI vision chips (Jun 2020)", "https://www.businesswire.com/news/home/20200601005209/en/Ambarella-Adopts-Cadence-Clarity-3D-Solver-AI"],
+  ["synopsys", "ambarella", "ip", "Synopsys DesignWare USB 2.0 and Ethernet IP in Ambarella A5 SoC (Sep 2009)", "https://www.synopsys.com/dw/doc.php/ss/ambarrella_ss.pdf"],
+  ["imagination", "ambarella", "ip", "Ambarella licensed Imagination POWERVR SGX graphics core (Aug 2008)", "https://us.design-reuse.com/news/21361/graphics-processor-core.html"]
+ ];
+ DL.forEach(([a,b,t,w,u])=>{if(!ORG[a]||!ORG[b]||!TY[t])return;if(LINKS.some(x=>x[0]===a&&x[1]===b))return;LINKS.push([a,b,t,w,u]);});
+ const addCo=(sid,ks)=>{const s=STG.find(x=>x.id===sid);if(!s)return;ks.forEach(k=>{if(ORG[k]&&!s.co.includes(k))s.co.push(k);});};
+ addCo("design",["ceva"]);
+})();}catch(e){console.warn('Supplier depth batch 10 block',e);}
+
 /* ---------- what the arcs say ---------- */
 const SOLESRC=new Set();
 {for(const pk in ALTPROD)if(ALTPROD[pk][0]==='!'&&P[pk])SOLESRC.add(P[pk].co);
