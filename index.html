@@ -3103,6 +3103,52 @@ try{(function(){
  
 })();}catch(e){console.warn('Supplier depth batch 4 block',e);}
 
+/* ---------- Supplier depth audit, batch 5 (Dec 23 2026): 2 new companies, 30 publicly sourced links ---------- */
+try{(function(){
+ const near=s0=>{let bd=1e9,id=null;HUBS.forEach(h=>{const d=(h.lat-s0[1])**2+((h.lon-s0[2])*Math.cos(s0[1]*Math.PI/180))**2;if(d<bd){bd=d;id=h.id;}});return id;};
+ Object.assign(S,Object.fromEntries(Object.entries({}).filter(([k])=>!S[k])));
+ const N={"resonac": ["Resonac", "mat", ["tokyo"], ["Resonac Corporation", "Showa Denko Materials", "Showa Denko"], "Japanese chemicals and materials maker, formerly Showa Denko Materials, supplying semiconductor materials and chemicals.", "Semiconductor materials"], "senju": ["Senju Metal Industry", "mat", ["tokyo"], ["Senju", "SMIC (Senju)"], "Makes soldering materials (solder alloys, paste, balls, semiconductor flux), reflow and soldering machines, sintered bearings and plating anodes.", "Solder materials"]};
+ for(const k in N){if(ORG[k])continue;const v=N[k];ORG[k]=[v[0],v[1],v[2],v[3]];const s0=S[v[2][0]];if(s0)ORG[k].hub=near(s0);
+  CO[k]={n:v[0],seg:v[1],hub:ORG[k].hub,sites:v[2],p:[],a:v[4],segLabel:v[5]};
+  const h=HUBS.find(x=>x.id===ORG[k].hub);if(h&&!h.eco.some(e=>e[3]===k))h.eco.push([v[0],v[1],v[5],k]);}
+ try{Object.assign(ORGURL,{"resonac": "https://www.resonac.com/jp", "senju": "https://www.senju.com/en/"});}catch(e){}
+ const DL=[
+  ["advantest", "ase", "equip", "Test equipment; ASE 2025 Best Supplier Award (Apr 2026)", "https://www.aseglobal.com/press-room/supplier-day-2026"],
+  ["kyocera", "ase", "mat", "ASE 2025 Best Supplier Award (Apr 2026)", "https://www.aseglobal.com/press-room/supplier-day-2026"],
+  ["lam", "ase", "equip", "Equipment; ASE 2025 Best Supplier Award (Apr 2026)", "https://www.aseglobal.com/press-room/supplier-day-2026"],
+  ["lintec", "ase", "mat", "Packaging materials; ASE 2025 Best Supplier Award (Apr 2026)", "https://www.aseglobal.com/press-room/supplier-day-2026"],
+  ["mitsuichem", "ase", "mat", "Mitsui Chemicals ICT Materia; ASE 2025 Best Supplier Award (Apr 2026)", "https://www.aseglobal.com/press-room/supplier-day-2026"],
+  ["murata", "ase", "chips", "Components; ASE 2025 Best Supplier Award (Apr 2026)", "https://www.aseglobal.com/press-room/supplier-day-2026"],
+  ["qnity", "ase", "mat", "Advanced packaging materials; ASE 2025 Best Supplier Award (Apr 2026)", "https://www.aseglobal.com/press-room/supplier-day-2026"],
+  ["canon", "ase", "equip", "Canon Semiconductor Equipment Taiwan; ASE Best Supplier of 2024 (Apr 2025)", "https://www.aseglobal.com/press-room/supplier-day-2025"],
+  ["nanyapcb", "ase", "pkg", "Package substrates; ASE Best Supplier of 2024 (Apr 2025)", "https://www.aseglobal.com/press-room/supplier-day-2025"],
+  ["shinko", "ase", "pkg", "Package substrates; ASE Best Supplier of 2024 (Apr 2025)", "https://www.aseglobal.com/press-room/supplier-day-2025"],
+  ["teradyne", "ase", "equip", "Test equipment; ASE Best Supplier of 2024 (Apr 2025)", "https://www.aseglobal.com/press-room/supplier-day-2025"],
+  ["tel", "ase", "equip", "Equipment; ASE Best Supplier of 2024 (Apr 2025)", "https://www.aseglobal.com/press-room/supplier-day-2025"],
+  ["resonac", "ase", "mat", "Packaging materials; ASE Best Supplier of 2024 (Apr 2025)", "https://www.aseglobal.com/press-room/supplier-day-2025"],
+  ["kinsus", "ase", "pkg", "IC substrates; ASE outstanding supplier award for FY2023 (Jun 2024)", "https://www.aseglobal.com/press-room/supplier-day-2024"],
+  ["unimicron", "ase", "pkg", "IC substrates; ASE outstanding supplier award for FY2023 (Jun 2024)", "https://www.aseglobal.com/press-room/supplier-day-2024"],
+  ["lginnotek", "ase", "pkg", "Named IC substrate supplier in ASE FY2022 20-F (Dec 2022)", "https://sec.gov/Archives/edgar/data/1122411/000119312523095811/d418771d20f.htm"],
+  ["samsungem", "ase", "pkg", "Named IC substrate supplier in ASE FY2022 20-F (Dec 2022)", "https://sec.gov/Archives/edgar/data/1122411/000119312523095811/d418771d20f.htm"],
+  ["henkel", "amkor", "mat", "Adhesives for SiP; Amkor Supplier Excellence Award (Apr 2025)", "https://amkor.com/blog/amkor-recognizes-henkel-adhesive-technologies-with-supplier-excellence-award/"],
+  ["asmpt", "amkor", "equip", "SMT equipment; Amkor Supplier Excellence Award 2025 (Dec 2025)", "https://smt.asmpt.com/en/news-center/news/asmpt-honoured-with-amkor-supplier-excellence-award-2025/"],
+  ["senju", "amkor", "mat", "Solder materials; Amkor Supplier Excellence Award 2025 (Dec 2025)", "https://www.senju.com/en/news/newsrelease/award/senju-metal-industry-co-ltd-receives-supplier-excellence-award-2025-from-amkor-technology-inc.php"],
+  ["advantest", "amkor", "equip", "Shipped its 1,000th V93000 Smart Scale tester to Amkor (Aug 2014)", "https://globenewswire.com/fr/news-release/2014/08/07/923382/0/en/Advantest-Ships-Milestone-1-000th-V93000-Smart-Scale-Tester-to-Long-Time-Customer-Amkor.html"],
+  ["amkor", "intel", "pkg", "EMIB packaging for Intel Foundry in Korea, Portugal and Arizona (Apr 2025)", "https://amkor.com/blog/amkor-intel-partnership-expands-us-emib-packaging-capacity/"],
+  ["suss", "spil", "equip", "ACS300 coater/developer for advanced packaging ordered by SPIL (Nov 2014)", "https://www.azom.com/news.aspx?newsID=42833"],
+  ["spil", "tsmc", "pkg", "Reported first outsourced CoWoS-S chip-on-wafer (CoW) orders from TSMC (Aug 2024)", "https://www.trendforce.com/news/2024/08/06/news-tsmc-assigns-cow-order-for-the-first-time-reportedly-to-osat-provider-spil/"],
+  ["spil", "intel", "pkg", "Named a top customer for 2005 in SPIL 20-F (Dec 2005)", "https://www.sec.gov/Archives/edgar/data/0001111759/000114554906000923/h00414e20vf.htm"],
+  ["spil", "marvell", "pkg", "Named a top customer for 2005 in SPIL 20-F (Dec 2005)", "https://www.sec.gov/Archives/edgar/data/0001111759/000114554906000923/h00414e20vf.htm"],
+  ["spil", "mediatek", "pkg", "Named a top customer for 2005 in SPIL 20-F (Dec 2005)", "https://www.sec.gov/Archives/edgar/data/0001111759/000114554906000923/h00414e20vf.htm"],
+  ["spil", "sandisk", "pkg", "Named a top customer for 2005 in SPIL 20-F (Dec 2005)", "https://www.sec.gov/Archives/edgar/data/0001111759/000114554906000923/h00414e20vf.htm"],
+  ["oci", "sksiltron", "wafer", "Semiconductor-grade polysilicon, $608M deal for 2029-2034 (Dec 2026)", "https://www.koreatimes.co.kr/business/companies/20261202/oci-signs-608-mil-polysilicon-supply-deal-with-sk-siltron"],
+  ["iqe", "sksiltron", "ip", "Strategic agreement to co-develop GaN epitaxial wafers (Oct 2022)", "https://amp.kedglobal.com/korean-chipmakers/newsView/ked202210110020"]
+ ];
+ DL.forEach(([a,b,t,w,u])=>{if(!ORG[a]||!ORG[b]||!TY[t])return;if(LINKS.some(x=>x[0]===a&&x[1]===b))return;LINKS.push([a,b,t,w,u]);});
+ const addCo=(sid,ks)=>{const s=STG.find(x=>x.id===sid);if(!s)return;ks.forEach(k=>{if(ORG[k]&&!s.co.includes(k))s.co.push(k);});};
+ addCo("procmat",["resonac", "senju"]);
+})();}catch(e){console.warn('Supplier depth batch 5 block',e);}
+
 /* ---------- what the arcs say ---------- */
 const SOLESRC=new Set();
 {for(const pk in ALTPROD)if(ALTPROD[pk][0]==='!'&&P[pk])SOLESRC.add(P[pk].co);
