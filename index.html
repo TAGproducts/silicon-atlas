@@ -3487,6 +3487,59 @@ try{(function(){
  addCo("design",["arteris", "mips"]);
 })();}catch(e){console.warn('Supplier depth batch 13 block',e);}
 
+/* ---------- Supplier depth audit, batch 14 (Dec 23 2026): 0 new companies, 37 publicly sourced links ---------- */
+try{(function(){
+ const near=s0=>{let bd=1e9,id=null;HUBS.forEach(h=>{const d=(h.lat-s0[1])**2+((h.lon-s0[2])*Math.cos(s0[1]*Math.PI/180))**2;if(d<bd){bd=d;id=h.id;}});return id;};
+ Object.assign(S,Object.fromEntries(Object.entries({}).filter(([k])=>!S[k])));
+ const N={};
+ for(const k in N){if(ORG[k])continue;const v=N[k];ORG[k]=[v[0],v[1],v[2],v[3]];const s0=S[v[2][0]];if(s0)ORG[k].hub=near(s0);
+  CO[k]={n:v[0],seg:v[1],hub:ORG[k].hub,sites:v[2],p:[],a:v[4],segLabel:v[5]};
+  const h=HUBS.find(x=>x.id===ORG[k].hub);if(h&&!h.eco.some(e=>e[3]===k))h.eco.push([v[0],v[1],v[5],k]);}
+ try{Object.assign(ORGURL,{});}catch(e){}
+ const DL=[
+  ["intel", "tower", "foundry", "Intel Fab 11X in New Mexico makes 300mm wafers for Tower's 65nm BCD flows (Sep 2023)", "https://www.intc.com/news-events/press-releases/detail/1643/intel-foundry-services-and-tower-semiconductor-announce-new"],
+  ["amat", "tower", "equip", "Five-year service contract for all Applied tools in Tower's Fab 2 (Apr 2009)", "https://investor.appliedmaterials.com/news-releases/news-release-details/tower-semiconductor-awards-multi-year-service-contract-applied"],
+  ["asmi", "tower", "equip", "A400 vertical furnace systems selected for Tower's Fab 2 (Sep 2002)", "https://en.globes.co.il/en/article-619468"],
+  ["iqe", "tower", "wafer", "Multi-year InP epiwafer supply for Tower's silicon photonics platforms (Jun 2026)", "https://www.photonicsonline.com/doc/iqe-and-tower-semiconductor-announce-multi-year-inp-epiwafer-supply-agreement-0001"],
+  ["cadence", "tower", "ip", "EDA design partner for Tower's process design kits (Dec 2026)", "https://towersemi.com/?p=264"],
+  ["synopsys", "tower", "ip", "EDA and IP partner for Tower's foundry processes (Dec 2026)", "https://towersemi.com/?p=264"],
+  ["siemenseda", "tower", "ip", "EDA partner supporting Tower's process design kits (Dec 2026)", "https://towersemi.com/?p=264"],
+  ["keysight", "tower", "ip", "EDA partner supporting Tower's process design kits (Dec 2026)", "https://towersemi.com/?p=264"],
+  ["silvaco", "tower", "ip", "EDA partner supporting Tower's process design kits (Dec 2026)", "https://towersemi.com/?p=264"],
+  ["arm", "tower", "ip", "IP partner offering cores on Tower's processes (Dec 2026)", "https://towersemi.com/?p=264"],
+  ["tower", "northrop", "foundry", "Northrop Grumman Supplier Excellence Award for performance (Mar 2025)", "https://towersemi.com/2025/03/17/03172025/"],
+  ["tower", "innolight", "foundry", "Makes InnoLight's 400G/800G transceiver chips on PH18 silicon photonics (Sep 2023)", "https://www.nasdaq.com/press-release/tower-semiconductor-and-innolight-partner-to-develop-multi-generation-silicon"],
+  ["amat", "skywater", "equip", "Applied Picosun Morpher ALD system installed in SkyWater's fab (Sep 2023)", "https://s27.q4cdn.com/656702482/files/doc_news/SkyWater-Installs-Atomic-Layer-Deposition-System-for-Development-and-Production-of-Advanced-Technologies-2023.pdf"],
+  ["nordson", "skywater", "equip", "D9650 C-SAM acoustic inspection tool installed at SkyWater Florida (Jul 2023)", "https://www.businesswire.com/news/home/20230728910880/en/SkyWater-Florida-and-BRIDG-Announce-Installation-of-Nordson%E2%80%99s-Leading-C-SAM-System-to-Enhance-Metrology-Capabilities-at-the-Center-for-Neovation"],
+  ["suss", "skywater", "equip", "XBC300 Gen2 hybrid bonding tool for SkyWater-run Florida packaging center (Jul 2024)", "https://suss.com/cn/news/technical-publications/suss-microtec-xbc300-gen2-neovation-microelectronics"],
+  ["mitll", "skywater", "ip", "Licensed its 90nm FDSOI CMOS process to SkyWater for rad-hard chips (Jun 2020)", "https://www.businesswire.com/news/home/20200611005291/en/SkyWater-Licenses-Key-FDSOI-Technology-from-MIT-Lincoln-Laboratory-Moves-Up-Availability-of-its-90-nm-Strategic-Rad-Hard-by-Process-Offering"],
+  ["skywater", "psiquantum", "foundry", "Makes PsiQuantum's silicon photonic chips on 200mm wafers in Minnesota (May 2023)", "https://www.optica-opn.org/home/industry/2023/may/skywater_and_psiquantum_grow_collaboration/"],
+  ["skywater", "google", "foundry", "Open-source SKY130/SKY90-FD PDKs with Google-sponsored free shuttles (Jul 2022)", "https://opensource.googleblog.com/2022/07/SkyWater-and-Google-expand-open-source-program-to-new-90nm-technology.html?m=1"],
+  ["tsmc", "vis", "ip", "Licensed 650V and 80V GaN-on-Si technologies to VIS for 8-inch lines (Jan 2026)", "https://semiconductor-today.com/news_items/2026/jan/vis-tsmc-290126.shtml"],
+  ["gf", "vis", "deal", "Sold its 200mm Fab 3E in Singapore with MEMS IP to VIS for $236M (Jan 2019)", "https://gf.com/?p=439"],
+  ["vis", "epc", "foundry", "Multi-year deal to make EPC's GaN power chips in VIS 8-inch fabs (Dec 2022)", "https://compoundsemiconductor.net/article/115800/EPC_and_VIS_collaborate_on_8-inch_power_GaN"],
+  ["vis", "vsmc", "deal", "Holds 60% of and runs the VSMC 12-inch Singapore joint venture with NXP (Jun 2026)", "https://udn.com/news/story/7240/9591962"],
+  ["soitec", "xfab", "wafer", "SmartSiC substrates offered for SiC device production at X-FAB Lubbock (May 2024)", "https://www.xfab.com/news/details/article/x-fab-and-soitec-team-up-to-offer-smartsictm-at-lubbock-plant-usa"],
+  ["iqe", "xfab", "ip", "Joint development of a 650V GaN power platform; IQE brings GaN epitaxy (Apr 2025)", "https://www.xfab.com/news/details/article/iqe-and-x-fab-sign-joint-development-agreement-for-gan-power"],
+  ["cadence", "xfab", "ip", "Virtuoso Studio design migration flow built with X-FAB PDKs (May 2026)", "https://www.xfab.com/news/details/article/x-fab-and-cadence-strengthen-collaboration-to-streamline-design-migration-across-nodes"],
+  ["keysight", "xfab", "ip", "Keysight EEsof EDA foundry partner with X-FAB PDKs for ADS (Dec 2026)", "https://www.keysight.com/dk/en/lib/resources/miscellaneous/foundry-program-partner--xfab-2654462.html"],
+  ["siemenseda", "xfab", "ip", "Reference design kit for Siemens Tanner AMS tools on X-FAB XH018 (Jun 2021)", "https://www.xfab.com/news/details/article/x-fab-introduces-analog-mixed-signal-reference-design-kit-for-siemens-tanner-ic-design-tools"],
+  ["xfab", "navitas", "foundry", "Makes Navitas GeneSiC chips in Lubbock; Navitas co-invests up to $100M (Dec 2026)", "https://www.semiconductor-today.com/news_items/2026/dec/navitas-x-fab-151226.shtml"],
+  ["xfab", "littelfuse", "foundry", "X-FAB Texas makes Monolith (now Littelfuse) 150mm SiC power devices (Jun 2014)", "https://compoundsemiconductor.net/article/94265/Monolith_and_X-FAB_to_cut_SiC_power_device_costs"],
+  ["asml", "winbond", "equip", "Winbond bought NT$2.33B of production tools from ASML Taiwan (Dec 2025)", "https://finance.technews.tw/2025/12/16/winbond-electronics-spent-nt2-332-billion-to-purchase-equipment-from-asml/"],
+  ["lam", "winbond", "equip", "Winbond ordered NT$2.01B of production equipment from Lam Research (Oct 2025)", "https://wantrich.chinatimes.com/news/20251020900470-420101"],
+  ["kla", "winbond", "equip", "Winbond ordered NT$2.67B of production equipment from KLA (Dec 2025)", "https://wantrich.chinatimes.com/news/20251230900485-420101"],
+  ["amat", "winbond", "equip", "Winbond's cumulative NT$7.45B equipment purchases from Applied Materials (Feb 2026)", "https://wantrich.chinatimes.com/news/20260205900495-420101"],
+  ["tel", "winbond", "equip", "Winbond's cumulative NT$3.75B equipment purchases from Tokyo Electron (Feb 2026)", "https://wantrich.chinatimes.com/news/20260205900495-420101"],
+  ["naura", "cxmt", "equip", "Etch, deposition, heat-treatment and cleaning tools for CXMT, per company (Jul 2026)", "https://finance.eastmoney.com/a/202607243819634987.html"],
+  ["hwatsing", "cxmt", "equip", "CMP equipment in CXMT's core supply chain, per company (Jul 2026)", "https://finance.eastmoney.com/a/202607243819634987.html"],
+  ["acmr", "cxmt", "equip", "ACM Research Shanghai cleaning tools in volume use on CXMT lines (Jul 2026)", "https://finance.eastmoney.com/a/202607243819634987.html"]
+ ];
+ DL.forEach(([a,b,t,w,u])=>{if(!ORG[a]||!ORG[b]||!TY[t])return;if(LINKS.some(x=>x[0]===a&&x[1]===b))return;LINKS.push([a,b,t,w,u]);});
+ const addCo=(sid,ks)=>{const s=STG.find(x=>x.id===sid);if(!s)return;ks.forEach(k=>{if(ORG[k]&&!s.co.includes(k))s.co.push(k);});};
+ 
+})();}catch(e){console.warn('Supplier depth batch 14 block',e);}
+
 /* ---------- what the arcs say ---------- */
 const SOLESRC=new Set();
 {for(const pk in ALTPROD)if(ALTPROD[pk][0]==='!'&&P[pk])SOLESRC.add(P[pk].co);
