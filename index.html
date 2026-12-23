@@ -3149,6 +3149,31 @@ try{(function(){
  addCo("procmat",["resonac", "senju"]);
 })();}catch(e){console.warn('Supplier depth batch 5 block',e);}
 
+/* ---------- Supplier depth audit, batch 6 (Dec 23 2026): 1 new companies, 9 publicly sourced links ---------- */
+try{(function(){
+ const near=s0=>{let bd=1e9,id=null;HUBS.forEach(h=>{const d=(h.lat-s0[1])**2+((h.lon-s0[2])*Math.cos(s0[1]*Math.PI/180))**2;if(d<bd){bd=d;id=h.id;}});return id;};
+ Object.assign(S,Object.fromEntries(Object.entries({"hamamatsu": ["Hamamatsu, JP", 34.71, 137.73]}).filter(([k])=>!S[k])));
+ const N={"hamamatsu": ["Hamamatsu Photonics", "equip", ["hamamatsu"], ["Hamamatsu", "Hamamatsu Photonics K.K."], "Photonics maker that owns the Stealth Dicing laser-dicing patent portfolio and licenses it to dicing-system integrators.", "Photonics, laser dicing IP"]};
+ for(const k in N){if(ORG[k])continue;const v=N[k];ORG[k]=[v[0],v[1],v[2],v[3]];const s0=S[v[2][0]];if(s0)ORG[k].hub=near(s0);
+  CO[k]={n:v[0],seg:v[1],hub:ORG[k].hub,sites:v[2],p:[],a:v[4],segLabel:v[5]};
+  const h=HUBS.find(x=>x.id===ORG[k].hub);if(h&&!h.eco.some(e=>e[3]===k))h.eco.push([v[0],v[1],v[5],k]);}
+ try{Object.assign(ORGURL,{"hamamatsu": "https://www.hamamatsu.com"});}catch(e){}
+ const DL=[
+  ["disco", "intel", "equip", "Intel 2026 EPIC Supplier Award for technology development and sustainability (Mar 2026)", "https://www.intel.com/content/www/us/en/newsroom/news/corporate/intel-announces-2026-epic-supplier-award-recipients.html"],
+  ["hamamatsu", "disco", "ip", "Comprehensive Stealth Dicing patent license; DISCO is official alliance partner (Feb 2016)", "https://disco.co.jp/eg/solution/technical_review/doc/TR16-04_Stealth%20laser%20dicing%20engine%20lineup_20160610.pdf"],
+  ["disco", "ase", "equip", "ASE 2019 Outstanding Supplier Award (Apr 2020)", "https://technews.tw/?p=589942"],
+  ["asmpt", "ase", "equip", "ASE 2019 Outstanding Supplier Award (Apr 2020)", "https://technews.tw/?p=589942"],
+  ["asmpt", "micron", "equip", "Demo TC bonder for HBM; co-developing HBM4 bonder, per reports (Jun 2024)", "https://www.trendforce.com/news/2024/06/26/news-asmpt-reportedly-provided-demo-tc-bonder-to-micron-for-hbm-production/"],
+  ["kokusai", "asmpt", "ip", "Joint development of hybrid bonding and micro-bump TCB for 2.5D/3D packaging (Sep 2025)", "https://www.asmpt.com/en/news-center/press-releases/asmpt-and-kokusai-electric-join-forces-to-accelerate-2.5d-and-3d-heterogeneous-integration-technology/"],
+  ["amat", "besi", "deal", "Applied Materials buys ~9% stake; partners on integrated hybrid bonding (Apr 2025)", "https://evertiq.com/design/2025-04-15-applied-materials-acquires-9-stake-in-be-semiconductor-industries"],
+  ["besi", "samsung", "equip", "Samsung testing three Besi hybrid bonders for HBM, per reports (Feb 2026)", "https://www.hankyung.com/article/202602252752i"],
+  ["amec", "cxmt", "equip", "CCP etch tools in volume DRAM production at CXMT, per reports (Aug 2026)", "https://www.trendforce.com/news/2026/08/03/news-amec-targets-60-high-end-market-coverage-within-five-years-as-chinas-chip-equipment-ambitions-grow/"]
+ ];
+ DL.forEach(([a,b,t,w,u])=>{if(!ORG[a]||!ORG[b]||!TY[t])return;if(LINKS.some(x=>x[0]===a&&x[1]===b))return;LINKS.push([a,b,t,w,u]);});
+ const addCo=(sid,ks)=>{const s=STG.find(x=>x.id===sid);if(!s)return;ks.forEach(k=>{if(ORG[k]&&!s.co.includes(k))s.co.push(k);});};
+ addCo("equip",["hamamatsu"]);
+})();}catch(e){console.warn('Supplier depth batch 6 block',e);}
+
 /* ---------- what the arcs say ---------- */
 const SOLESRC=new Set();
 {for(const pk in ALTPROD)if(ALTPROD[pk][0]==='!'&&P[pk])SOLESRC.add(P[pk].co);
