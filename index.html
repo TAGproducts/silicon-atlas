@@ -3575,6 +3575,32 @@ try{(function(){
  
 })();}catch(e){console.warn('Supplier depth batch 15 block',e);}
 
+/* ---------- Supplier depth audit, batch 16 (Dec 23 2026): 1 new companies, 10 publicly sourced links ---------- */
+try{(function(){
+ const near=s0=>{let bd=1e9,id=null;HUBS.forEach(h=>{const d=(h.lat-s0[1])**2+((h.lon-s0[2])*Math.cos(s0[1]*Math.PI/180))**2;if(d<bd){bd=d;id=h.id;}});return id;};
+ Object.assign(S,Object.fromEntries(Object.entries({}).filter(([k])=>!S[k])));
+ const N={"xmc": ["XMC (Wuhan Xinxin Semiconductor)", "fab", ["wuhan"], ["XMC", "Wuhan Xinxin", "武汉新芯"], "Wuhan-based 12-inch (300mm) semiconductor manufacturer that began production in 2008 and is a leader in NOR flash production.", "300mm foundry, NOR flash"]};
+ for(const k in N){if(ORG[k])continue;const v=N[k];ORG[k]=[v[0],v[1],v[2],v[3]];const s0=S[v[2][0]];if(s0)ORG[k].hub=near(s0);
+  CO[k]={n:v[0],seg:v[1],hub:ORG[k].hub,sites:v[2],p:[],a:v[4],segLabel:v[5]};
+  const h=HUBS.find(x=>x.id===ORG[k].hub);if(h&&!h.eco.some(e=>e[3]===k))h.eco.push([v[0],v[1],v[5],k]);}
+ try{Object.assign(ORGURL,{"xmc": "https://www.xmcwh.com"});}catch(e){}
+ const DL=[
+  ["smic", "siliconmotion", "foundry", "Secondary wafer foundry for controllers after TSMC, per 20-F (Apr 2026)", "https://www.sec.gov/Archives/edgar/data/0001329394/000119312526197184/d17718d20f.htm"],
+  ["siliconmotion", "micron", "chips", "NAND/SSD controllers; Micron a 10%+ revenue customer 2023-2025 (Apr 2026)", "https://www.sec.gov/Archives/edgar/data/0001329394/000119312526197184/d17718d20f.htm"],
+  ["cadence", "phison", "ip", "Cadence Cerebrus AI and RTL-to-GDS flow for 12nm NAND controllers (Jan 2024)", "https://design-reuse.com/news/55582/phison-cadence-cerebrus-ai-driven-chip-optimization.html"],
+  ["cxmt", "gigadevice", "memory", "Foundry-made DRAM bought from CXMT, about RMB 5.7bn planned for 2026 (Mar 2026)", "https://finance.eastmoney.com/a/202603303689027745.html"],
+  ["xmc", "gigadevice", "foundry", "Long-term supply deal to make GigaDevice chips on 65nm 300mm process (Mar 2013)", "https://www.xmcwh.com/en/site/details/150?details=1"],
+  ["tsmc", "montage", "foundry", "A main wafer foundry for Montage memory interface chips (Jul 2019)", "https://anuenews.cnyes.com/news/id/4351644"],
+  ["spil", "montage", "pkg", "Packaging and testing for Montage chips (Jul 2019)", "https://anuenews.cnyes.com/news/id/4351644"],
+  ["montage", "samsung", "chips", "Memory interface chips; Samsung a major customer (Jul 2019)", "https://anuenews.cnyes.com/news/id/4351644"],
+  ["montage", "skhynix", "chips", "Memory interface chips; SK hynix a major customer (Jul 2019)", "https://anuenews.cnyes.com/news/id/4351644"],
+  ["montage", "micron", "chips", "Memory interface chips; Micron a major customer (Jul 2019)", "https://anuenews.cnyes.com/news/id/4351644"]
+ ];
+ DL.forEach(([a,b,t,w,u])=>{if(!ORG[a]||!ORG[b]||!TY[t])return;if(LINKS.some(x=>x[0]===a&&x[1]===b))return;LINKS.push([a,b,t,w,u]);});
+ const addCo=(sid,ks)=>{const s=STG.find(x=>x.id===sid);if(!s)return;ks.forEach(k=>{if(ORG[k]&&!s.co.includes(k))s.co.push(k);});};
+ addCo("fab",["xmc"]);
+})();}catch(e){console.warn('Supplier depth batch 16 block',e);}
+
 /* ---------- what the arcs say ---------- */
 const SOLESRC=new Set();
 {for(const pk in ALTPROD)if(ALTPROD[pk][0]==='!'&&P[pk])SOLESRC.add(P[pk].co);
