@@ -3174,6 +3174,39 @@ try{(function(){
  addCo("equip",["hamamatsu"]);
 })();}catch(e){console.warn('Supplier depth batch 6 block',e);}
 
+/* ---------- Supplier depth audit, batch 7 (Dec 23 2026): 0 new companies, 17 publicly sourced links ---------- */
+try{(function(){
+ const near=s0=>{let bd=1e9,id=null;HUBS.forEach(h=>{const d=(h.lat-s0[1])**2+((h.lon-s0[2])*Math.cos(s0[1]*Math.PI/180))**2;if(d<bd){bd=d;id=h.id;}});return id;};
+ Object.assign(S,Object.fromEntries(Object.entries({}).filter(([k])=>!S[k])));
+ const N={};
+ for(const k in N){if(ORG[k])continue;const v=N[k];ORG[k]=[v[0],v[1],v[2],v[3]];const s0=S[v[2][0]];if(s0)ORG[k].hub=near(s0);
+  CO[k]={n:v[0],seg:v[1],hub:ORG[k].hub,sites:v[2],p:[],a:v[4],segLabel:v[5]};
+  const h=HUBS.find(x=>x.id===ORG[k].hub);if(h&&!h.eco.some(e=>e[3]===k))h.eco.push([v[0],v[1],v[5],k]);}
+ try{Object.assign(ORGURL,{});}catch(e){}
+ const DL=[
+  ["asml", "nanya", "equip", "Bought a NT$4.3B batch of ASML fab equipment (Jan 2017)", "https://www.digitimes.com/news/a20170119PM201.html"],
+  ["amat", "nanya", "equip", "NT$16.9B batch of Applied Materials tools for DRAM production (Jul 2026)", "https://fubon-ebrokerdj.fbs.com.tw//z/zc/zcv/zcvz/zcvz_DFD3FB13-E266-4ED8-9820-9B44C54F4582.djhtm"],
+  ["advantest", "nanya", "equip", "NT$2.4B batch of Advantest equipment for production (Jul 2026)", "https://fubon-ebrokerdj.fbs.com.tw//z/zc/zcv/zcvz/zcvz_6703A773-F0B0-4E1A-8E8D-1645BA44E7E3.djhtm"],
+  ["muratec", "nanya", "equip", "NT$1.15B batch of Murata Machinery equipment for production (Mar 2026)", "https://technews.tw/2026/03/31/nanya-got-murata-machinery-equipment/"],
+  ["asmi", "nanya", "equip", "NT$2.05B batch of ASM Japan equipment for production (May 2026)", "https://udn.com/news/story/7240/9505448"],
+  ["tel", "nanya", "equip", "NT$3.24B batch of Tokyo Electron equipment for production (Dec 2026)", "https://winvest.tw/News/Detail/100095"],
+  ["lam", "ymtc", "equip", "Key process tools YMTC still relies on alongside domestic ones (Sep 2024)", "https://www.tomshardware.com/pc-components/ssds/chinas-3d-nand-leader-ymtc-gradually-switching-to-homegrown-chipmaking-tools"],
+  ["naura", "ymtc", "equip", "Deposition and etch tools in YMTC's shift to domestic equipment (Sep 2024)", "https://www.tomshardware.com/pc-components/ssds/chinas-3d-nand-leader-ymtc-gradually-switching-to-homegrown-chipmaking-tools"],
+  ["acmr", "ymtc", "equip", "Front-end wafer tools; YMTC was 12% of ACM revenue in 2024 (Feb 2025)", "https://www.sec.gov/Archives/edgar/data/1680062/000168006225000003/acmr-20241231.htm"],
+  ["hwatsing", "ymtc", "equip", "CMP tools adopted in YMTC's fabs, per Hwatsing annual report (Apr 2025)", "https://static.cninfo.com.cn/finalpage/2025-04-29/1223387671.PDF"],
+  ["renesas", "kingston", "chips", "IDT (now Renesas) SPD chip on FURY Beast DDR5 module, teardown (Aug 2025)", "https://www.igorslab.de/samsung-32-gbit-m-die-ics-sind-eine-workstation-waffe-%e2%80%92-kingston-fury-beast-2x-32-gb-sr-ddr5-6000-kit-im-test-mit-teardown-und-overclocking/4/"],
+  ["intel", "kingston", "memory", "Intel 144-layer QLC NAND in a Kingston NV2 SSD sample (Jan 2023)", "https://www.tomshardware.com/reviews/kingston-nv2-ssd"],
+  ["kingston", "nxp", "memory", "Kingston eMMC on NXP i.MX 8M Plus reference boards (Apr 2021)", "https://www.businesswire.com/news/home/20210407005391/en/Kingston-Digital-Partners-With-NXP-Semiconductors-on-i.MX-8M-Plus-Processors"],
+  ["amd", "cadence", "chips", "Versal VP1902 SoCs in Protium X3 and EPYC host servers for Palladium Z3 (Apr 2024)", "https://www.businesswire.com/news/home/20240417697934/en"],
+  ["cadence", "rapidus", "ip", "EDA reference flows and interface IP for Rapidus 2nm GAA process (Dec 2024)", "https://businesswire.com/news/home/20241210546692/en"],
+  ["cadence", "intel", "ip", "Digital and analog flows certified, plus IP and PDKs, for Intel 18A (Feb 2024)", "https://www.cadence.com/en_US/home/company/newsroom/press-releases/pr/2024/cadence-digital-and-custom-analog-flows-certified-for-latest-intel-18a-process-technology.html"],
+  ["shinko", "intel", "pkg", "Intel quality award for plastic laminated packages and heat spreaders (Apr 2012)", "https://www.intc.com/news-events/press-releases/detail/584/intel-honors-nine-companies-with-supplier-continuous"]
+ ];
+ DL.forEach(([a,b,t,w,u])=>{if(!ORG[a]||!ORG[b]||!TY[t])return;if(LINKS.some(x=>x[0]===a&&x[1]===b))return;LINKS.push([a,b,t,w,u]);});
+ const addCo=(sid,ks)=>{const s=STG.find(x=>x.id===sid);if(!s)return;ks.forEach(k=>{if(ORG[k]&&!s.co.includes(k))s.co.push(k);});};
+ 
+})();}catch(e){console.warn('Supplier depth batch 7 block',e);}
+
 /* ---------- what the arcs say ---------- */
 const SOLESRC=new Set();
 {for(const pk in ALTPROD)if(ALTPROD[pk][0]==='!'&&P[pk])SOLESRC.add(P[pk].co);
