@@ -3384,6 +3384,54 @@ try{(function(){
  addCo("pkg",["utac", "bizlink"]);
 })();}catch(e){console.warn('Supplier depth batch 11 block',e);}
 
+/* ---------- Supplier depth audit, batch 12 (Dec 23 2026): 3 new companies, 32 publicly sourced links ---------- */
+try{(function(){
+ const near=s0=>{let bd=1e9,id=null;HUBS.forEach(h=>{const d=(h.lat-s0[1])**2+((h.lon-s0[2])*Math.cos(s0[1]*Math.PI/180))**2;if(d<bd){bd=d;id=h.id;}});return id;};
+ Object.assign(S,Object.fromEntries(Object.entries({"suwa": ["Suwa, JP", 36.04, 138.11], "leverkusen": ["Leverkusen, DE", 51.03, 6.98]}).filter(([k])=>!S[k])));
+ const N={"epson": ["Seiko Epson", "fab", ["suwa"], ["Epson", "Seiko Epson Corporation"], "Epson has offered silicon foundry services since 1982 from 6-inch and 8-inch fabs in Japan, with low-power, high-voltage and analog/mixed-signal processes.", "Silicon foundry, ICs"], "nuvoton": ["Nuvoton Technology", "design", ["hsinchu"], ["Nuvoton"], "Hsinchu-based semiconductor company, a top supplier of Super I/O, embedded controllers and TPMs for PCs, plus microcontrollers and audio chips.", "MCUs and PC ICs"], "elmos": ["Elmos Semiconductor", "design", ["leverkusen"], ["Elmos", "Elmos Semiconductor SE"], "Leading manufacturer of automotive mixed-signal semiconductors, developing intelligent microchip solutions for over 40 years; main site in Dortmund.", "Automotive mixed-signal ICs"]};
+ for(const k in N){if(ORG[k])continue;const v=N[k];ORG[k]=[v[0],v[1],v[2],v[3]];const s0=S[v[2][0]];if(s0)ORG[k].hub=near(s0);
+  CO[k]={n:v[0],seg:v[1],hub:ORG[k].hub,sites:v[2],p:[],a:v[4],segLabel:v[5]};
+  const h=HUBS.find(x=>x.id===ORG[k].hub);if(h&&!h.eco.some(e=>e[3]===k))h.eco.push([v[0],v[1],v[5],k]);}
+ try{Object.assign(ORGURL,{"epson": "https://global.epson.com/products_and_drivers/semicon/information", "nuvoton": "https://direct.nuvoton.com/id/content/about-us.html", "elmos": "https://elmos.com/"});}catch(e){}
+ const DL=[
+  ["lapis", "powerint", "foundry", "One of three main silicon wafer foundries, USD wafer agreement (Feb 2026)", "https://www.sec.gov/Archives/edgar/data/833640/000083364026000037/powi-20251231x10k.htm"],
+  ["xfab", "powerint", "foundry", "One of three main silicon wafer foundries for Power Integrations (Feb 2026)", "https://www.sec.gov/Archives/edgar/data/833640/000083364026000037/powi-20251231x10k.htm"],
+  ["epson", "powerint", "foundry", "Seiko Epson wafer foundry, capacity-reserved USD wafer agreement (Feb 2026)", "https://www.sec.gov/Archives/edgar/data/833640/000083364026000037/powi-20251231x10k.htm"],
+  ["huahong", "aos", "foundry", "HHGrace (Hua Hong) is AOS's main third-party wafer foundry (Aug 2024)", "https://www.sec.gov/Archives/edgar/data/1387467/000138746724000073/aosl-20240630.htm"],
+  ["aos", "wpg", "chips", "WPG is AOS's largest distributor, 46% of FY2024 revenue (Aug 2024)", "https://www.sec.gov/Archives/edgar/data/1387467/000138746724000073/aosl-20240630.htm"],
+  ["aos", "dell", "chips", "Power MOSFETs and ICs, key OEM with direct relationship (Aug 2024)", "https://www.sec.gov/Archives/edgar/data/1387467/000138746724000073/aosl-20240630.htm"],
+  ["aos", "hp", "chips", "Power MOSFETs and ICs, key OEM with direct relationship (Aug 2024)", "https://www.sec.gov/Archives/edgar/data/1387467/000138746724000073/aosl-20240630.htm"],
+  ["aos", "samsung", "chips", "Power MOSFETs and ICs, key OEM with direct relationship (Aug 2024)", "https://www.sec.gov/Archives/edgar/data/1387467/000138746724000073/aosl-20240630.htm"],
+  ["aos", "compal", "chips", "Power semiconductors for PCs, named ODM customer (Aug 2024)", "https://www.sec.gov/Archives/edgar/data/1387467/000138746724000073/aosl-20240630.htm"],
+  ["aos", "foxconn", "chips", "Power semiconductors, named ODM customer (Aug 2024)", "https://www.sec.gov/Archives/edgar/data/1387467/000138746724000073/aosl-20240630.htm"],
+  ["aos", "quanta", "chips", "Power semiconductors for PCs and servers, named ODM customer (Aug 2024)", "https://www.sec.gov/Archives/edgar/data/1387467/000138746724000073/aosl-20240630.htm"],
+  ["aos", "wistron", "chips", "Power semiconductors, named ODM customer (Aug 2024)", "https://www.sec.gov/Archives/edgar/data/1387467/000138746724000073/aosl-20240630.htm"],
+  ["aos", "delta", "chips", "Power semiconductors, named ODM customer (Aug 2024)", "https://www.sec.gov/Archives/edgar/data/1387467/000138746724000073/aosl-20240630.htm"],
+  ["nuvoton", "diodes", "wafer", "Diodes purchases wafers from Nuvoton for its production (Feb 2025)", "https://www.sec.gov/Archives/edgar/data/29002/000095017025021400/diod-20241231.htm"],
+  ["onsemi", "diodes", "deal", "Diodes acquired onsemi's South Portland, Maine wafer fab, closed 2022 (Feb 2025)", "https://www.sec.gov/Archives/edgar/data/29002/000095017025021400/diod-20241231.htm"],
+  ["ti", "diodes", "deal", "Diodes acquired TI's 200mm Greenock, Scotland wafer fab in 2019 (Feb 2025)", "https://www.sec.gov/Archives/edgar/data/29002/000095017025021400/diod-20241231.htm"],
+  ["diodes", "mouser", "chips", "Mouser distributes Diodes parts, Diodes distributor of year award (Apr 2024)", "https://siliconsemiconductor.net/article/119177/Mouser_Electronics_receives_2023_Global_Best_Service_Distributor_of_the_Year_Award_from_Diodes_Incorporated"],
+  ["nexperia", "vishay", "deal", "Vishay acquired Nexperia's Newport, Wales wafer fab on 5 Mar 2024 (Feb 2025)", "https://www.sec.gov/Archives/edgar/data/103730/000010373025000017/form10k.htm"],
+  ["aixtron", "vishay", "equip", "Aixtron SiC multi-wafer epitaxy system for Vishay's Newport fab (Apr 2024)", "https://www.semiconductor-today.com/news_items/2024/apr/aixtron-240424.shtml"],
+  ["tsmc", "rohm", "ip", "TSMC 650V GaN process technology licensed to ROHM Hamamatsu fab (Feb 2026)", "https://www.semiconductor-today.com/news_items/2026/feb/rohm-tsmc-270226.shtml"],
+  ["aixtron", "rohm", "equip", "Aixtron G10-GaN MOCVD selected for ROHM's 8-inch GaN epi in Hamamatsu (Jun 2026)", "https://www.semiconductor-today.com/news_items/2026/jun/aixtron-100626.shtml"],
+  ["lapis", "rohm", "foundry", "ROHM subsidiary LAPIS runs the Miyazaki No.2 plant, ROHM's main SiC fab (Nov 2023)", "https://semiconductor-today.com/news_items/2023/nov/rohm-081123.shtml"],
+  ["infineon", "rohm", "ip", "ROHM adopts Infineon top-side cooling SiC packages as second source (Sep 2025)", "https://compoundsemiconductor.net/article/122559/Rohm_and_Infineon_to_collaborate_on_SiC_packages"],
+  ["rohm", "toyota", "chips", "ROHM SiC MOSFET module in traction inverter of Toyota bZ5 for China (Jun 2025)", "https://semiconductor-today.com/news_items/2025/jun/rohm-230625.shtml"],
+  ["rohm", "semikron", "chips", "4th-gen SiC MOSFETs qualified in Semikron automotive eMPack modules (Jul 2022)", "https://www.semiconductor-today.com/news_items/2022/jul/semikron-rohm-140722.shtml"],
+  ["rohm", "delta", "chips", "650V EcoGaN devices in Delta's Innergie C4 Duo 45W USB-C charger (Feb 2024)", "https://finance.yahoo.com/news/rohms-ecogan-adopted-45w-output-000000589.html"],
+  ["elmos", "littelfuse", "deal", "Elmos sells its 200mm Dortmund wafer fab to Littelfuse for about EUR93M (Jul 2023)", "https://news.pcim.mesago.com/elmos-sale-of-dortmund-wafer-fab-to-littelfuse-a-152d4fd545b1965c6194a5a8f99a4519/"],
+  ["littelfuse", "elmos", "foundry", "Multi-year capacity sharing: Elmos buys wafers from Dortmund fab through 2029 (Jul 2023)", "https://news.pcim.mesago.com/elmos-sale-of-dortmund-wafer-fab-to-littelfuse-a-152d4fd545b1965c6194a5a8f99a4519/"],
+  ["littelfuse", "arrow", "chips", "Arrow is Littelfuse's largest distributor, 9.4% of 2024 net sales (Feb 2025)", "https://sec.gov/Archives/edgar/data/889331/000088933125000039/lfus-20241228.htm"],
+  ["littelfuse", "tti", "chips", "TTI named as a global distributor of Littelfuse products (Feb 2025)", "https://sec.gov/Archives/edgar/data/889331/000088933125000039/lfus-20241228.htm"],
+  ["littelfuse", "mouser", "chips", "Mouser named as a high-service distributor of Littelfuse products (Feb 2025)", "https://sec.gov/Archives/edgar/data/889331/000088933125000039/lfus-20241228.htm"],
+  ["littelfuse", "digikey", "chips", "DigiKey named Littelfuse 2024 Global High Service Distributor of the Year (Mar 2025)", "https://littelfuse.com/company/news-and-events/in-the-news/newspages-articles/press-releases/2025/littelfuse-awards-digikey-2024-global-high-service-distributor-of-the-year"]
+ ];
+ DL.forEach(([a,b,t,w,u])=>{if(!ORG[a]||!ORG[b]||!TY[t])return;if(LINKS.some(x=>x[0]===a&&x[1]===b))return;LINKS.push([a,b,t,w,u]);});
+ const addCo=(sid,ks)=>{const s=STG.find(x=>x.id===sid);if(!s)return;ks.forEach(k=>{if(ORG[k]&&!s.co.includes(k))s.co.push(k);});};
+ addCo("fab",["epson"]);addCo("design",["nuvoton", "elmos"]);
+})();}catch(e){console.warn('Supplier depth batch 12 block',e);}
+
 /* ---------- what the arcs say ---------- */
 const SOLESRC=new Set();
 {for(const pk in ALTPROD)if(ALTPROD[pk][0]==='!'&&P[pk])SOLESRC.add(P[pk].co);
