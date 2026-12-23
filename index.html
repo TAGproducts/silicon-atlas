@@ -3663,6 +3663,57 @@ try{(function(){
  
 })();}catch(e){console.warn('Supplier depth batch 18 block',e);}
 
+/* ---------- Supplier depth audit, batch 19 (Dec 23 2026): 0 new companies, 35 publicly sourced links ---------- */
+try{(function(){
+ const near=s0=>{let bd=1e9,id=null;HUBS.forEach(h=>{const d=(h.lat-s0[1])**2+((h.lon-s0[2])*Math.cos(s0[1]*Math.PI/180))**2;if(d<bd){bd=d;id=h.id;}});return id;};
+ Object.assign(S,Object.fromEntries(Object.entries({}).filter(([k])=>!S[k])));
+ const N={};
+ for(const k in N){if(ORG[k])continue;const v=N[k];ORG[k]=[v[0],v[1],v[2],v[3]];const s0=S[v[2][0]];if(s0)ORG[k].hub=near(s0);
+  CO[k]={n:v[0],seg:v[1],hub:ORG[k].hub,sites:v[2],p:[],a:v[4],segLabel:v[5]};
+  const h=HUBS.find(x=>x.id===ORG[k].hub);if(h&&!h.eco.some(e=>e[3]===k))h.eco.push([v[0],v[1],v[5],k]);}
+ try{Object.assign(ORGURL,{});}catch(e){}
+ const DL=[
+  ["henkel", "onsemi", "mat", "Supplier award: back-end materials, Perfect Quality (Mar 2018)", "https://app.researchpool.com/company/on-us6821891057-on-semiconductor-corp-6VVWwnYBII/press/on-semiconductor-corp-on-on-semiconductor-names-2017-supplier-award-winners"],
+  ["shinetsu", "onsemi", "wafer", "Shin-Etsu Handotai: front-end Perfect Quality Platinum supplier award (Mar 2018)", "https://app.researchpool.com/company/on-us6821891057-on-semiconductor-corp-6VVWwnYBII/press/on-semiconductor-corp-on-on-semiconductor-names-2017-supplier-award-winners"],
+  ["jsr", "onsemi", "mat", "Front-end materials, Perfect Quality Platinum supplier award (Mar 2018)", "https://app.researchpool.com/company/on-us6821891057-on-semiconductor-corp-6VVWwnYBII/press/on-semiconductor-corp-on-on-semiconductor-names-2017-supplier-award-winners"],
+  ["jxam", "onsemi", "mat", "JX Nippon Mining & Metals: front-end materials Platinum supplier award (Mar 2018)", "https://app.researchpool.com/company/on-us6821891057-on-semiconductor-corp-6VVWwnYBII/press/on-semiconductor-corp-on-on-semiconductor-names-2017-supplier-award-winners"],
+  ["tanaka", "onsemi", "mat", "Front-end materials, Perfect Quality supplier award (Mar 2018)", "https://app.researchpool.com/company/on-us6821891057-on-semiconductor-corp-6VVWwnYBII/press/on-semiconductor-corp-on-on-semiconductor-names-2017-supplier-award-winners"],
+  ["globalwafers", "onsemi", "wafer", "Pinnacle supplier award (Mar 2018)", "https://app.researchpool.com/company/on-us6821891057-on-semiconductor-corp-6VVWwnYBII/press/on-semiconductor-corp-on-on-semiconductor-names-2017-supplier-award-winners"],
+  ["jcet", "onsemi", "pkg", "JCET's Jiangyin advanced packaging unit: external manufacturing supplier award (Mar 2018)", "https://app.researchpool.com/company/on-us6821891057-on-semiconductor-corp-6VVWwnYBII/press/on-semiconductor-corp-on-on-semiconductor-names-2017-supplier-award-winners"],
+  ["kyec", "onsemi", "pkg", "Back-end external manufacturing (test) supplier award (Mar 2018)", "https://app.researchpool.com/company/on-us6821891057-on-semiconductor-corp-6VVWwnYBII/press/on-semiconductor-corp-on-on-semiconductor-names-2017-supplier-award-winners"],
+  ["siemenseda", "onsemi", "ip", "Mentor Graphics (now Siemens EDA): Technology Leader supplier award (Mar 2018)", "https://app.researchpool.com/company/on-us6821891057-on-semiconductor-corp-6VVWwnYBII/press/on-semiconductor-corp-on-on-semiconductor-names-2017-supplier-award-winners"],
+  ["utac", "onsemi", "pkg", "2019 Pinnacle Supplier Award for assembly and test support (Jul 2020)", "https://electronicspecifier.com/news/latest/utac-receives-pinnacle-supplier-award-from-on-semi"],
+  ["onsemi", "avnet", "chips", "Top distribution partner award, Americas and global (Mar 2020)", "https://www.businesswire.com/news/home/20200305005043/en"],
+  ["onsemi", "macnica", "chips", "Top distribution partner award, APAC (Mar 2020)", "https://www.businesswire.com/news/home/20200305005043/en"],
+  ["wolfspeed", "gm", "power", "SiC power devices for GM Ultium Drive EV units, from Mohawk Valley fab (Oct 2021)", "https://investor.gm.com/news-releases/news-release-details/general-motors-and-wolfspeed-forge-strategic-supplier-agreement"],
+  ["wolfspeed", "mercedes", "power", "SiC power semiconductors for future Mercedes-Benz EV platforms (Jan 2023)", "https://investor.wolfspeed.com/news/news-details/2023/Wolfspeed-Silicon-Carbide-Devices-Power-Future-Mercedes-Benz-Electric-Vehicle-Platforms/default.aspx"],
+  ["synopsys", "microchip", "ip", "Synplify Pro synthesis in Libero SoC for PolarFire FPGAs, OEM deal with Microsemi (May 2017)", "https://news.synopsys.com/Microsemi-and-Synopsys-Extend-20-Year-OEM-Relationship-and-Collaborate-on-New-PolarFire-FPGAs-to-Deliver-Customized-Synthesis-Support?asPDF=1"],
+  ["mips", "microchip", "ip", "MIPS32 M14K cores licensed for PIC32 microcontrollers (Oct 2010)", "https://ir.microchip.com/news-events/press-releases/detail/943/microchip-licenses-mips32r-m14ktm-cores-for-next-generation-32-bit-pic32-microcontrollers"],
+  ["arteris", "microchip", "ip", "FlexNoC network-on-chip IP licensed for 32-bit MCUs, multiyear (Nov 2022)", "https://www.design-reuse.com/news/52932/arteris-flexnoc-interconnect-microchip-microcontroller-development.html"],
+  ["ceva", "microchip", "ip", "NeuPro NPU IP licensed across Microchip compute, comms and security chips (Nov 2025)", "https://www.eejournal.com/industry_news/ceva-partners-with-microchip-technology-to-enable-ai-acceleration-across-edge-devices-and-data-center-infrastructure/"],
+  ["shinetsu", "nexperia", "wafer", "Shin-Etsu Handotai Europe: front-end materials and quality supplier awards (Apr 2018)", "https://cieonline.co.uk/nexperia-rewards-top-suppliers"],
+  ["disco", "nexperia", "equip", "Supplier award for back-end equipment (Apr 2018)", "https://cieonline.co.uk/nexperia-rewards-top-suppliers"],
+  ["vis", "nexperia", "foundry", "Supplier award for external foundry manufacturing (Apr 2018)", "https://cieonline.co.uk/nexperia-rewards-top-suppliers"],
+  ["utac", "nexperia", "pkg", "Supplier award for external assembly and test subcontracting (Apr 2018)", "https://cieonline.co.uk/nexperia-rewards-top-suppliers"],
+  ["globalwafers", "nexperia", "wafer", "Valued Partnership supplier award (Apr 2018)", "https://cieonline.co.uk/nexperia-rewards-top-suppliers"],
+  ["aixtron", "nexperia", "equip", "G10-SiC and G10-GaN epitaxy systems for Nexperia's Hamburg fab (Jul 2024)", "https://semiconductor-today.com/news_items/2024/jul/aixtron-nexperia-160724.shtml"],
+  ["melco", "nexperia", "chips", "Develops and supplies SiC MOSFET chips for Nexperia's SiC discretes (Nov 2023)", "https://semiconductor-today.com/news_items/2023/nov/mitsubishielectric-nexperia-131123.shtml"],
+  ["denso", "coherent", "deal", "$500M for 12.5% of Coherent's SiC business, with substrate and epi supply deal (Dec 2023)", "https://semiconductor-today.com/news_items/2023/dec/coherent-denso-mitsubishielectric-051223.shtml"],
+  ["melco", "coherent", "deal", "$500M for 12.5% of Coherent's SiC business, with substrate and epi supply deal (Dec 2023)", "https://semiconductor-today.com/news_items/2023/dec/coherent-denso-mitsubishielectric-051223.shtml"],
+  ["geresearch", "coherent", "ip", "GE licensed its SiC power device and module manufacturing technology to II-VI (Jun 2020)", "https://semiconductor-today.com/news_items/2020/jun/iivi-300620.shtml"],
+  ["tower", "coherent", "foundry", "400 Gbps/lane silicon modulator built in Tower's SiPho process for Coherent (Mar 2026)", "https://towersemi.com/2026/03/23/03232026/"],
+  ["aixtron", "coherent", "equip", "AIX 2800G4-R MOCVD for VCSELs at Finisar (now Coherent), Allen TX (Mar 2011)", "https://www.aixtron.com/en/investors/Finisar%20Corporation%20purchases%20AIXTRON%20MOCVD%20technology%20for%20next%20generation%20VCSEL%20production_n358"],
+  ["apple", "coherent", "deal", "$390M Advanced Manufacturing Fund award to Finisar (now Coherent) for VCSELs (Dec 2017)", "https://www.apple.com/newsroom/2017/12/apple-awards-finisar-390-million-from-its-advanced-manufacturing-fund/"],
+  ["coherent", "apple", "chips", "Finisar (now Coherent) VCSELs for iPhone Face ID and AirPods (Dec 2017)", "https://www.apple.com/newsroom/2017/12/apple-awards-finisar-390-million-from-its-advanced-manufacturing-fund/"],
+  ["epc", "renesas", "ip", "Licenses low-voltage e-mode GaN tech to Renesas, which second-sources EPC parts (Feb 2026)", "https://www.businesswire.com/news/home/20260212384290/en/EPC-Announces-Strategic-GaN-Technology-Licensing-and-Second-Sourcing-Agreement-With-Renesas/"],
+  ["epc", "digikey", "chips", "Distributes EPC GaN FETs and boards, e.g. EPC2378 (Jun 2026)", "https://www.semiconductor-today.com/news_items/2026/jun/epc-100626.shtml"],
+  ["epc", "mouser", "chips", "Distributes EPC GaN FETs and boards, e.g. EPC2378 (Jun 2026)", "https://www.semiconductor-today.com/news_items/2026/jun/epc-100626.shtml"]
+ ];
+ DL.forEach(([a,b,t,w,u])=>{if(!ORG[a]||!ORG[b]||!TY[t])return;if(LINKS.some(x=>x[0]===a&&x[1]===b))return;LINKS.push([a,b,t,w,u]);});
+ const addCo=(sid,ks)=>{const s=STG.find(x=>x.id===sid);if(!s)return;ks.forEach(k=>{if(ORG[k]&&!s.co.includes(k))s.co.push(k);});};
+ 
+})();}catch(e){console.warn('Supplier depth batch 19 block',e);}
+
 /* ---------- what the arcs say ---------- */
 const SOLESRC=new Set();
 {for(const pk in ALTPROD)if(ALTPROD[pk][0]==='!'&&P[pk])SOLESRC.add(P[pk].co);
