@@ -3744,6 +3744,44 @@ try{(function(){
  
 })();}catch(e){console.warn('Supplier depth batch 20 block',e);}
 
+/* ---------- Supplier depth audit, batch 21 (Dec 23 2026): 0 new companies, 22 publicly sourced links ---------- */
+try{(function(){
+ const near=s0=>{let bd=1e9,id=null;HUBS.forEach(h=>{const d=(h.lat-s0[1])**2+((h.lon-s0[2])*Math.cos(s0[1]*Math.PI/180))**2;if(d<bd){bd=d;id=h.id;}});return id;};
+ Object.assign(S,Object.fromEntries(Object.entries({}).filter(([k])=>!S[k])));
+ const N={};
+ for(const k in N){if(ORG[k])continue;const v=N[k];ORG[k]=[v[0],v[1],v[2],v[3]];const s0=S[v[2][0]];if(s0)ORG[k].hub=near(s0);
+  CO[k]={n:v[0],seg:v[1],hub:ORG[k].hub,sites:v[2],p:[],a:v[4],segLabel:v[5]};
+  const h=HUBS.find(x=>x.id===ORG[k].hub);if(h&&!h.eco.some(e=>e[3]===k))h.eco.push([v[0],v[1],v[5],k]);}
+ try{Object.assign(ORGURL,{});}catch(e){}
+ const DL=[
+  ["cadence", "guc", "ip", "112G-LR SerDes IP proven on GUC HBM3/CoWoS platform; co-designed interposer (Apr 2023)", "https://www.eejournal.com/industry_news/cadence-collaborates-with-guc-on-ai-hpc-and-networking-in-advanced-packaging-technologies"],
+  ["micron", "guc", "memory", "Micron HBM3E validated at 9.2Gbps with GUC HBM3E IP; joint HBM4 IP work (Sep 2024)", "https://www.trendforce.com/news/2024/09/25/news-guc-announces-hbm3e-ip-adoption-by-multiple-csps-and-successful-collaboration-with-micron/"],
+  ["synopsys", "guc", "ip", "Multi-year license for DesignWare PCIe, USB, library and verification IP (Apr 2005)", "https://design-reuse.com/news/10228/synopsys-designware-ip-full-service-soc-design-foundry-unichip.html"],
+  ["arm", "guc", "ip", "Arm Total Design member with access to Neoverse CSS compute platforms (Dec 2024)", "https://design-reuse.com/news/57214/guc-joins-arm-total-design-ecosystem-to-strengthen-asic-design-services.html"],
+  ["guc", "skhynix", "ip", "Won SK hynix design order for HBM4 base (interface) die, made at TSMC (Jun 2024)", "https://www.tweaktown.com/news/98980/tsmc-and-global-unichip-win-bulk-orders-for-base-dies-used-on-sk-hynix-next-gen-hbm4-memory/index.html"],
+  ["broadcom", "solidigm", "chips", "Custom SSD controllers, incl. for 122TB D5-P5336; agreement extended (Jan 2025)", "https://news.solidigm.com/en-WW/246267-solidigm-extends-agreement-with-broadcom-on-high-capacity-ssd-controllers-for-ai/"],
+  ["intel", "solidigm", "deal", "Intel's SSD business and Dalian NAND fab sold to SK hynix, became Solidigm (Dec 2021)", "https://news.solidigm.com/en-WW/212943-sk-hynix-completes-the-first-phase-of-intel-nand-and-ssd-business-acquisition"],
+  ["solidigm", "dell", "memory", "D5-P5336 61TB and 122TB SSDs in Dell PowerScale storage (Apr 2025)", "https://news.solidigm.com/en-WW/248782-dell-technologies-doubles-storage-density-for-ai-workloads-with-assist-from-solidigm-122tb-ssds/"],
+  ["solidigm", "coreweave", "memory", "Multi-year deal for priority access to Solidigm enterprise SSD capacity (Aug 2026)", "https://www.storagereview.com/ko/news/coreweave-locks-in-solidigm-ssd-supply-as-flash-allocation-becomes-an-ai-cloud-problem"],
+  ["gf", "renesas", "foundry", "FDX, BCD and CMOS-with-NVM processes for Renesas SoCs, power and MCUs (Feb 2026)", "https://www.renesas.com/en/about/newsroom/globalfoundries-and-renesas-expand-partnership-accelerate-us-semiconductor-manufacturing"],
+  ["imagination", "renesas", "ip", "IMG BXS automotive GPU in Renesas R-Car Gen 5 SoC (Mar 2025)", "https://design-reuse.com/news/57530/imagination-renesas.html"],
+  ["cadence", "renesas", "ip", "License to Tensilica ConnX D2 DSP for an IoT chip (Aug 2013)", "https://design-reuse.com/news/32708/renesas-cadence-tensilica-connx-d2-dsp.html"],
+  ["ceva", "renesas", "ip", "High-performance CEVA DSP licensed for next-gen automotive SoC (Nov 2020)", "https://design-reuse.com/news/48987/ceva-dsp-renesas-automotive-soc.html"],
+  ["rambus", "renesas", "ip", "Renewed patent license for memory, interface and security tech (Jul 2015)", "https://design-reuse.com/news/37813/rambus-and-renesas-electronics-renew-license-agreement.html"],
+  ["amkor", "renesas", "pkg", "Renesas back-end plants moved to J-Devices (30% Amkor-owned), which tests and assembles for it (Jan 2013)", "https://www.renesas.com/en/about/newsroom/renesas-electronics-and-j-devices-sign-memorandum-understanding-transfer-back-end-facilities"],
+  ["renesas", "gm", "chips", "GM Overdrive Award, Supplier of the Year program (Mar 2022)", "https://www.renesas.com/en/about/newsroom/renesas-named-overdrive-award-winner-general-motors"],
+  ["renesas", "byd", "chips", "BYD NEV Outstanding Strategic Partner supplier award, second year (Nov 2022)", "https://www.renesas.com/en/about/newsroom/renesas-electronics-named-byd-nevs-annual-outstanding-strategic-partner-award"],
+  ["renesas", "cisco", "chips", "Cisco Excellence in Quality supplier award (Oct 2015)", "https://www.renesas.com/en/about/press-room/renesas-awarded-excellence-quality-cisco"],
+  ["renesas", "continental", "chips", "Continental Supplier of the Year 2013, microcontrollers category (Aug 2014)", "https://www.renesas.com/en/about/newsroom/renesas-electronics-wins-supplier-year-2013-award-continental"],
+  ["renesas", "vw", "chips", "Volkswagen Group Award 2012; premium supplier on the MQB platform (Aug 2012)", "https://www.renesas.com/en/about/newsroom/renesas-electronics-honoured-volkswagen-group-award-2012"],
+  ["semikron", "melco", "ip", "Co-developed common 3-level power module package standard with Mitsubishi Electric (Jun 2026)", "https://www.mitsubishielectric.com/en/pr/2026/pdf/0608_sd.pdf"],
+  ["melco", "gevernova", "power", "MOU to supply IGBT power semiconductors for GE Vernova VSC HVDC systems (Jun 2025)", "https://us.mitsubishielectric.com/en/pr/global/2025/0610-b"]
+ ];
+ DL.forEach(([a,b,t,w,u])=>{if(!ORG[a]||!ORG[b]||!TY[t])return;if(LINKS.some(x=>x[0]===a&&x[1]===b))return;LINKS.push([a,b,t,w,u]);});
+ const addCo=(sid,ks)=>{const s=STG.find(x=>x.id===sid);if(!s)return;ks.forEach(k=>{if(ORG[k]&&!s.co.includes(k))s.co.push(k);});};
+ 
+})();}catch(e){console.warn('Supplier depth batch 21 block',e);}
+
 /* ---------- what the arcs say ---------- */
 const SOLESRC=new Set();
 {for(const pk in ALTPROD)if(ALTPROD[pk][0]==='!'&&P[pk])SOLESRC.add(P[pk].co);
