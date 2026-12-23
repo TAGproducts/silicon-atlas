@@ -3644,6 +3644,25 @@ try{(function(){
  
 })();}catch(e){console.warn('Supplier depth batch 17 block',e);}
 
+/* ---------- Supplier depth audit, batch 18 (Dec 23 2026): 0 new companies, 3 publicly sourced links ---------- */
+try{(function(){
+ const near=s0=>{let bd=1e9,id=null;HUBS.forEach(h=>{const d=(h.lat-s0[1])**2+((h.lon-s0[2])*Math.cos(s0[1]*Math.PI/180))**2;if(d<bd){bd=d;id=h.id;}});return id;};
+ Object.assign(S,Object.fromEntries(Object.entries({}).filter(([k])=>!S[k])));
+ const N={};
+ for(const k in N){if(ORG[k])continue;const v=N[k];ORG[k]=[v[0],v[1],v[2],v[3]];const s0=S[v[2][0]];if(s0)ORG[k].hub=near(s0);
+  CO[k]={n:v[0],seg:v[1],hub:ORG[k].hub,sites:v[2],p:[],a:v[4],segLabel:v[5]};
+  const h=HUBS.find(x=>x.id===ORG[k].hub);if(h&&!h.eco.some(e=>e[3]===k))h.eco.push([v[0],v[1],v[5],k]);}
+ try{Object.assign(ORGURL,{});}catch(e){}
+ const DL=[
+  ["resonac", "unimicron", "mat", "Showa Denko Semiconductor Materials (now Resonac) won Unimicron supplier gold award (Nov 2021)", "https://iconnect007.com/article/129768/unimicron-holds-sustainability-coprosperity-award/129771/pcb"],
+  ["dow", "unimicron", "mat", "Dow Electronic Materials won Unimicron's best supplier award for PCB chemicals (May 2012)", "https://pcdandf.com/pcdesign/index.php/editorial/menu-news/fab-news/7780-unimicron-salutes-dow-for-technology-service"],
+  ["teradyne", "kyec", "equip", "KYEC bought multiple Teradyne IP750 image-sensor test systems (Sep 2003)", "https://iconnect007.com//article/48537/king-yuan-electronics-co-purchases-multiple-teradyne-ip750-image-sensor-test-systems/48540/smt"]
+ ];
+ DL.forEach(([a,b,t,w,u])=>{if(!ORG[a]||!ORG[b]||!TY[t])return;if(LINKS.some(x=>x[0]===a&&x[1]===b))return;LINKS.push([a,b,t,w,u]);});
+ const addCo=(sid,ks)=>{const s=STG.find(x=>x.id===sid);if(!s)return;ks.forEach(k=>{if(ORG[k]&&!s.co.includes(k))s.co.push(k);});};
+ 
+})();}catch(e){console.warn('Supplier depth batch 18 block',e);}
+
 /* ---------- what the arcs say ---------- */
 const SOLESRC=new Set();
 {for(const pk in ALTPROD)if(ALTPROD[pk][0]==='!'&&P[pk])SOLESRC.add(P[pk].co);
