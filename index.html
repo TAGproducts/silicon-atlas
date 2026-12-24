@@ -4730,6 +4730,31 @@ try{(function(){
  addCo("procmat",["qromis"]);
 })();}catch(e){console.warn('Supplier depth batch 51 block',e);}
 
+/* ---------- Supplier depth audit, batch 52 (Dec 24 2026): 2 new companies, 9 publicly sourced links ---------- */
+try{(function(){
+ const near=s0=>{let bd=1e9,id=null;HUBS.forEach(h=>{const d=(h.lat-s0[1])**2+((h.lon-s0[2])*Math.cos(s0[1]*Math.PI/180))**2;if(d<bd){bd=d;id=h.id;}});return id;};
+ Object.assign(S,Object.fromEntries(Object.entries({"lysaker": ["Lysaker, NO", 59.91, 10.64]}).filter(([k])=>!S[k])));
+ const N={"robotechnik": ["RoboTechnik Intelligent Technology", "equip", ["suzhou"], ["RoboTechnik", "Robo-Technik"], "Listed high-tech company that develops high-end automation equipment and industrial-internet-based manufacturing execution system software.", "Factory and photonics automation"], "recsilicon": ["REC Silicon", "mat", ["lysaker"], ["REC Silicon ASA"], "Producer of Signature Silane-based materials for high-tech industries worldwide, including silane gas for semiconductors, specialty gases and granular polysilicon.", "Silane and polysilicon"]};
+ for(const k in N){if(ORG[k])continue;const v=N[k];ORG[k]=[v[0],v[1],v[2],v[3]];const s0=S[v[2][0]];if(s0)ORG[k].hub=near(s0);
+  CO[k]={n:v[0],seg:v[1],hub:ORG[k].hub,sites:v[2],p:[],a:v[4],segLabel:v[5]};
+  const h=HUBS.find(x=>x.id===ORG[k].hub);if(h&&!h.eco.some(e=>e[3]===k))h.eco.push([v[0],v[1],v[5],k]);}
+ try{Object.assign(ORGURL,{"robotechnik": "https://www.robo-technik.com", "recsilicon": "https://recsilicon.com/"});}catch(e){}
+ const DL=[
+  ["intel", "fabric8", "deal", "Intel Capital co-led Fabric8Labs' $50M round (Nov 2025)", "https://www.intelcapital.com/fabric8labs-secures-50m-to-expand-u-s-advanced-manufacturing-capacity/"],
+  ["lam", "fabric8", "deal", "Lam Capital, Lam Research's venture arm, invested again in $50M round (Nov 2025)", "https://www.intelcapital.com/fabric8labs-secures-50m-to-expand-u-s-advanced-manufacturing-capacity/"],
+  ["skhynix", "fabric8", "deal", "SK hynix joined Fabric8Labs' $50M round as a new investor (Nov 2025)", "https://www.intelcapital.com/fabric8labs-secures-50m-to-expand-u-s-advanced-manufacturing-capacity/"],
+  ["fabric8", "tdk", "deal", "Being acquired by TDK for about $400M; closing pending (Jun 2026)", "https://www.voxelmatters.com/tdk-corporation-to-acquire-fabric8labs-in-strategic-ai-infrastructure-move/"],
+  ["ficontec", "teradyne", "parts", "Optical alignment, probing and wafer handling for joint SiPh wafer test cell (Apr 2025)", "https://www.semiconductor-today.com/news_items/2025/apr/teradyne-ficontec-040425.shtml"],
+  ["ficontec", "robotechnik", "deal", "Acquired by RoboTechnik of Suzhou, China (Sep 2026)", "https://inforcapital.com/news/robotechnik-acquires-german-photonics-equipment-maker-ficontec/"],
+  ["ferroglobe", "recsilicon", "mat", "MOU to supply high-purity silicon metal for REC's US polysilicon (Jun 2022)", "https://ferroglobe.gcs-web.com/node/11771"],
+  ["ferroglobe", "dow", "mat", "Silicon metal from Alloy WV and Bécancour plants, part of capacity held for Dow (Dec 2018)", "https://www.sec.gov/Archives/edgar/data/1639877/000155837019003482/gsm-20181231x20f.htm"],
+  ["gore", "entegris", "deal", "Sold its UPW, process and bulk chemical filter lines to Entegris (Apr 2017)", "https://gore.com/node/20356"]
+ ];
+ DL.forEach(([a,b,t,w,u])=>{if(!ORG[a]||!ORG[b]||!TY[t])return;if(LINKS.some(x=>x[0]===a&&x[1]===b))return;LINKS.push([a,b,t,w,u]);});
+ const addCo=(sid,ks)=>{const s=STG.find(x=>x.id===sid);if(!s)return;ks.forEach(k=>{if(ORG[k]&&!s.co.includes(k))s.co.push(k);});};
+ addCo("equip",["robotechnik"]);addCo("procmat",["recsilicon"]);
+})();}catch(e){console.warn('Supplier depth batch 52 block',e);}
+
 /* ---------- what the arcs say ---------- */
 const SOLESRC=new Set();
 {for(const pk in ALTPROD)if(ALTPROD[pk][0]==='!'&&P[pk])SOLESRC.add(P[pk].co);
