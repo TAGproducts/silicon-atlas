@@ -3856,6 +3856,55 @@ try{(function(){
  
 })();}catch(e){console.warn('Supplier depth batch 23 block',e);}
 
+/* ---------- Supplier depth audit, batch 24 (Dec 24 2026): 1 new companies, 33 publicly sourced links ---------- */
+try{(function(){
+ const near=s0=>{let bd=1e9,id=null;HUBS.forEach(h=>{const d=(h.lat-s0[1])**2+((h.lon-s0[2])*Math.cos(s0[1]*Math.PI/180))**2;if(d<bd){bd=d;id=h.id;}});return id;};
+ Object.assign(S,Object.fromEntries(Object.entries({}).filter(([k])=>!S[k])));
+ const N={"toray": ["Toray Industries", "mat", ["tokyo"], ["Toray", "Toray Advanced Materials"], "Its electronics and information materials business supplies materials for semiconductors, electronic components, displays, optical fibers and printing.", "Films and polymers"]};
+ for(const k in N){if(ORG[k])continue;const v=N[k];ORG[k]=[v[0],v[1],v[2],v[3]];const s0=S[v[2][0]];if(s0)ORG[k].hub=near(s0);
+  CO[k]={n:v[0],seg:v[1],hub:ORG[k].hub,sites:v[2],p:[],a:v[4],segLabel:v[5]};
+  const h=HUBS.find(x=>x.id===ORG[k].hub);if(h&&!h.eco.some(e=>e[3]===k))h.eco.push([v[0],v[1],v[5],k]);}
+ try{Object.assign(ORGURL,{"toray": "https://www.toray.com/"});}catch(e){}
+ const DL=[
+  ["disco", "jcet", "equip", "STATS ChipPAC (now JCET) Best Supplier Award (Aug 2014)", "https://www.globenewswire.com/news-release/2014/08/05/1078885/0/en/STATS-ChipPAC-Honours-Top-Suppliers-for-Excellent-Performance-and-Outstanding-Support.html?print=1"],
+  ["kinsus", "jcet", "pkg", "STATS ChipPAC (now JCET) Best Supplier Award, IC substrates (Aug 2014)", "https://www.globenewswire.com/news-release/2014/08/05/1078885/0/en/STATS-ChipPAC-Honours-Top-Suppliers-for-Excellent-Performance-and-Outstanding-Support.html?print=1"],
+  ["advantest", "jcet", "equip", "STATS ChipPAC (now JCET) award for test equipment service and support (Aug 2014)", "https://www.globenewswire.com/news-release/2014/08/05/1078885/0/en/STATS-ChipPAC-Honours-Top-Suppliers-for-Excellent-Performance-and-Outstanding-Support.html?print=1"],
+  ["kns", "jcet", "equip", "STATS ChipPAC (now JCET) award for service and support (Aug 2014)", "https://www.globenewswire.com/news-release/2014/08/05/1078885/0/en/STATS-ChipPAC-Honours-Top-Suppliers-for-Excellent-Performance-and-Outstanding-Support.html?print=1"],
+  ["lam", "jcet", "equip", "STATS ChipPAC (now JCET) award for service and support (Aug 2014)", "https://www.globenewswire.com/news-release/2014/08/05/1078885/0/en/STATS-ChipPAC-Honours-Top-Suppliers-for-Excellent-Performance-and-Outstanding-Support.html?print=1"],
+  ["mitsuihightec", "jcet", "mat", "STATS ChipPAC (now JCET) award for service and support (Aug 2014)", "https://www.globenewswire.com/news-release/2014/08/05/1078885/0/en/STATS-ChipPAC-Honours-Top-Suppliers-for-Excellent-Performance-and-Outstanding-Support.html?print=1"],
+  ["teradyne", "jcet", "equip", "STATS ChipPAC (now JCET) award for test equipment service and support (Aug 2014)", "https://www.globenewswire.com/news-release/2014/08/05/1078885/0/en/STATS-ChipPAC-Honours-Top-Suppliers-for-Excellent-Performance-and-Outstanding-Support.html?print=1"],
+  ["suss", "jcet", "equip", "STATS ChipPAC (now JCET) site award, Singapore (Aug 2014)", "https://www.globenewswire.com/news-release/2014/08/05/1078885/0/en/STATS-ChipPAC-Honours-Top-Suppliers-for-Excellent-Performance-and-Outstanding-Support.html?print=1"],
+  ["besi", "jcet", "equip", "STATS ChipPAC (now JCET) award for service and support (Jul 2013)", "https://globenewswire.com/news-release/2013/07/22/1078817/0/en/STATS-ChipPAC-Honours-Top-Suppliers-for-Excellent-Performance-and-Outstanding-Support.html"],
+  ["mkelectron", "jcet", "mat", "STATS ChipPAC (now JCET) award for service and support (Jul 2013)", "https://globenewswire.com/news-release/2013/07/22/1078817/0/en/STATS-ChipPAC-Honours-Top-Suppliers-for-Excellent-Performance-and-Outstanding-Support.html"],
+  ["samsungem", "jcet", "pkg", "STATS ChipPAC (now JCET) award for service and support (Jul 2013)", "https://globenewswire.com/news-release/2013/07/22/1078817/0/en/STATS-ChipPAC-Honours-Top-Suppliers-for-Excellent-Performance-and-Outstanding-Support.html"],
+  ["henkel", "jcet", "mat", "STATS ChipPAC (now JCET) site award, Korea, adhesives (Jul 2013)", "https://globenewswire.com/news-release/2013/07/22/1078817/0/en/STATS-ChipPAC-Honours-Top-Suppliers-for-Excellent-Performance-and-Outstanding-Support.html"],
+  ["tanaka", "jcet", "mat", "STATS ChipPAC (now JCET) site award, Singapore (Jul 2013)", "https://globenewswire.com/news-release/2013/07/22/1078817/0/en/STATS-ChipPAC-Honours-Top-Suppliers-for-Excellent-Performance-and-Outstanding-Support.html"],
+  ["smic", "jcet", "deal", "Joint venture with JCET for 12-inch wafer bumping and test (Feb 2014)", "https://www.prnewswire.com/news-releases/smic-and-jcet-establish-a-joint-venture-to-build-chinas-local-ic-manufacturing-supply-chain-246287431.html"],
+  ["teradyne", "utac", "equip", "Teradyne J750, UltraFLEX, Magnum and ETS testers in UTAC test fleet (Aug 2026)", "https://utacgroup.com/test-services/tester-fleet-services/"],
+  ["advantest", "utac", "equip", "Advantest V93000 and T2000 testers in UTAC test fleet (Aug 2026)", "https://utacgroup.com/test-services/tester-fleet-services/"],
+  ["utac", "elmos", "pkg", "QFN and TSSOP assembly and test; Elmos Best Supplier Award 2015 (Apr 2016)", "https://utacgroup.com/wp-content/uploads/2025/01/2016-04-19-Elmos_Awards_UTAC_with_Highest_Supplier_Rating.pdf"],
+  ["resonac", "samsungem", "mat", "SEMCO special award for supplying CCL and substrate materials (Apr 2026)", "https://m.samsungsem.com/global/newsroom/news/view.do?id=10262"],
+  ["sumitomochem", "samsungem", "deal", "Glass-core substrate material joint venture via Dongwoo Fine-Chem (Nov 2025)", "https://www.prnewswire.com/news-releases/samsung-electro-mechanics-signs-mou-with-sumitomo-chemical-group-to-establish-a-joint-venture-for-glass-core-used-in-package-substrates-302605068.html"],
+  ["mkelectron", "samsungem", "mat", "SEMCO Win-Win Cooperation Day award to partner (Mar 2024)", "https://view.asiae.co.kr/en/article/2024032809375778713"],
+  ["toray", "samsungem", "mat", "SEMCO productivity award for MLCC raw materials, Toray Advanced Materials (Mar 2024)", "https://view.asiae.co.kr/en/article/2024032809375778713"],
+  ["samsungem", "nvidia", "pkg", "Package substrates and MLCCs for Nvidia AI platforms (Nov 2026)", "https://www.koreatimes.co.kr/business/companies/20261118/samsung-electro-mechanics-expands-substrate-mlcc-supply-to-nvidia"],
+  ["samsungem", "qualcomm", "pkg", "Qualcomm Supplier of the Year for substrates, MLCCs, inductors (Sep 2024)", "https://m.samsungsem.com/jp/newsroom/news/view.do?id=8402"],
+  ["nxp", "murata", "chips", "NXP 88W9098 Wi-Fi/Bluetooth combo chip inside Murata module (May 2022)", "https://www.murata.com/en-global/news/connectivitymodule/wi-fi-bluetooth/2022/0523"],
+  ["infineon", "murata", "chips", "Infineon CYW55513 Wi-Fi 6E combo chip in Murata Type 2FY module (Apr 2025)", "https://www.murata.com/en-global/news/connectivitymodule/wi-fi-bluetooth/2025/0425"],
+  ["nordic", "murata", "chips", "Nordic nRF54L15 SoC inside Murata Bluetooth LE module (Jun 2025)", "https://www.murata.com/en-us/news/connectivitymodule/bluetooth/2025/0623"],
+  ["tsmc", "tdk", "foundry", "Main wafer foundry for InvenSense (now TDK) MEMS sensors (May 2016)", "https://www.sec.gov/Archives/edgar/data/0001294924/000119312516602397/d179874d10k.htm"],
+  ["gf", "tdk", "foundry", "Wafer foundry for InvenSense (now TDK) sensors (May 2016)", "https://www.sec.gov/Archives/edgar/data/0001294924/000119312516602397/d179874d10k.htm"],
+  ["spil", "tdk", "pkg", "Assembly and packaging for InvenSense (now TDK) (May 2016)", "https://www.sec.gov/Archives/edgar/data/0001294924/000119312516602397/d179874d10k.htm"],
+  ["ase", "tdk", "pkg", "Assembly and packaging for InvenSense (now TDK) (May 2016)", "https://www.sec.gov/Archives/edgar/data/0001294924/000119312516602397/d179874d10k.htm"],
+  ["amkor", "tdk", "pkg", "Assembly and packaging for InvenSense (now TDK) (May 2016)", "https://www.sec.gov/Archives/edgar/data/0001294924/000119312516602397/d179874d10k.htm"],
+  ["lginnotek", "tdk", "ip", "Co-developing physical-AI vision and tactile sensing modules (Jul 2026)", "https://www.tdk.com/en/news_center/press/20260728_01.html"],
+  ["gf", "fabrinet", "ip", "Silicon photonics fiber-attach work on GF 90nm and 45nm platforms (Nov 2022)", "https://gf.com/?p=8215"]
+ ];
+ DL.forEach(([a,b,t,w,u])=>{if(!ORG[a]||!ORG[b]||!TY[t])return;if(LINKS.some(x=>x[0]===a&&x[1]===b))return;LINKS.push([a,b,t,w,u]);});
+ const addCo=(sid,ks)=>{const s=STG.find(x=>x.id===sid);if(!s)return;ks.forEach(k=>{if(ORG[k]&&!s.co.includes(k))s.co.push(k);});};
+ addCo("procmat",["toray"]);
+})();}catch(e){console.warn('Supplier depth batch 24 block',e);}
+
 /* ---------- what the arcs say ---------- */
 const SOLESRC=new Set();
 {for(const pk in ALTPROD)if(ALTPROD[pk][0]==='!'&&P[pk])SOLESRC.add(P[pk].co);
