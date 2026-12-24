@@ -4809,6 +4809,43 @@ try{(function(){
  
 })();}catch(e){console.warn('Supplier depth batch 54 block',e);}
 
+/* ---------- Supplier depth audit, batch 55 (Dec 24 2026): 1 new companies, 21 publicly sourced links ---------- */
+try{(function(){
+ const near=s0=>{let bd=1e9,id=null;HUBS.forEach(h=>{const d=(h.lat-s0[1])**2+((h.lon-s0[2])*Math.cos(s0[1]*Math.PI/180))**2;if(d<bd){bd=d;id=h.id;}});return id;};
+ Object.assign(S,Object.fromEntries(Object.entries({"lafox": ["LaFox, US", 41.89, -88.41]}).filter(([k])=>!S[k])));
+ const N={"richardson": ["Richardson Electronics", "services", ["lafox"], ["Richardson Electronics, Ltd.", "RELL"], "Richardson Electronics is a global provider of engineered solutions, including power and microwave technologies, with manufacturing in LaFox, Illinois.", "Power & RF distribution"]};
+ for(const k in N){if(ORG[k])continue;const v=N[k];ORG[k]=[v[0],v[1],v[2],v[3]];const s0=S[v[2][0]];if(s0)ORG[k].hub=near(s0);
+  CO[k]={n:v[0],seg:v[1],hub:ORG[k].hub,sites:v[2],p:[],a:v[4],segLabel:v[5]};
+  const h=HUBS.find(x=>x.id===ORG[k].hub);if(h&&!h.eco.some(e=>e[3]===k))h.eco.push([v[0],v[1],v[5],k]);}
+ try{Object.assign(ORGURL,{"richardson": "https://www.rell.com"});}catch(e){}
+ const DL=[
+  ["tsmc", "indie", "foundry", "Primary foundry partner for indie's automotive chips (Mar 2025)", "https://www.sec.gov/Archives/edgar/data/1841925/000162828025009207/indi-20241231.htm"],
+  ["xfab", "indie", "foundry", "Mixed-signal and high-voltage foundry for indie (Mar 2025)", "https://www.sec.gov/Archives/edgar/data/1841925/000162828025009207/indi-20241231.htm"],
+  ["huahong", "indie", "foundry", "HHGrace is a primary foundry partner, incl. embedded flash (Mar 2025)", "https://www.sec.gov/Archives/edgar/data/1841925/000162828025009207/indi-20241231.htm"],
+  ["gf", "indie", "foundry", "Makes indie's 77/120 GHz radar SoCs on 22FDX (Mar 2025)", "https://www.businesswire.com/news/home/20250304906308/en/indie-Semiconductor-and-GlobalFoundries-Announce-Strategic-Collaboration-to-Accelerate-Automotive-Radar-Adoption"],
+  ["ase", "indie", "pkg", "Packaging for indie, dual-sourced with ATX and Hana (Mar 2025)", "https://www.sec.gov/Archives/edgar/data/1841925/000162828025009207/indi-20241231.htm"],
+  ["arm", "indie", "ip", "Arm 32-bit processor cores used in indie's automotive chips (Mar 2025)", "https://www.sec.gov/Archives/edgar/data/1841925/000162828025009207/indi-20241231.htm"],
+  ["silvaco", "indie", "ip", "Mixel (Silvaco) MIPI D-PHY IP in indie radar processors (Nov 2025)", "https://www.streetinsider.com/Basic+Content/Mixel+MIPI+IP+integrated+into+indie+automotive+radar+processors/25642246.html"],
+  ["adi", "indie", "deal", "Agreed to sell its Symeo radar division to indie (Oct 2021)", "https://www.businesswire.com/news/home/20211025005641/en"],
+  ["epc", "micross", "chips", "Micross is authorized worldwide supplier of EPC GaN die (Oct 2020)", "https://www.prweb.com/releases/micross_components_and_epc_sign_global_bare_die_distribution_agreement/prweb17496813.htm"],
+  ["microchip", "micross", "chips", "Global bare-die distribution deal for Microchip die (Jul 2013)", "https://www.prweb.com/releases/micross_and_microchip_sign_global_bare_die_distribution_agreement/prweb10932421.htm"],
+  ["adi", "micross", "chips", "Micross authorized supplier of ADI bare die in the Americas (Dec 2013)", "https://www.prweb.com/releases/micross_components_and_analog_devices_sign_bare_die_distribution_agreement/prweb11387142.htm"],
+  ["infineon", "micross", "deal", "Sold its HiRel DC-DC converter business to Micross (Jan 2023)", "https://iconnect007.com/article/134759/infineon-increases-focus-investment-into-core-semiconductor-development-for-highreliability-markets/134762/milaero"],
+  ["microchip", "mythic", "ip", "SST memBrain compute-in-memory IP and SuperFlash bitcells (Mar 2026)", "https://www.microchip.com/en-us/about/news-releases/products/mythic-selects-membrain-technology-from-sst-for-its-next-gen-ultra-low-power-apus"],
+  ["hpe", "mythic", "deal", "Co-led Mythic's $70M Series C round (May 2021)", "https://www.prnewswire.com/news-releases/mythic-raises-70-million-in-series-c-funding-led-by-blackrock-and-hewlett-packard-enterprise-301288109.html"],
+  ["nomis", "hyundai", "ip", "Joint R&D on Ga2O3 high-voltage power device designs and packaging (Mar 2023)", "https://www.semiconductor-today.com/news_items/2023/mar/nomis-300323.shtml"],
+  ["nomis", "digikey", "chips", "DigiKey lists NoMIS Power as a preferred supplier of SiC parts (Aug 2024)", "https://www.digikey.jp/en/supplier-centers/nomis-power"],
+  ["nomis", "richardson", "chips", "Global partnership adding NoMIS SiC devices and modules to its portfolio (May 2026)", "https://www.signalintegrityjournal.com/articles/4326-richardson-electronics-announces-strategic-technology-partnership-with-nomis-power-to-advance-silicon-carbide-solutions"],
+  ["idealsemi", "mouser", "chips", "Global distribution of SuperQ power MOSFETs (Jul 2025)", "https://www.eejournal.com/industry_news/ideal-semi-signs-global-distribution-agreement-with-mouser-as-superq-based-power-devices-enter-mass-production/"],
+  ["idealsemi", "digikey", "chips", "Global distribution of SuperQ MOSFETs (Mar 2026)", "https://www.electronicsforu.com/press-releases/ideal-semiconductor-signs-global-distribution-agreement-with-digikey"],
+  ["idealsemi", "richardson", "chips", "Technology partner agreement to sell SuperQ MOSFETs (Aug 2025)", "https://iconnect007.com/article/146353/ideal-signs-technology-partner-agreement-for-superq-mosfets-with-power-system-specialist-richardson-electronics-ltd/146350/milaero"],
+  ["idealpower", "richardson", "chips", "First global distributor of B-TRAN switches and SymCool modules (Mar 2024)", "https://www.gurufocus.com/news/2385617/ideal-power-announces-global-distribution-agreement-with-richardson-electronics-ltd"]
+ ];
+ DL.forEach(([a,b,t,w,u])=>{if(!ORG[a]||!ORG[b]||!TY[t])return;if(LINKS.some(x=>x[0]===a&&x[1]===b))return;LINKS.push([a,b,t,w,u]);});
+ const addCo=(sid,ks)=>{const s=STG.find(x=>x.id===sid);if(!s)return;ks.forEach(k=>{if(ORG[k]&&!s.co.includes(k))s.co.push(k);});};
+ 
+})();}catch(e){console.warn('Supplier depth batch 55 block',e);}
+
 /* ---------- what the arcs say ---------- */
 const SOLESRC=new Set();
 {for(const pk in ALTPROD)if(ALTPROD[pk][0]==='!'&&P[pk])SOLESRC.add(P[pk].co);
