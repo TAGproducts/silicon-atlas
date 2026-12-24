@@ -4846,6 +4846,41 @@ try{(function(){
  
 })();}catch(e){console.warn('Supplier depth batch 55 block',e);}
 
+/* ---------- Supplier depth audit, batch 56 (Dec 24 2026): 2 new companies, 19 publicly sourced links ---------- */
+try{(function(){
+ const near=s0=>{let bd=1e9,id=null;HUBS.forEach(h=>{const d=(h.lat-s0[1])**2+((h.lon-s0[2])*Math.cos(s0[1]*Math.PI/180))**2;if(d<bd){bd=d;id=h.id;}});return id;};
+ Object.assign(S,Object.fromEntries(Object.entries({"tianshui": ["Tianshui, CN", 34.58, 105.72]}).filter(([k])=>!S[k])));
+ const N={"huatian": ["Tianshui Huatian Technology", "pkg", ["tianshui"], ["Huatian Technology", "HT-Tech", "TSHT"], "Chinese provider of IC packaging and testing, listed on the Shenzhen Stock Exchange; offers chip probing, many package types and IC testing.", "IC packaging and test"], "hyperlight": ["HyperLight", "design", ["cambridgema"], ["HyperLight Corporation"], "Cambridge, Massachusetts company delivering high-performance integrated photonics that pair thin-film lithium niobate with CMOS-compatible manufacturing.", "TFLN photonic chiplets"]};
+ for(const k in N){if(ORG[k])continue;const v=N[k];ORG[k]=[v[0],v[1],v[2],v[3]];const s0=S[v[2][0]];if(s0)ORG[k].hub=near(s0);
+  CO[k]={n:v[0],seg:v[1],hub:ORG[k].hub,sites:v[2],p:[],a:v[4],segLabel:v[5]};
+  const h=HUBS.find(x=>x.id===ORG[k].hub);if(h&&!h.eco.some(e=>e[3]===k))h.eco.push([v[0],v[1],v[5],k]);}
+ try{Object.assign(ORGURL,{"huatian": "https://www.tshtkj.com", "hyperlight": "https://hyperlightcorp.com"});}catch(e){}
+ const DL=[
+  ["gf", "finwave", "foundry", "Makes Finwave RF GaN-on-Si at Burlington, VT under license; also an investor (Aug 2024)", "https://www.semiconductor-today.com/news_items/2024/aug/finwave-gf-300824.shtml"],
+  ["finwave", "rfmw", "chips", "Global distribution of Finwave GaN RF switches and FinFETs (Mar 2025)", "https://www.semiconductor-today.com/news_items/2025/mar/finwave-040325.shtml"],
+  ["smic", "fci", "pkg", "Alliance pairing SMIC's 300 mm Shanghai bumping fab with FCI bumping services (Mar 2009)", "https://www.sec.gov/Archives/edgar/data/0001267482/000130901409000524/exhibit1.htm"],
+  ["huatian", "fci", "deal", "Huatian acquired FlipChip International (Apr 2015)", "https://prnewswire.com/news-releases/tianshui-huatian-technology-company-ltd-announce-the-acquisition-of-flipchip-international-llc-300075294.html"],
+  ["infineon", "enphase", "power", "CoolGaN bidirectional switches in IQ9 microinverters (Nov 2025)", "https://semiconductor-today.com/news_items/2025/nov/infineon-121125.shtml"],
+  ["flex", "enphase", "pkg", "Contract manufacturer making Enphase microinverters in West Columbia, SC (Jul 2023)", "https://www.solarpowerworldonline.com/2023/07/enphase-begins-us-inverter-manufacturing-with-contract-partner/"],
+  ["aos", "enphase", "chips", "AON6276 MOSFETs on the IQ8X microinverter DC input, per teardown (Aug 2023)", "https://chargerlab.com/teardown-of-enphase-iq8x-microinverter"],
+  ["winbond", "enphase", "memory", "W25Q64 8MB flash in the IQ9N microinverter, per teardown (Oct 2026)", "https://www.chargerlab.com/teardown-of-the-enphase-iq9n-a-dom-us-gan-microinverter/"],
+  ["mps", "enphase", "chips", "MP1921A half-bridge gate drivers in the IQ9N microinverter, per teardown (Oct 2026)", "https://www.chargerlab.com/teardown-of-the-enphase-iq9n-a-dom-us-gan-microinverter/"],
+  ["ti", "enphase", "chips", "Isolated gate drivers and buck converters in the IQ9N microinverter, per teardown (Oct 2026)", "https://www.chargerlab.com/teardown-of-the-enphase-iq9n-a-dom-us-gan-microinverter/"],
+  ["st", "enphase", "chips", "TVS protection diode in the IQ9N microinverter, per teardown (Oct 2026)", "https://www.chargerlab.com/teardown-of-the-enphase-iq9n-a-dom-us-gan-microinverter/"],
+  ["littelfuse", "enphase", "chips", "Time-delay fuse in the IQ9N microinverter, per teardown (Oct 2026)", "https://www.chargerlab.com/teardown-of-the-enphase-iq9n-a-dom-us-gan-microinverter/"],
+  ["tdk", "enphase", "chips", "Varistors and Y-capacitors in the IQ9N microinverter, per teardown (Oct 2026)", "https://www.chargerlab.com/teardown-of-the-enphase-iq9n-a-dom-us-gan-microinverter/"],
+  ["amat", "absolics", "deal", "Bought about $40M of new Absolics shares; co-owner with SKC (Jan 2023)", "https://amp.kedglobal.com/newsAmp/ked202301030017"],
+  ["umc", "wavetek", "deal", "Wavetek is a wholly owned UMC subsidiary; joint 6- and 8-inch TFLN foundry (Mar 2026)", "https://www.umc.com/en/News/press_release/Content/corporate/20260312"],
+  ["keysight", "wavetek", "ip", "Wavetek is a Keysight EEsof foundry partner with PDKs for ADS (Jan 2023)", "https://www.keysight.com/au/en/lib/resources/miscellaneous/foundry-partners--wavetek-3016346.html"],
+  ["cadence", "wavetek", "ip", "Wavetek uses Cadence Virtuoso layout and Assura DRC/LVS (Jun 2016)", "https://www.microwavejournal.com/articles/26733-executive-interview-cg-shih-president-of-wavetek-microelectronics"],
+  ["wavetek", "hyperlight", "foundry", "High-volume 6-inch foundry production of HyperLight TFLN chiplets (Mar 2026)", "https://www.umc.com/en/News/press_release/Content/corporate/20260312"],
+  ["umc", "hyperlight", "foundry", "8-inch production capacity for HyperLight TFLN chiplet platform (Mar 2026)", "https://www.umc.com/en/News/press_release/Content/corporate/20260312"]
+ ];
+ DL.forEach(([a,b,t,w,u])=>{if(!ORG[a]||!ORG[b]||!TY[t])return;if(LINKS.some(x=>x[0]===a&&x[1]===b))return;LINKS.push([a,b,t,w,u]);});
+ const addCo=(sid,ks)=>{const s=STG.find(x=>x.id===sid);if(!s)return;ks.forEach(k=>{if(ORG[k]&&!s.co.includes(k))s.co.push(k);});};
+ addCo("pkg",["huatian"]);addCo("design",["hyperlight"]);
+})();}catch(e){console.warn('Supplier depth batch 56 block',e);}
+
 /* ---------- what the arcs say ---------- */
 const SOLESRC=new Set();
 {for(const pk in ALTPROD)if(ALTPROD[pk][0]==='!'&&P[pk])SOLESRC.add(P[pk].co);
