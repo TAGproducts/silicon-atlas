@@ -4104,6 +4104,35 @@ try{(function(){
  
 })();}catch(e){console.warn('Supplier depth batch 29 block',e);}
 
+/* ---------- Supplier depth audit, batch 30 (Dec 24 2026): 2 new companies, 13 publicly sourced links ---------- */
+try{(function(){
+ const near=s0=>{let bd=1e9,id=null;HUBS.forEach(h=>{const d=(h.lat-s0[1])**2+((h.lon-s0[2])*Math.cos(s0[1]*Math.PI/180))**2;if(d<bd){bd=d;id=h.id;}});return id;};
+ Object.assign(S,Object.fromEntries(Object.entries({"taby": ["Täby, SE", 59.44, 18.07]}).filter(([k])=>!S[k])));
+ const N={"tokaicarbonjp": ["Tokai Carbon", "mat", ["tokyo"], ["Tokai Carbon Co., Ltd.", "東海カーボン"], "Makes fine carbon materials including isostatic graphite, SiC-coated graphite, glassy carbon, C/C composites and solid SiC used across industries including semiconductors.", "Graphite and carbon materials"], "mycronic": ["Mycronic", "equip", ["taby"], ["Mycronic AB"], "Worldwide provider of precision manufacturing tools; its photomask business makes laser mask writers for advanced photomasks.", "Photomask laser writers"]};
+ for(const k in N){if(ORG[k])continue;const v=N[k];ORG[k]=[v[0],v[1],v[2],v[3]];const s0=S[v[2][0]];if(s0)ORG[k].hub=near(s0);
+  CO[k]={n:v[0],seg:v[1],hub:ORG[k].hub,sites:v[2],p:[],a:v[4],segLabel:v[5]};
+  const h=HUBS.find(x=>x.id===ORG[k].hub);if(h&&!h.eco.some(e=>e[3]===k))h.eco.push([v[0],v[1],v[5],k]);}
+ try{Object.assign(ORGURL,{"tokaicarbonjp": "https://www.tokaicarbon.co.jp/en/index.html", "mycronic": "https://www.mycronic.com"});}catch(e){}
+ const DL=[
+  ["tokaicarbonjp", "tokaicarbon", "mat", "Parent (50.4%) supplies high-quality graphite to TCK (May 2024)", "https://files-scs.pstatic.net/2024/05/30/9efQTk5VJs/%ED%8B%B0%EC%94%A8%EC%BC%80%EC%9D%B4%2024%EB%85%845%EC%9B%94%20IR%EC%9E%90%EB%A3%8C.pdf"],
+  ["tokaicarbon", "skhynix", "parts", "CVD SiC rings, showerheads and focus rings (May 2024)", "https://files-scs.pstatic.net/2024/05/30/9efQTk5VJs/%ED%8B%B0%EC%94%A8%EC%BC%80%EC%9D%B4%2024%EB%85%845%EC%9B%94%20IR%EC%9E%90%EB%A3%8C.pdf"],
+  ["tokaicarbon", "tel", "parts", "CVD SiC etch chamber parts such as rings and showerheads (May 2024)", "https://files-scs.pstatic.net/2024/05/30/9efQTk5VJs/%ED%8B%B0%EC%94%A8%EC%BC%80%EC%9D%B4%2024%EB%85%845%EC%9B%94%20IR%EC%9E%90%EB%A3%8C.pdf"],
+  ["tokaicarbon", "sksiltron", "parts", "Graphite parts for silicon crystal growers (May 2024)", "https://files-scs.pstatic.net/2024/05/30/9efQTk5VJs/%ED%8B%B0%EC%94%A8%EC%BC%80%EC%9D%B4%2024%EB%85%845%EC%9B%94%20IR%EC%9E%90%EB%A3%8C.pdf"],
+  ["tokaicarbon", "oci", "parts", "Graphite components for crystal growing (May 2024)", "https://files-scs.pstatic.net/2024/05/30/9efQTk5VJs/%ED%8B%B0%EC%94%A8%EC%BC%80%EC%9D%B4%2024%EB%85%845%EC%9B%94%20IR%EC%9E%90%EB%A3%8C.pdf"],
+  ["tokaicarbon", "aixtron", "parts", "SiC/TaC-coated graphite susceptors (May 2024)", "https://files-scs.pstatic.net/2024/05/30/9efQTk5VJs/%ED%8B%B0%EC%94%A8%EC%BC%80%EC%9D%B4%2024%EB%85%845%EC%9B%94%20IR%EC%9E%90%EB%A3%8C.pdf"],
+  ["tokaicarbon", "globalwafers", "parts", "Graphite crystal-grower parts for MEMC, a GlobalWafers unit (May 2024)", "https://files-scs.pstatic.net/2024/05/30/9efQTk5VJs/%ED%8B%B0%EC%94%A8%EC%BC%80%EC%9D%B4%2024%EB%85%845%EC%9B%94%20IR%EC%9E%90%EB%A3%8C.pdf"],
+  ["ims", "toppanphoto", "equip", "MBMW-100 Flex multi-beam mask writer installed in Dresden (Nov 2024)", "https://www.photomask.com/en/news/press/20241112160857.html"],
+  ["mycronic", "toppanphoto", "equip", "SLX1 laser photomask writer for its Corbeil, France site (Jul 2025)", "https://www.photomask.com/en/news/topic/20250721163246.html"],
+  ["evg", "toppanphoto", "equip", "HERCULES NIL 200mm nanoimprint system for new NIL line at Asaka (Jul 2025)", "https://www.evgroup.com/company/news/detail/tekscend-photomask-japan-launches-its-new-nanoimprint-lithography-line-nil-capabilities"],
+  ["henkel", "intel", "mat", "Die attach adhesives and underfill; Intel Preferred Quality Supplier award (Apr 2007)", "https://news.thomasnet.com/companystory/-henkel-receives-intel-s-preferred-quality-supplier-award-517424/"],
+  ["ulvac", "resonac", "ip", "Joins Resonac JOINT3 panel interposer consortium for seed-layer sputtering (Sep 2025)", "https://www.ulvac.co.jp/en/news/20250903a/"],
+  ["okmetic", "imec", "wafer", "GaN-optimized SOI wafers used by imec for 4.4um GaN epi growth (Feb 2025)", "https://www.okmetic.com/about-us/news-articles/power-gan-silicon-and-soi-substrate-wafers-advancing-high-performance-gan-growth/"]
+ ];
+ DL.forEach(([a,b,t,w,u])=>{if(!ORG[a]||!ORG[b]||!TY[t])return;if(LINKS.some(x=>x[0]===a&&x[1]===b))return;LINKS.push([a,b,t,w,u]);});
+ const addCo=(sid,ks)=>{const s=STG.find(x=>x.id===sid);if(!s)return;ks.forEach(k=>{if(ORG[k]&&!s.co.includes(k))s.co.push(k);});};
+ addCo("procmat",["tokaicarbonjp"]);addCo("equip",["mycronic"]);
+})();}catch(e){console.warn('Supplier depth batch 30 block',e);}
+
 /* ---------- what the arcs say ---------- */
 const SOLESRC=new Set();
 {for(const pk in ALTPROD)if(ALTPROD[pk][0]==='!'&&P[pk])SOLESRC.add(P[pk].co);
