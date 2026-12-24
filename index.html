@@ -4343,6 +4343,34 @@ try{(function(){
  
 })();}catch(e){console.warn('Supplier depth batch 37 block',e);}
 
+/* ---------- Supplier depth audit, batch 38 (Dec 24 2026): 0 new companies, 12 publicly sourced links ---------- */
+try{(function(){
+ const near=s0=>{let bd=1e9,id=null;HUBS.forEach(h=>{const d=(h.lat-s0[1])**2+((h.lon-s0[2])*Math.cos(s0[1]*Math.PI/180))**2;if(d<bd){bd=d;id=h.id;}});return id;};
+ Object.assign(S,Object.fromEntries(Object.entries({}).filter(([k])=>!S[k])));
+ const N={};
+ for(const k in N){if(ORG[k])continue;const v=N[k];ORG[k]=[v[0],v[1],v[2],v[3]];const s0=S[v[2][0]];if(s0)ORG[k].hub=near(s0);
+  CO[k]={n:v[0],seg:v[1],hub:ORG[k].hub,sites:v[2],p:[],a:v[4],segLabel:v[5]};
+  const h=HUBS.find(x=>x.id===ORG[k].hub);if(h&&!h.eco.some(e=>e[3]===k))h.eco.push([v[0],v[1],v[5],k]);}
+ try{Object.assign(ORGURL,{});}catch(e){}
+ const DL=[
+  ["renesas", "polar", "ip", "Licensed GaN-on-Si D-mode technology for 200mm production at Polar (Apr 2025)", "https://www.businesswire.com/news/home/20250416586269/en/polar-signs-agreement-with-renesas-to-license-gan-on-si-technology-and-onshore-commercial-fabrication-of-advanced-devices-on-200mm-wafers"],
+  ["imec", "polar", "ip", "Licensed imec GaN-on-Si e-mode process and epi technology via IC-Link (Oct 2026)", "https://www.webull.com/news/15735894004802560"],
+  ["polar", "idealsemi", "foundry", "Makes iDEAL's SuperQ silicon MOSFETs at its 200mm Minnesota fab (Sep 2025)", "https://electronics360.globalspec.com/article/22845/ideal-to-make-chips-in-polar-semiconductor-s-foundry"],
+  ["gf", "mips", "deal", "GlobalFoundries completed its acquisition of MIPS (Aug 2025)", "https://www.globenewswire.com/news-release/2025/08/14/3133393/0/en/GlobalFoundries-Completes-Acquisition-of-MIPS.html"],
+  ["mips", "intel", "ip", "eVocore P8700 and I8500 cores in Intel Pathfinder for RISC-V (Aug 2022)", "https://design-reuse.com/news/52582/intel-mips-evocore-intel-pathfinder-for-risc-v.html"],
+  ["mips", "mediatek", "ip", "New license for MIPS multithreaded CPU cores for connected products (Jul 2019)", "https://design-reuse.com/news/46543/wave-computing-mips-processors-mediatek-agreement.html"],
+  ["arteris", "mips", "ip", "Ncore and FlexNoC NoC IP pre-integrated with MIPS P8700 core clusters (Nov 2024)", "https://www.arteris.com/press-releases/arteris-and-mips-partner-on-high-performance-risc-v-socs-for-automotive-datacenter-and-edge-ai/"],
+  ["aixtron", "amsosram", "equip", "AIX G5+ C and G10-AsP MOCVD tools qualified on 200mm for micro-LED (Feb 2023)", "https://ams-osram.com/news/press-releases/ams-osram-aixtron-micro-led-application"],
+  ["veeco", "amsosram", "equip", "EPIK700 GaN MOCVD and WaferStorm wet tools for Kulim LED fab (Dec 2016)", "https://www.ledinside.com/news/2016/12/veeco_signs_multi_year_agreement_with_osram_opto_to_supply_mocvds_to_new_malaysia_facility"],
+  ["infineon", "amsosram", "deal", "Bought ams OSRAM's non-optical analog/mixed-signal sensor business for EUR 570M (Jul 2026)", "https://evertiq.com/news/2026-07-02-infineon-completes-eur-570-million-acquisition-of-ams-osram-sensor-business"],
+  ["indie", "amsosram", "deal", "Agreed to buy ams OSRAM's CMOS image sensor business for EUR 40M (May 2026)", "https://www.ots.at/presseaussendung/EQS_20260511_EQS0010/eqs-news-ams-osram-sells-cmos-image-sensor-business-to-indie-semiconductor-inc-for-eur-40-million-in-cash-further-concentrating-its-growth-investments-into-ai-photonics-and-ar-smart-glasses"],
+  ["amsosram", "continental", "chips", "Continental Supplier of the Year 2012, electronics category, LEDs and opto parts (Jul 2013)", "https://ledinside.com/news/2013/7/osram_opto_semiconductors_is_continental_supplier_of_the_year_2012_20130725"]
+ ];
+ DL.forEach(([a,b,t,w,u])=>{if(!ORG[a]||!ORG[b]||!TY[t])return;if(LINKS.some(x=>x[0]===a&&x[1]===b))return;LINKS.push([a,b,t,w,u]);});
+ const addCo=(sid,ks)=>{const s=STG.find(x=>x.id===sid);if(!s)return;ks.forEach(k=>{if(ORG[k]&&!s.co.includes(k))s.co.push(k);});};
+ 
+})();}catch(e){console.warn('Supplier depth batch 38 block',e);}
+
 /* ---------- what the arcs say ---------- */
 const SOLESRC=new Set();
 {for(const pk in ALTPROD)if(ALTPROD[pk][0]==='!'&&P[pk])SOLESRC.add(P[pk].co);
