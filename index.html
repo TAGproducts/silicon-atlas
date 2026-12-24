@@ -4024,6 +4024,63 @@ try{(function(){
  
 })();}catch(e){console.warn('Supplier depth batch 27 block',e);}
 
+/* ---------- Supplier depth audit, batch 28 (Dec 24 2026): 0 new companies, 41 publicly sourced links ---------- */
+try{(function(){
+ const near=s0=>{let bd=1e9,id=null;HUBS.forEach(h=>{const d=(h.lat-s0[1])**2+((h.lon-s0[2])*Math.cos(s0[1]*Math.PI/180))**2;if(d<bd){bd=d;id=h.id;}});return id;};
+ Object.assign(S,Object.fromEntries(Object.entries({}).filter(([k])=>!S[k])));
+ const N={};
+ for(const k in N){if(ORG[k])continue;const v=N[k];ORG[k]=[v[0],v[1],v[2],v[3]];const s0=S[v[2][0]];if(s0)ORG[k].hub=near(s0);
+  CO[k]={n:v[0],seg:v[1],hub:ORG[k].hub,sites:v[2],p:[],a:v[4],segLabel:v[5]};
+  const h=HUBS.find(x=>x.id===ORG[k].hub);if(h&&!h.eco.some(e=>e[3]===k))h.eco.push([v[0],v[1],v[5],k]);}
+ try{Object.assign(ORGURL,{});}catch(e){}
+ const DL=[
+  ["tsmc", "sifive", "foundry", "SiFive E76 core in OpenFive HPC/AI SoC taped out on TSMC N5 (Apr 2021)", "https://www.businesswire.com/news/home/20210413005301/en/OpenFive-Tapes-Out-SoC-for-Advanced-HPCAI-Solutions-on-TSMC-5nm-Technology"],
+  ["intel", "sifive", "foundry", "Horse Creek P550 RISC-V platform built on Intel 4 via Intel Foundry Services (Feb 2022)", "https://www.sifive.com/press/sifive-partners-with-intel-to-spark-innovation-in-high-performance"],
+  ["samsung", "sifive", "foundry", "SiFive RISC-V AI SoC platform taped out on Samsung 14LPP (Apr 2021)", "https://www.sifive.com/press/sifive-and-samsung-foundry-extend-partnership-to-accelerate"],
+  ["skhynix", "sifive", "deal", "SK hynix led SiFive's $61M Series E (Aug 2020)", "https://www.businesswire.com/news/home/20200811005524/en/SiFive-Secures-61-Million-in-Series-E-Funding"],
+  ["qualcomm", "sifive", "deal", "Qualcomm Ventures joined SiFive's Series D as a new investor (Jun 2019)", "https://www.sifive.com/press/sifive-secures-65.4-million-in-series-d-funding2"],
+  ["synopsys", "sifive", "ip", "SiFive selected Synopsys Fusion Design and Verification Continuum platforms (Mar 2020)", "https://news.synopsys.com/2020-03-25-SiFive-Selects-Synopsys-Fusion-Design-Platform-and-Verification-Continuum-Platform-to-Enable-Rapid-SoC-Design"],
+  ["nvidia", "sifive", "ip", "SiFive adopting NVLink Fusion; Nvidia also invested in SiFive's Series G (Apr 2026)", "https://www.businesswire.com/news/home/20260409986099/en"],
+  ["ceva", "sifive", "ip", "SiFive named among Ceva IP licensees in Ceva's FY2020 10-K (Mar 2021)", "https://sec.gov/Archives/edgar/data/1173489/000143774921004597/ceva20201231_10k.htm"],
+  ["amazon", "siemenseda", "compute", "AWS EC2/ParallelCluster reference setup for running Siemens Calibre (Feb 2024)", "https://aws.amazon.com/blogs/industries/accelerate-chip-design-verification-process-by-running-siemens-eda-calibre-on-aws"],
+  ["microsoft", "siemenseda", "compute", "Siemens PAVE360 automotive SoC digital twin runs on Microsoft Azure (Mar 2025)", "https://news.siemens.com/fr-fr/siemens-pave360-amd-azure/"],
+  ["amd", "siemenseda", "compute", "AMD Radeon PRO V710 GPUs and EPYC CPUs power Siemens PAVE360 on Azure (Mar 2025)", "https://news.siemens.com/fr-fr/siemens-pave360-amd-azure/"],
+  ["nvidia", "siemenseda", "compute", "Nvidia AI infrastructure, CUDA-X and Nemotron models in Siemens EDA AI workflows (Jul 2026)", "https://news.siemens.com/en-us/siemens-nvidia-dac-2026/"],
+  ["siemenseda", "intel", "ip", "Calibre and Solido tools certified for Intel 14A and 18A-P; EMIB packaging flow (Jul 2026)", "https://news.siemens.com/en-us/siemens-intel-dac-2026"],
+  ["siemenseda", "samsung", "ip", "Calibre, Solido and Aprisa certified for Samsung Foundry 14nm to SF2P (Jun 2025)", "https://www.eejournal.com/industry_news/siemens-collaborates-with-samsung-foundry-on-advanced-node-product-certifications-and-eda-innovation/"],
+  ["siemenseda", "gf", "ip", "GF certified Analog FastSPICE for 22FDX, 22FDX+, 12LP and 12LP+ PDKs (Oct 2024)", "https://news.siemens.com/en-us/globalfoundries-analog-fastspice"],
+  ["siemenseda", "umc", "ip", "Analog FastSPICE certified for UMC 28nm HPC U+ process (Mar 2022)", "https://www.design-reuse.com/news/51604/siemens-analog-fastspice-certified-for-umc-s-28nm-hpc--process-technology.html"],
+  ["arteris", "amd", "ip", "AMD licensed FlexGen NoC interconnect IP for next-gen AI chiplets (Aug 2025)", "https://ir.arteris.com/news-releases/news-release-details/arteris-provide-flexgen-smart-noc-ip-next-generation-amd-ai/"],
+  ["arteris", "qualcomm", "deal", "Qualcomm acquired certain Arteris NoC technology assets and staff (Oct 2013)", "https://www.arteris.com/press-releases/qualcomm-arteris-asset-acquisition-2013_oct_31-2/"],
+  ["arteris", "tenstorrent", "ip", "Tenstorrent licensed Arteris NoC IP for chiplet-based AI products (Nov 2024)", "https://www.arteris.com/press-releases/tenstorrent-expands-deployment-of-arteris-network-on-chip-ip-to-next-generation-of-chiplet-based-ai-solutions/"],
+  ["arteris", "nxp", "ip", "NXP licensed more Ncore coherent and FlexNoC interconnect IP (Sep 2017)", "https://www.arteris.com/press-releases/nxp-arterisip-ncore-cache-coherent-interconnect-ncore-resilience-package/"],
+  ["arteris", "intel", "ip", "Arteris NoC IP partner in Intel Foundry IP and Chiplet Alliance (Apr 2025)", "https://ir.arteris.com/news-releases/news-release-details/arteris-joins-intel-foundry-accelerator-ecosystem-alliance"],
+  ["samsung", "ceva", "foundry", "Ceva joined Samsung SAFE; Ceva IP in production at Samsung foundries (Aug 2023)", "https://www.design-reuse.com/news/54596/ceva-samsung-safe-foundry-program.html"],
+  ["intel", "ceva", "foundry", "Ceva in IFS Accelerator IP Alliance: PDK access and silicon validation (Oct 2023)", "https://www.design-reuse.com/news/55040/ceva-intel-foundry-services-accelerator-ip-alliance-program.html"],
+  ["ceva", "intel", "ip", "Intel a Ceva licensee, 15% of Ceva 2020 revenue, per FY2020 10-K (Mar 2021)", "https://sec.gov/Archives/edgar/data/1173489/000143774921004597/ceva20201231_10k.htm"],
+  ["ceva", "broadcom", "ip", "Broadcom named among Ceva DSP/connectivity IP licensees in FY2020 10-K (Mar 2021)", "https://sec.gov/Archives/edgar/data/1173489/000143774921004597/ceva20201231_10k.htm"],
+  ["ceva", "cirrus", "ip", "Cirrus Logic named among Ceva DSP/connectivity IP licensees in FY2020 10-K (Mar 2021)", "https://sec.gov/Archives/edgar/data/1173489/000143774921004597/ceva20201231_10k.htm"],
+  ["ceva", "mediatek", "ip", "MediaTek named among Ceva DSP/connectivity IP licensees in FY2020 10-K (Mar 2021)", "https://sec.gov/Archives/edgar/data/1173489/000143774921004597/ceva20201231_10k.htm"],
+  ["ceva", "nxp", "ip", "NXP named among Ceva DSP/connectivity IP licensees in FY2020 10-K (Mar 2021)", "https://sec.gov/Archives/edgar/data/1173489/000143774921004597/ceva20201231_10k.htm"],
+  ["ceva", "onsemi", "ip", "ON Semiconductor named among Ceva DSP/connectivity IP licensees in FY2020 10-K (Mar 2021)", "https://sec.gov/Archives/edgar/data/1173489/000143774921004597/ceva20201231_10k.htm"],
+  ["ceva", "rohm", "ip", "Rohm named among Ceva DSP/connectivity IP licensees in FY2020 10-K (Mar 2021)", "https://sec.gov/Archives/edgar/data/1173489/000143774921004597/ceva20201231_10k.htm"],
+  ["ceva", "samsung", "ip", "Samsung named among Ceva DSP/connectivity IP licensees in FY2020 10-K (Mar 2021)", "https://sec.gov/Archives/edgar/data/1173489/000143774921004597/ceva20201231_10k.htm"],
+  ["ceva", "socionext", "ip", "Socionext named among Ceva DSP/connectivity IP licensees in FY2020 10-K (Mar 2021)", "https://sec.gov/Archives/edgar/data/1173489/000143774921004597/ceva20201231_10k.htm"],
+  ["ceva", "sony", "ip", "Sony named among Ceva DSP/connectivity IP licensees in FY2020 10-K (Mar 2021)", "https://sec.gov/Archives/edgar/data/1173489/000143774921004597/ceva20201231_10k.htm"],
+  ["ceva", "st", "ip", "STMicroelectronics named among Ceva DSP/connectivity IP licensees in FY2020 10-K (Mar 2021)", "https://sec.gov/Archives/edgar/data/1173489/000143774921004597/ceva20201231_10k.htm"],
+  ["tsmc", "imagination", "foundry", "PowerVR Series6 GPU reference flows and silicon on TSMC 16nm FinFET (Mar 2013)", "https://pr.tsmc.com/english/news/1764"],
+  ["imagination", "apple", "ip", "New multi-year license giving Apple access to Imagination IP (Jan 2020)", "https://design-reuse.com/news/47323/imagination-apple-agreement.html"],
+  ["imagination", "alibaba", "ip", "T-Head licensed IMG B-Series GPU and Series3NX NNA for RISC-V SoCs (Aug 2022)", "https://www.imaginationtech.com/news/imaginations-gpu-and-ai-accelerator-licensed-for-the-latest-aiot-risc-v-based-applications/"],
+  ["imagination", "ti", "ip", "IMG BXS-4-64 GPU in TI Jacinto automotive processors (Nov 2020)", "https://design-reuse.com/news/48948/imagination-bxs-gpu-ti-automotive-graphics-processor.html"],
+  ["ibm", "xmc", "ip", "IBM licenses logic process technology and IP to XMC, per IPO prospectus (Sep 2024)", "https://pdf.dfcfw.com/pdf/H2_AN202409301640106404_1.PDF"],
+  ["arm", "xmc", "ip", "Arm licenses IP to XMC, per its STAR Market IPO prospectus (Sep 2024)", "https://pdf.dfcfw.com/pdf/H2_AN202409301640106404_1.PDF"],
+  ["microchip", "xmc", "ip", "Microchip's SST licenses ESF3 SuperFlash embedded NVM to XMC for MCUs (Sep 2024)", "https://pdf.dfcfw.com/pdf/H2_AN202409301640106404_1.PDF"]
+ ];
+ DL.forEach(([a,b,t,w,u])=>{if(!ORG[a]||!ORG[b]||!TY[t])return;if(LINKS.some(x=>x[0]===a&&x[1]===b))return;LINKS.push([a,b,t,w,u]);});
+ const addCo=(sid,ks)=>{const s=STG.find(x=>x.id===sid);if(!s)return;ks.forEach(k=>{if(ORG[k]&&!s.co.includes(k))s.co.push(k);});};
+ 
+})();}catch(e){console.warn('Supplier depth batch 28 block',e);}
+
 /* ---------- what the arcs say ---------- */
 const SOLESRC=new Set();
 {for(const pk in ALTPROD)if(ALTPROD[pk][0]==='!'&&P[pk])SOLESRC.add(P[pk].co);
