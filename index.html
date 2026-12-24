@@ -3818,6 +3818,44 @@ try{(function(){
  
 })();}catch(e){console.warn('Supplier depth batch 22 block',e);}
 
+/* ---------- Supplier depth audit, batch 23 (Dec 24 2026): 2 new companies, 22 publicly sourced links ---------- */
+try{(function(){
+ const near=s0=>{let bd=1e9,id=null;HUBS.forEach(h=>{const d=(h.lat-s0[1])**2+((h.lon-s0[2])*Math.cos(s0[1]*Math.PI/180))**2;if(d<bd){bd=d;id=h.id;}});return id;};
+ Object.assign(S,Object.fromEntries(Object.entries({"neenah": ["Neenah, US", 44.19, -88.46]}).filter(([k])=>!S[k])));
+ const N={"plexus": ["Plexus", "services", ["neenah"], ["Plexus Corp.", "Plexus Corporation"], "Electronics design and contract manufacturer that builds products and subsystems for industrial, healthcare, aerospace and semiconductor equipment makers.", "Contract manufacturing"], "flex": ["Flex", "services", ["austin"], ["Flex Ltd.", "Flextronics"], "Describes itself as the advanced, end-to-end manufacturing partner of choice; founded in Silicon Valley in 1969.", "Contract manufacturing"]};
+ for(const k in N){if(ORG[k])continue;const v=N[k];ORG[k]=[v[0],v[1],v[2],v[3]];const s0=S[v[2][0]];if(s0)ORG[k].hub=near(s0);
+  CO[k]={n:v[0],seg:v[1],hub:ORG[k].hub,sites:v[2],p:[],a:v[4],segLabel:v[5]};
+  const h=HUBS.find(x=>x.id===ORG[k].hub);if(h&&!h.eco.some(e=>e[3]===k))h.eco.push([v[0],v[1],v[5],k]);}
+ try{Object.assign(ORGURL,{"plexus": "https://www.plexus.com", "flex": "https://flex.com"});}catch(e){}
+ const DL=[
+  ["celestica", "asmi", "parts", "ASM PRISM award for ESG leadership in social and climate (Nov 2023)", "https://www.asm.com/news/asm-s-2023-supplier-day-in-korea"],
+  ["vdl", "asmi", "parts", "ASM performance and partnership award to VDL ETG Singapore (Nov 2021)", "https://www.globenewswire.com/news-release/2021/11/05/2328612/0/en/ASM-HOSTS-SUPPLIER-DAY-2021-PRESENTS-SUPPLIER-AWARDS.html"],
+  ["agc", "asmi", "mat", "ASM performance and partnership award to AGC Electronics America (Nov 2022)", "https://www.globenewswire.com/news-release/2022/11/18/2559154/0/en/ASM-HOSTED-SUPPLIER-DAY-2022-AT-SINGAPORE-FACILITY.html"],
+  ["ferrotec", "asmi", "parts", "ASM Supplier Performance Award across multiple commodities (Nov 2023)", "https://www.asm.com/news/asm-s-2023-supplier-day-in-korea"],
+  ["bizlink", "asmi", "parts", "ASM PRISM award for ESG leadership in social and climate (Nov 2023)", "https://www.asm.com/news/asm-s-2023-supplier-day-in-korea"],
+  ["asmi", "asmpt", "deal", "ASM holds an approximately 25% stake in ASMPT (Nov 2024)", "https://www.globenewswire.com/news-release/2024/11/12/2979521/0/en/ASM-informs-the-market-about-ASMPT-ceasing-possible-privatization-talks.html"],
+  ["flex", "teradyne", "pkg", "Contract manufacture and test of Teradyne FLEX and J750 testers in Malaysia (Feb 2024)", "https://sec.gov/Archives/edgar/data/97210/000095017024018701/ter-20231231.htm"],
+  ["plexus", "teradyne", "pkg", "Contract manufacture and test of Teradyne Magnum testers in Malaysia and Thailand (Feb 2024)", "https://sec.gov/Archives/edgar/data/97210/000095017024018701/ter-20231231.htm"],
+  ["technoprobe", "teradyne", "deal", "Teradyne took 10% stake; Technoprobe bought Teradyne's device interface unit (Nov 2023)", "https://investors.teradyne.com/news-events/press-releases/detail/39/teradyne-and-technoprobe-announce-strategic-agreements-to-drive-semiconductor-test-interface-innovation-and-accelerate-growth"],
+  ["infineon", "teradyne", "deal", "Teradyne took over part of Infineon's Regensburg test equipment team (Feb 2025)", "https://mail.iconnect007.com/article/144035/teradyne-infineon-announce-strategic-partnership-to-advance-power-testing/144032/design"],
+  ["inficon", "kokusai", "parts", "Kokusai Excellent Partner Award; supplies mass specs, vacuum gauges, leak detectors (Jan 2025)", "https://inficon.com/en/news/inficon-honored-with-excellent-partner-award-by-kokusai-electric"],
+  ["kokusai", "cxmt", "equip", "CXMT was Kokusai's top customer, 20.4% of revenue in FY to Mar 2025 (Mar 2025)", "https://edinetdb.jp/company/E37488/text?fy=2025"],
+  ["kokusai", "tsmc", "equip", "TSMC was 12.9% of Kokusai revenue in fiscal year to Mar 2025 (Mar 2025)", "https://edinetdb.jp/company/E37488/text?fy=2025"],
+  ["advantest", "formfactor", "deal", "Advantest bought a minority stake; tech and PCB manufacturing partnership (Jan 2025)", "https://www.advantest.com/en/news/2025/20250109.html"],
+  ["keysight", "formfactor", "ip", "Keysight photonic test software and instruments in joint SiPh wafer test system (Jun 2018)", "https://www.formfactor.com/press-release/formfactor-collaborates-with-keysight-technologies-and-globalfoundries-to-deliver-silicon-photonics-test-and-measurement-solution/"],
+  ["formfactor", "gf", "equip", "CM300xi probe system for GF silicon photonics wafer-level test (Jun 2018)", "https://www.formfactor.com/press-release/formfactor-collaborates-with-keysight-technologies-and-globalfoundries-to-deliver-silicon-photonics-test-and-measurement-solution/"],
+  ["formfactor", "samsung", "pkg", "Probe cards; Samsung was over 10% of FormFactor quarterly revenue in 2023-24 (Dec 2024)", "https://investors.formfactor.com/static-files/7210f172-80bc-4dd5-84be-1a1a4335d73a"],
+  ["veeco", "axcelis", "deal", "All-stock merger agreement; Axcelis holders to own about 58% (Oct 2025)", "https://www.nasdaq.com/press-release/axcelis-technologies-and-veeco-instruments-combine-creating-leading-semiconductor"],
+  ["lam", "axcelis", "ip", "Lam granted Axcelis a non-exclusive license for dry strip technology (Dec 2015)", "https://www.sec.gov/Archives/edgar/data/0001113232/000104746916010788/a2227592z10-k.htm"],
+  ["ulvac", "axcelis", "parts", "ULVAC Techno service, spares and parts cleaning for Axcelis tools in Japan (Jan 2012)", "https://prnewswire.com/news-releases/axcelis-announces-strategic-service-partnership-with-ulvac-techno-138115258.html"],
+  ["axcelis", "geresearch", "ip", "Joint development of 6.5-10 kV superjunction devices on Purion XEmax implanter (Aug 2025)", "https://investor.axcelis.com/news-releases/news-release-details/axcelis-announces-joint-development-program-ge-aerospace"],
+  ["aixtron", "imec", "ip", "Aixtron is a partner in imec's 300 mm GaN power device program (Oct 2025)", "https://www.imec-int.com/en/press/imec-launches-300mm-gan-program-to-develop-power-devices"]
+ ];
+ DL.forEach(([a,b,t,w,u])=>{if(!ORG[a]||!ORG[b]||!TY[t])return;if(LINKS.some(x=>x[0]===a&&x[1]===b))return;LINKS.push([a,b,t,w,u]);});
+ const addCo=(sid,ks)=>{const s=STG.find(x=>x.id===sid);if(!s)return;ks.forEach(k=>{if(ORG[k]&&!s.co.includes(k))s.co.push(k);});};
+ 
+})();}catch(e){console.warn('Supplier depth batch 23 block',e);}
+
 /* ---------- what the arcs say ---------- */
 const SOLESRC=new Set();
 {for(const pk in ALTPROD)if(ALTPROD[pk][0]==='!'&&P[pk])SOLESRC.add(P[pk].co);
