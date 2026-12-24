@@ -4497,6 +4497,39 @@ try{(function(){
  addCo("fab",["skkeyfoundry"]);
 })();}catch(e){console.warn('Supplier depth batch 43 block',e);}
 
+/* ---------- Supplier depth audit, batch 44 (Dec 24 2026): 1 new companies, 17 publicly sourced links ---------- */
+try{(function(){
+ const near=s0=>{let bd=1e9,id=null;HUBS.forEach(h=>{const d=(h.lat-s0[1])**2+((h.lon-s0[2])*Math.cos(s0[1]*Math.PI/180))**2;if(d<bd){bd=d;id=h.id;}});return id;};
+ Object.assign(S,Object.fromEntries(Object.entries({}).filter(([k])=>!S[k])));
+ const N={"toshibaeds": ["Toshiba Electronic Devices & Storage", "power", ["kawasaki"], ["Toshiba", "Toshiba EDS"], "Toshiba's semiconductor and storage company, making power semiconductors such as MOSFETs and SiC devices, microcontrollers, automotive devices and hard drives.", "Power chips and storage"]};
+ for(const k in N){if(ORG[k])continue;const v=N[k];ORG[k]=[v[0],v[1],v[2],v[3]];const s0=S[v[2][0]];if(s0)ORG[k].hub=near(s0);
+  CO[k]={n:v[0],seg:v[1],hub:ORG[k].hub,sites:v[2],p:[],a:v[4],segLabel:v[5]};
+  const h=HUBS.find(x=>x.id===ORG[k].hub);if(h&&!h.eco.some(e=>e[3]===k))h.eco.push([v[0],v[1],v[5],k]);}
+ try{Object.assign(ORGURL,{"toshibaeds": "https://toshiba.semicon-storage.com"});}catch(e){}
+ const DL=[
+  ["google", "anthropic", "compute", "Multi-gigawatt next-generation TPU capacity from 2027, with Broadcom (Apr 2026)", "https://anthropic.com/news/google-broadcom-partnership-compute"],
+  ["amazon", "anthropic", "compute", "Project Rainier: about 500,000 Trainium2 chips; Claude on 1M+ Trainium2 (Oct 2025)", "https://aboutamazon.com/news/aws/aws-project-rainier-ai-trainium-chips-compute-cluster/"],
+  ["nvidia", "anthropic", "compute", "Up to 1 GW of Grace Blackwell and Vera Rubin systems; up to $10B investment (Nov 2025)", "https://blogs.nvidia.com/blog/microsoft-nvidia-anthropic-announce-partnership"],
+  ["arm", "alibaba", "ip", "Yitian 710 server CPU built on 128 Armv9 cores (Oct 2021)", "https://www.tomshardware.com/news/alibaba-unveils-128-core-server-cpu"],
+  ["intel", "alibaba", "chips", "Intel Xeon 6 processors in Alibaba Cloud g9i ECS instances (Dec 2026)", "https://www.alibabacloud.com/help/en/ecs/user-guide/overview-of-instance-families"],
+  ["amd", "alibaba", "chips", "AMD EPYC Turin processors in Alibaba Cloud g9a ECS instances (Dec 2026)", "https://www.alibabacloud.com/help/en/ecs/user-guide/overview-of-instance-families"],
+  ["ampere", "alibaba", "chips", "Ampere Altra processors in Alibaba Cloud g6r ECS instances (Dec 2026)", "https://www.alibabacloud.com/help/en/ecs/user-guide/overview-of-instance-families"],
+  ["intel", "google", "chips", "Co-developed E2000 IPU and 4th-gen Xeon CPUs in Google Cloud C3 VMs (Oct 2022)", "https://siliconangle.com/2022/10/11/google-cloud-debuts-new-cloud-instances-custom-infrastructure-processing-unit/"],
+  ["amd", "google", "chips", "5th Gen AMD EPYC CPUs power Google Cloud C4D and H4D VMs (Apr 2025)", "https://ir.amd.com/news-events/press-releases/detail/1244/5th-gen-amd-epyc-processors-deliver-leadership-performance-for-google-cloud-c4d-and-h4d-virtual-machines"],
+  ["skhynix", "google", "memory", "HBM3E for Google TPUs via Broadcom; led orders in 1H 2025 (Dec 2025)", "https://www.trendforce.com/news/2025/12/01/news-samsung-reportedly-supplies-60-of-google-tpu-hbm3e-set-to-remain-primary-supplier-in-2026/"],
+  ["silvaco", "itri", "ip", "SmartSpice circuit simulation for ITRI's IC design incubation center (Apr 2026)", "https://finviz.com/news/345814/silvaco-partners-with-itri-to-support-mcu-development-and-startup-innovation"],
+  ["silvaco", "micron", "ip", "FTCO fab modeling tools co-developed with Micron (Mar 2025)", "https://www.sec.gov/Archives/edgar/data/0001943289/000162828025010567/svco-20241231.htm"],
+  ["silvaco", "wavetek", "ip", "Victory TCAD adopted for next-generation GaN device development (Jul 2025)", "https://www.nasdaq.com/articles/wavetek-adopts-silvacos-victory-tcadtm-solution-next-generation-gan-device-development"],
+  ["silvaco", "semiq", "ip", "Multi-year commitment to Silvaco TCAD for SiC power device design (Aug 2020)", "https://www.businesswire.com/news/home/20200826005109/en/SemiQ-Switches-Silvaco-TCAD-Design-Power-Devices"],
+  ["silvaco", "idealsemi", "ip", "Victory TCAD adopted for next-gen high-efficiency power devices (Sep 2021)", "https://www.businesswire.com/news/home/20210902005039/en/iDEAL-Semiconductor-Adopts-Silvaco-Victory-TCAD-Solution-for-the-Development-of-Next-Gen-High-Efficiency-Power-Devices"],
+  ["sicc", "bosch", "wafer", "Conductive SiC substrates adopted by Bosch (Jan 2025)", "https://www.trendforce.com/news/2025/01/09/news-chinas-third-generation-semiconductor-companies-rush-overseas/"],
+  ["sicc", "toshibaeds", "wafer", "MOU on SiC power wafer quality and expanded wafer supply to Toshiba (Aug 2025)", "https://toshiba.semicon-storage.com/ap-en/company/news/news-topics/2025/08/corporate-20250822-1.html"]
+ ];
+ DL.forEach(([a,b,t,w,u])=>{if(!ORG[a]||!ORG[b]||!TY[t])return;if(LINKS.some(x=>x[0]===a&&x[1]===b))return;LINKS.push([a,b,t,w,u]);});
+ const addCo=(sid,ks)=>{const s=STG.find(x=>x.id===sid);if(!s)return;ks.forEach(k=>{if(ORG[k]&&!s.co.includes(k))s.co.push(k);});};
+ addCo("pwrdev",["toshibaeds"]);
+})();}catch(e){console.warn('Supplier depth batch 44 block',e);}
+
 /* ---------- what the arcs say ---------- */
 const SOLESRC=new Set();
 {for(const pk in ALTPROD)if(ALTPROD[pk][0]==='!'&&P[pk])SOLESRC.add(P[pk].co);
