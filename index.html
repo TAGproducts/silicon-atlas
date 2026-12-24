@@ -4394,6 +4394,28 @@ try{(function(){
  
 })();}catch(e){console.warn('Supplier depth batch 39 block',e);}
 
+/* ---------- Supplier depth audit, batch 40 (Dec 24 2026): 1 new companies, 6 publicly sourced links ---------- */
+try{(function(){
+ const near=s0=>{let bd=1e9,id=null;HUBS.forEach(h=>{const d=(h.lat-s0[1])**2+((h.lon-s0[2])*Math.cos(s0[1]*Math.PI/180))**2;if(d<bd){bd=d;id=h.id;}});return id;};
+ Object.assign(S,Object.fromEntries(Object.entries({"didcot": ["Didcot, GB", 51.61, -1.24]}).filter(([k])=>!S[k])));
+ const N={"elementsix": ["Element Six", "mat", ["didcot"], ["E6", "Element Six (De Beers Group)"], "A global leader in the design, development and production of synthetic diamond and tungsten carbide supermaterials, part of the De Beers Group.", "Synthetic diamond materials"]};
+ for(const k in N){if(ORG[k])continue;const v=N[k];ORG[k]=[v[0],v[1],v[2],v[3]];const s0=S[v[2][0]];if(s0)ORG[k].hub=near(s0);
+  CO[k]={n:v[0],seg:v[1],hub:ORG[k].hub,sites:v[2],p:[],a:v[4],segLabel:v[5]};
+  const h=HUBS.find(x=>x.id===ORG[k].hub);if(h&&!h.eco.some(e=>e[3]===k))h.eco.push([v[0],v[1],v[5],k]);}
+ try{Object.assign(ORGURL,{"elementsix": "https://www.e6.com/en"});}catch(e){}
+ const DL=[
+  ["nordson", "pti", "equip", "ASYMTEK Vantage jet dispensing system for panel-level package underfill (Jun 2025)", "https://www.nordson.com/en/About-Us/Newsroom/Electronics-Solutions-News/Nordson-Electronics-Solutions-develops-panel-level-packaging-solution-for-Powertech-Technology-Inc"],
+  ["nordson", "jabil", "equip", "Jabil 2024 Best Strategic Supplier Award to Nordson Electronics Solutions (Nov 2024)", "https://iconnect007.com/article/143962/jabil-recognizes-nordson-electronics-solutions-with-the-2024-best-strategic-supplier-award/143959/smt"],
+  ["materion", "adi", "mat", "ADI supplier excellence award: platinum and si-chrome targets, lids (Apr 2015)", "https://stockhouse.com/news/press-releases/2015/04/08/materion-recognized-for-supplier-excellence"],
+  ["materion", "onsemi", "mat", "onsemi Malaysia fab perfect quality award for thin film wafer fab materials (Feb 2015)", "https://stockhouse.com/news/press-releases/2015/02/17/materion-achieves-perfect-quality-award"],
+  ["tokuyama", "oci", "deal", "50/50 JV building semiconductor-grade polysilicon plant in Sarawak, Malaysia (Jul 2025)", "https://view.asiae.co.kr/en/article/2025071709060452924"],
+  ["elementsix", "namiki", "ip", "Partnership to develop wafer-scale single-crystal diamond on sapphire (Jun 2024)", "https://kyodonewsprwire.jp/release/202406112001"]
+ ];
+ DL.forEach(([a,b,t,w,u])=>{if(!ORG[a]||!ORG[b]||!TY[t])return;if(LINKS.some(x=>x[0]===a&&x[1]===b))return;LINKS.push([a,b,t,w,u]);});
+ const addCo=(sid,ks)=>{const s=STG.find(x=>x.id===sid);if(!s)return;ks.forEach(k=>{if(ORG[k]&&!s.co.includes(k))s.co.push(k);});};
+ addCo("procmat",["elementsix"]);
+})();}catch(e){console.warn('Supplier depth batch 40 block',e);}
+
 /* ---------- what the arcs say ---------- */
 const SOLESRC=new Set();
 {for(const pk in ALTPROD)if(ALTPROD[pk][0]==='!'&&P[pk])SOLESRC.add(P[pk].co);
