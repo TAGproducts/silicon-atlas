@@ -4416,6 +4416,27 @@ try{(function(){
  addCo("procmat",["elementsix"]);
 })();}catch(e){console.warn('Supplier depth batch 40 block',e);}
 
+/* ---------- Supplier depth audit, batch 41 (Dec 24 2026): 0 new companies, 5 publicly sourced links ---------- */
+try{(function(){
+ const near=s0=>{let bd=1e9,id=null;HUBS.forEach(h=>{const d=(h.lat-s0[1])**2+((h.lon-s0[2])*Math.cos(s0[1]*Math.PI/180))**2;if(d<bd){bd=d;id=h.id;}});return id;};
+ Object.assign(S,Object.fromEntries(Object.entries({}).filter(([k])=>!S[k])));
+ const N={};
+ for(const k in N){if(ORG[k])continue;const v=N[k];ORG[k]=[v[0],v[1],v[2],v[3]];const s0=S[v[2][0]];if(s0)ORG[k].hub=near(s0);
+  CO[k]={n:v[0],seg:v[1],hub:ORG[k].hub,sites:v[2],p:[],a:v[4],segLabel:v[5]};
+  const h=HUBS.find(x=>x.id===ORG[k].hub);if(h&&!h.eco.some(e=>e[3]===k))h.eco.push([v[0],v[1],v[5],k]);}
+ try{Object.assign(ORGURL,{});}catch(e){}
+ const DL=[
+  ["inficon", "tsmc", "equip", "Fab process control and vacuum instruments; TSMC production support award (Dec 2023)", "https://inficon.com/en/news/tsmc-recognizes-inficon"],
+  ["inficon", "onsemi", "equip", "FabGuard process control; onsemi front-end supplier of the year (May 2019)", "https://www.inficon.com/ko/소식/inficon-recognized-with-supplier-excellence-award-from-on-semiconductor"],
+  ["hitachihi", "intel", "equip", "Metrology and inspection tools; Intel EPIC Valued Supplier Award, Technology (Mar 2024)", "https://www.hitachi-hightech.com/ca/en/media/nr20240329_tcm35-233203.pdf"],
+  ["renesas", "hitachihi", "deal", "Renesas Eastern Japan's chip equipment business sold to Hitachi High-Tech unit (Oct 2009)", "https://www.rttnews.com/1107728/hitachi-high-technologies-subsidiary-to-buy-semiconductor-manufacturing-equipment-business-from-renesas.aspx"],
+  ["zeiss", "hitachihi", "parts", "91-beam MultiSEM technology for jointly developed wafer inspection tools (Sep 2026)", "https://www.hitachi.com/en/press/articles/2026/09/0930/"]
+ ];
+ DL.forEach(([a,b,t,w,u])=>{if(!ORG[a]||!ORG[b]||!TY[t])return;if(LINKS.some(x=>x[0]===a&&x[1]===b))return;LINKS.push([a,b,t,w,u]);});
+ const addCo=(sid,ks)=>{const s=STG.find(x=>x.id===sid);if(!s)return;ks.forEach(k=>{if(ORG[k]&&!s.co.includes(k))s.co.push(k);});};
+ 
+})();}catch(e){console.warn('Supplier depth batch 41 block',e);}
+
 /* ---------- what the arcs say ---------- */
 const SOLESRC=new Set();
 {for(const pk in ALTPROD)if(ALTPROD[pk][0]==='!'&&P[pk])SOLESRC.add(P[pk].co);
