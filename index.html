@@ -3996,6 +3996,34 @@ try{(function(){
  
 })();}catch(e){console.warn('Supplier depth batch 26 block',e);}
 
+/* ---------- Supplier depth audit, batch 27 (Dec 24 2026): 0 new companies, 12 publicly sourced links ---------- */
+try{(function(){
+ const near=s0=>{let bd=1e9,id=null;HUBS.forEach(h=>{const d=(h.lat-s0[1])**2+((h.lon-s0[2])*Math.cos(s0[1]*Math.PI/180))**2;if(d<bd){bd=d;id=h.id;}});return id;};
+ Object.assign(S,Object.fromEntries(Object.entries({}).filter(([k])=>!S[k])));
+ const N={};
+ for(const k in N){if(ORG[k])continue;const v=N[k];ORG[k]=[v[0],v[1],v[2],v[3]];const s0=S[v[2][0]];if(s0)ORG[k].hub=near(s0);
+  CO[k]={n:v[0],seg:v[1],hub:ORG[k].hub,sites:v[2],p:[],a:v[4],segLabel:v[5]};
+  const h=HUBS.find(x=>x.id===ORG[k].hub);if(h&&!h.eco.some(e=>e[3]===k))h.eco.push([v[0],v[1],v[5],k]);}
+ try{Object.assign(ORGURL,{});}catch(e){}
+ const DL=[
+  ["jxam", "tsmc", "mat", "TSMC Excellent Performance Award for production support (Nov 2026)", "https://pr.tsmc.com/english/news/3355"],
+  ["resonac", "tsmc", "mat", "TSMC Excellent Performance Award for production support (Nov 2026)", "https://pr.tsmc.com/english/news/3355"],
+  ["fujifilm", "samsung", "mat", "Samsung Most Valuable Partner Award; resists, CMP slurries, polyimides (Nov 2025)", "https://www.fujifilm.com/jp/en/news/hq/13138"],
+  ["imec", "mitsuichem", "ip", "Strategic partnership to commercialize imec's CNT pellicle for EUV (Dec 2023)", "https://www.imec-int.com/en/press/imec-and-mitsui-chemicals-sign-strategic-partnership-agreement-commercialize-cnt-pellicle"],
+  ["imec", "fujifilm", "ip", "imec evaluated Fujifilm's PFAS-free ArF immersion resist for 28nm wiring (Jul 2025)", "https://www.imec-int.com/en/press/fujifilm-develops-pfas-free1-negative-arf-immersion-resist"],
+  ["resonac", "infineon", "wafer", "Multi-year deal to supply 200mm SiC epitaxial wafers (Dec 2026)", "https://evertiq.com/news/2026-12-21-infineon-signs-new-200-mm-sic-supply-agreement-with-resonac"],
+  ["resonac", "rohm", "wafer", "Long-term SiC epitaxial wafer supply contract, as Showa Denko (Oct 2021)", "https://eepower.com/news/showa-denko-enters-into-supply-agreements-with-rohm-and-toshiba/"],
+  ["resonac", "denso", "wafer", "150mm SiC epitaxial wafers for fuel-cell vehicles, as Showa Denko (Oct 2021)", "https://eepower.com/news/showa-denko-enters-into-supply-agreements-with-rohm-and-toshiba/"],
+  ["resonac", "soitec", "wafer", "Supplies SiC single crystals for joint 200mm SiC bonded substrates (Sep 2024)", "https://news.pcim.mesago.com/resonac-and-soitec-partner-on-sic-substrates-a-f54cfa69aaaa192987a1eaf394c598b9/"],
+  ["jxam", "rapidus", "mat", "Supplies sputtering targets; invested in Rapidus funding round (Feb 2026)", "https://wwwcdn.furuchi.co.jp/english/newsrelease/fy2025/20260227_04.html"],
+  ["nvidia", "qnity", "ip", "NVIDIA AI models and accelerated simulation software for materials R&D (Mar 2026)", "https://www.businesswire.com/news/home/20260318542283/en"],
+  ["shinetsu", "hemlock", "deal", "Shin-Etsu Handotai co-owns Hemlock Semiconductor with Corning (Feb 2026)", "https://www.hscpoly.com/about/"]
+ ];
+ DL.forEach(([a,b,t,w,u])=>{if(!ORG[a]||!ORG[b]||!TY[t])return;if(LINKS.some(x=>x[0]===a&&x[1]===b))return;LINKS.push([a,b,t,w,u]);});
+ const addCo=(sid,ks)=>{const s=STG.find(x=>x.id===sid);if(!s)return;ks.forEach(k=>{if(ORG[k]&&!s.co.includes(k))s.co.push(k);});};
+ 
+})();}catch(e){console.warn('Supplier depth batch 27 block',e);}
+
 /* ---------- what the arcs say ---------- */
 const SOLESRC=new Set();
 {for(const pk in ALTPROD)if(ALTPROD[pk][0]==='!'&&P[pk])SOLESRC.add(P[pk].co);
