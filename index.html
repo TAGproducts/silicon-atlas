@@ -4163,6 +4163,33 @@ try{(function(){
  
 })();}catch(e){console.warn('Supplier depth batch 31 block',e);}
 
+/* ---------- Supplier depth audit, batch 32 (Dec 24 2026): 0 new companies, 11 publicly sourced links ---------- */
+try{(function(){
+ const near=s0=>{let bd=1e9,id=null;HUBS.forEach(h=>{const d=(h.lat-s0[1])**2+((h.lon-s0[2])*Math.cos(s0[1]*Math.PI/180))**2;if(d<bd){bd=d;id=h.id;}});return id;};
+ Object.assign(S,Object.fromEntries(Object.entries({}).filter(([k])=>!S[k])));
+ const N={};
+ for(const k in N){if(ORG[k])continue;const v=N[k];ORG[k]=[v[0],v[1],v[2],v[3]];const s0=S[v[2][0]];if(s0)ORG[k].hub=near(s0);
+  CO[k]={n:v[0],seg:v[1],hub:ORG[k].hub,sites:v[2],p:[],a:v[4],segLabel:v[5]};
+  const h=HUBS.find(x=>x.id===ORG[k].hub);if(h&&!h.eco.some(e=>e[3]===k))h.eco.push([v[0],v[1],v[5],k]);}
+ try{Object.assign(ORGURL,{});}catch(e){}
+ const DL=[
+  ["uct", "intel", "parts", "Intel EPIC Supplier Award for parts-clean cost, quality and delivery (Mar 2026)", "https://www.intel.com/content/www/us/en/newsroom/news/corporate/intel-announces-2026-epic-supplier-award-recipients.html"],
+  ["uct", "ti", "parts", "TI Supplier Excellence Award for ultra-high purity cleaning and coating (Mar 2024)", "https://ycharts.com/news/story/PRN-SF63887-20240319"],
+  ["nova", "intel", "equip", "Intel EPIC Supplier Award for integrated CMP metrology (Mar 2026)", "https://www.intel.com/content/www/us/en/newsroom/news/corporate/intel-announces-2026-epic-supplier-award-recipients.html"],
+  ["nova", "samsung", "ip", "Joint metrology research with Samsung, SPIE metrology collaboration award (Mar 2025)", "https://www.prnewswire.com/news-releases/samsung-electronics-and-nova-jointly-awarded-the-vladimir-ukraintsev-award-at-the-spie-advanced-lithography-conference-302404374.html"],
+  ["nova", "cealeti", "equip", "Nova optical metrology tools installed at Leti for litho process-control program (Jul 2016)", "https://prnewswire.com/news-releases/nova-and-leti-collaborate-to-enhance-process-control-schemes-for-advanced-lithography-585831421.html"],
+  ["imec", "nova", "ip", "Joint scatterometry R&D for SAQP process control at N7 (Feb 2016)", "https://www.imec-int.com/en/articles/nova-and-imec-developed-innovative-scatterometry-approach-for-self-aligned-quadruple-patterning-saqp-process-control"],
+  ["coherent", "trumpf", "parts", "II-VI (now Coherent) CVD diamond windows for EUV CO2 drive lasers (Dec 2018)", "https://www.einpresswire.com/article/471602069/ii-vi-incorporated-expands-manufacturing-capacity-of-diamond-windows-for-trumpf-high-power-co2-lasers-in-euv-lithography"],
+  ["qatarenergy", "airliquide", "mat", "Long-term helium supply, about 300 million cubic feet a year (Jan 2026)", "https://qna.org.qa/en/News-Area/News/2026-1/26/qatarenergy-signs-long-term-helium-supply-deal-with-air-liquide"],
+  ["qatarenergy", "linde", "mat", "Long-term rights to 30% of helium output of RasGas Helium II plant (Jul 2013)", "https://www.chemicalprocessing.com/vendor-news/2013/linde-ships-first-container-from-new-helium-facility-in-qatar/"],
+  ["qatarenergy", "airproducts", "mat", "Long-term liquid helium supply from RasGas Helium 3 plant, Ras Laffan (Oct 2015)", "https://www.prnewswire.com/news-releases/air-products-building-helium-plant-for-rasgas-wins-long-term-helium-supply-contract-300167798.html"],
+  ["sumitomochem", "aeluma", "wafer", "Sumitomo Chemical Advanced Technologies epiwafers for Aeluma photonics (Sep 2026)", "https://semiconductor-today.com/news_items/2026/sep/aeluma-scat-150926.shtml"]
+ ];
+ DL.forEach(([a,b,t,w,u])=>{if(!ORG[a]||!ORG[b]||!TY[t])return;if(LINKS.some(x=>x[0]===a&&x[1]===b))return;LINKS.push([a,b,t,w,u]);});
+ const addCo=(sid,ks)=>{const s=STG.find(x=>x.id===sid);if(!s)return;ks.forEach(k=>{if(ORG[k]&&!s.co.includes(k))s.co.push(k);});};
+ 
+})();}catch(e){console.warn('Supplier depth batch 32 block',e);}
+
 /* ---------- what the arcs say ---------- */
 const SOLESRC=new Set();
 {for(const pk in ALTPROD)if(ALTPROD[pk][0]==='!'&&P[pk])SOLESRC.add(P[pk].co);
