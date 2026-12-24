@@ -4190,6 +4190,41 @@ try{(function(){
  
 })();}catch(e){console.warn('Supplier depth batch 32 block',e);}
 
+/* ---------- Supplier depth audit, batch 33 (Dec 24 2026): 0 new companies, 19 publicly sourced links ---------- */
+try{(function(){
+ const near=s0=>{let bd=1e9,id=null;HUBS.forEach(h=>{const d=(h.lat-s0[1])**2+((h.lon-s0[2])*Math.cos(s0[1]*Math.PI/180))**2;if(d<bd){bd=d;id=h.id;}});return id;};
+ Object.assign(S,Object.fromEntries(Object.entries({}).filter(([k])=>!S[k])));
+ const N={};
+ for(const k in N){if(ORG[k])continue;const v=N[k];ORG[k]=[v[0],v[1],v[2],v[3]];const s0=S[v[2][0]];if(s0)ORG[k].hub=near(s0);
+  CO[k]={n:v[0],seg:v[1],hub:ORG[k].hub,sites:v[2],p:[],a:v[4],segLabel:v[5]};
+  const h=HUBS.find(x=>x.id===ORG[k].hub);if(h&&!h.eco.some(e=>e[3]===k))h.eco.push([v[0],v[1],v[5],k]);}
+ try{Object.assign(ORGURL,{});}catch(e){}
+ const DL=[
+  ["muratec", "intel", "equip", "Intel EPIC Supplier Award for fab automation systems (Mar 2026)", "https://www.muratec.com/company/news/2026/20260325.html"],
+  ["kns", "ase", "equip", "ASE Outstanding Supplier Award; ASE is K&S's largest customer (Sep 2023)", "https://finance.yahoo.com/news/kulicke-soffa-receives-outstanding-supplier-130500945.html"],
+  ["kns", "pti", "equip", "Powertech among K&S top ten customers for bonding equipment (Nov 2021)", "https://www.sec.gov/Archives/edgar/data/56978/000005697821000153/klic-20211002.htm"],
+  ["kns", "micron", "equip", "Micron among K&S top ten customers in fiscal 2019 and 2020 (Nov 2021)", "https://www.sec.gov/Archives/edgar/data/56978/000005697821000153/klic-20211002.htm"],
+  ["kns", "st", "equip", "STMicroelectronics among K&S top ten customers, fiscal 2019-2020 (Nov 2021)", "https://www.sec.gov/Archives/edgar/data/56978/000005697821000153/klic-20211002.htm"],
+  ["kns", "infineon", "equip", "Infineon among K&S top ten customers in fiscal 2019 (Nov 2021)", "https://www.sec.gov/Archives/edgar/data/56978/000005697821000153/klic-20211002.htm"],
+  ["kns", "onsemi", "equip", "onsemi among K&S top ten customers in fiscal 2019 (Nov 2021)", "https://www.sec.gov/Archives/edgar/data/56978/000005697821000153/klic-20211002.htm"],
+  ["kns", "tesla", "equip", "Tesla among K&S top ten customers in fiscal 2020 (Nov 2021)", "https://www.sec.gov/Archives/edgar/data/56978/000005697821000153/klic-20211002.htm"],
+  ["kns", "rohm", "ip", "Joint CuFirst hybrid bonding process on K&S fluxless TCB tool (Nov 2024)", "https://www.nasdaq.com/press-release/kulicke-soffa-and-rohm-semiconductor-develop-new-cufirsttm-hybrid-bonding-process"],
+  ["komico", "skhynix", "parts", "Chamber parts cleaning and coating for SK hynix (Mar 2025)", "https://www.theguru.co.kr/mobile/article.html?no=84292"],
+  ["komico", "tsmc", "parts", "Parts cleaning for TSMC; Wuxi unit named TSMC F10 top vendor (Jan 2025)", "https://file.alphasquare.co.kr/media/pdfs/company-report/250120_%EC%BD%94%EB%AF%B8%EC%BD%94%20%EC%B5%9C%EC%A2%85.pdf"],
+  ["komico", "micron", "parts", "Parts cleaning and coating for Micron via US units (Jan 2025)", "https://file.alphasquare.co.kr/media/pdfs/company-report/250120_%EC%BD%94%EB%AF%B8%EC%BD%94%20%EC%B5%9C%EC%A2%85.pdf"],
+  ["komico", "umc", "parts", "Parts cleaning and coating partner to UMC (Jan 2025)", "https://file.alphasquare.co.kr/media/pdfs/company-report/250120_%EC%BD%94%EB%AF%B8%EC%BD%94%20%EC%B5%9C%EC%A2%85.pdf"],
+  ["komico", "gf", "parts", "Parts cleaning and coating partner to GlobalFoundries (Jan 2025)", "https://file.alphasquare.co.kr/media/pdfs/company-report/250120_%EC%BD%94%EB%AF%B8%EC%BD%94%20%EC%B5%9C%EC%A2%85.pdf"],
+  ["komico", "ti", "parts", "Parts cleaning for Texas Instruments from Austin unit (Jan 2025)", "https://file.alphasquare.co.kr/media/pdfs/company-report/250120_%EC%BD%94%EB%AF%B8%EC%BD%94%20%EC%B5%9C%EC%A2%85.pdf"],
+  ["komico", "smic", "parts", "Parts cleaning for SMIC from Wuxi unit (Jan 2025)", "https://file.alphasquare.co.kr/media/pdfs/company-report/250120_%EC%BD%94%EB%AF%B8%EC%BD%94%20%EC%B5%9C%EC%A2%85.pdf"],
+  ["hoya", "samsung", "mat", "EUV mask blanks; Hoya supplies most of Samsung's blanks alongside AGC (Nov 2026)", "https://tech.ifeng.com/c/8xxlHPQ2TFw"],
+  ["coorstek", "momentive", "deal", "Momentive buys CoorsTek's quartz crucible product line (Jun 2022)", "https://www.momentivetech.com/?p=19225"],
+  ["sibelco", "momentive", "deal", "Momentive buys Sibelco's Korean spherical alumina and silica businesses (Sep 2024)", "https://www.businesswire.com/news/home/20240930138417/en"]
+ ];
+ DL.forEach(([a,b,t,w,u])=>{if(!ORG[a]||!ORG[b]||!TY[t])return;if(LINKS.some(x=>x[0]===a&&x[1]===b))return;LINKS.push([a,b,t,w,u]);});
+ const addCo=(sid,ks)=>{const s=STG.find(x=>x.id===sid);if(!s)return;ks.forEach(k=>{if(ORG[k]&&!s.co.includes(k))s.co.push(k);});};
+ 
+})();}catch(e){console.warn('Supplier depth batch 33 block',e);}
+
 /* ---------- what the arcs say ---------- */
 const SOLESRC=new Set();
 {for(const pk in ALTPROD)if(ALTPROD[pk][0]==='!'&&P[pk])SOLESRC.add(P[pk].co);
