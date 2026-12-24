@@ -4779,6 +4779,36 @@ try{(function(){
  addCo("procmat",["asahikasei"]);
 })();}catch(e){console.warn('Supplier depth batch 53 block',e);}
 
+/* ---------- Supplier depth audit, batch 54 (Dec 24 2026): 0 new companies, 14 publicly sourced links ---------- */
+try{(function(){
+ const near=s0=>{let bd=1e9,id=null;HUBS.forEach(h=>{const d=(h.lat-s0[1])**2+((h.lon-s0[2])*Math.cos(s0[1]*Math.PI/180))**2;if(d<bd){bd=d;id=h.id;}});return id;};
+ Object.assign(S,Object.fromEntries(Object.entries({}).filter(([k])=>!S[k])));
+ const N={};
+ for(const k in N){if(ORG[k])continue;const v=N[k];ORG[k]=[v[0],v[1],v[2],v[3]];const s0=S[v[2][0]];if(s0)ORG[k].hub=near(s0);
+  CO[k]={n:v[0],seg:v[1],hub:ORG[k].hub,sites:v[2],p:[],a:v[4],segLabel:v[5]};
+  const h=HUBS.find(x=>x.id===ORG[k].hub);if(h&&!h.eco.some(e=>e[3]===k))h.eco.push([v[0],v[1],v[5],k]);}
+ try{Object.assign(ORGURL,{});}catch(e){}
+ const DL=[
+  ["aehr", "ase", "equip", "ASE unit ISE Labs uses Aehr FOX-NP and Sonoma burn-in systems; joint AI test (Nov 2025)", "https://finviz.com/news/214777/aehr-test-systems-and-ise-labs-announce-partnership-on-wafer-level-test-and-burn-in-for-high-performance-computing-and-artificial-intelligence-processors"],
+  ["technoprobe", "intel", "pkg", "Probe cards; Intel EPIC award for excellence in sort/test development (Apr 2025)", "https://www.intel.com/content/www/us/en/newsroom/news/corporate/intel-announces-2025-epic-supplier-award-recipients.html"],
+  ["technoprobe", "tsmc", "pkg", "Probe cards; TSMC Excellent Performance Award for production support (Dec 2024)", "https://technoprobe.com/news-and-press/news-events-publications/technoprobe-earns-tsmcs-excellent-performance-award-2024"],
+  ["technoprobe", "samsung", "pkg", "Probe cards; named Samsung Electronics Excellent Partner Company (May 2025)", "https://www.technoprobe.com/news-and-press/news-events-publications/samsung-electronicss-excellent-partner-company"],
+  ["advantest", "technoprobe", "deal", "Advantest bought 2.5% stake; partnership on technology and PCB manufacturing (Jan 2025)", "https://www.advantest.com/en/news/2025/20250109.html"],
+  ["epc", "sensitron", "chips", "EPC eGaN FETs in Sensitron GaN half-bridge power module, co-developed (May 2022)", "https://sensitron.com/mobile/index.php?action=news"],
+  ["sensitron", "baesys", "power", "Power electronics supplier; BAE Systems Partner 2 Win Silver Tier award (Jul 2024)", "https://sensitron.com/mobile/index.php?action=news"],
+  ["classone", "samtec", "equip", "Solstice S8 wet-processing/plating tool for Samtec glass core substrates (Sep 2024)", "https://s24.q4cdn.com/622300748/files/doc_news/Samtec-Orders-ClassOne-Technology-Solstice-S8-Single-Wafer-System-to-Process-Glass-Core-Technology-Products-2024.pdf"],
+  ["samtec", "mouser", "parts", "Mouser distributes Samtec interconnects; Samtec distributor of the year (Jun 2026)", "https://www.businesswire.com/news/home/20260616695115/en/Samtec-Honors-Mouser-Electronics-with-Global-High-Service-Distributor-of-the-Year-Accolades"],
+  ["semiq", "mouser", "chips", "Global distribution of SemiQ SiC diodes and MOSFETs (Oct 2020)", "https://www.prweb.com/releases/semiq-and-mouser-electronics-sign-global-distribution-agreement-862431241.html"],
+  ["semiq", "micross", "chips", "Micross authorized worldwide supplier of SemiQ SiC bare die (Oct 2020)", "https://www.micross.com/about-us/news-and-info/press-releases/micross-and-semiq-sign-global-bare-die-distribution-agreement"],
+  ["lattice", "wdc65", "chips", "Lattice listed as WDC's FPGA supplier partner for 65xx designs (Jan 2021)", "https://www.westerndesigncenter.com/wdc/partners.php"],
+  ["wdc65", "apple", "chips", "WDC sold 65xx-brand microprocessor chips to Apple starting 1984 (Jan 2021)", "https://www.westerndesigncenter.com/wdc/about_us.php"],
+  ["wdc65", "nuvoton", "ip", "WDC 65C816 16-bit core used in Nuvoton speech/MIDI and W55 MCUs (Jan 2021)", "https://www.westerndesigncenter.com/wdc/Core_Applications.php"]
+ ];
+ DL.forEach(([a,b,t,w,u])=>{if(!ORG[a]||!ORG[b]||!TY[t])return;if(LINKS.some(x=>x[0]===a&&x[1]===b))return;LINKS.push([a,b,t,w,u]);});
+ const addCo=(sid,ks)=>{const s=STG.find(x=>x.id===sid);if(!s)return;ks.forEach(k=>{if(ORG[k]&&!s.co.includes(k))s.co.push(k);});};
+ 
+})();}catch(e){console.warn('Supplier depth batch 54 block',e);}
+
 /* ---------- what the arcs say ---------- */
 const SOLESRC=new Set();
 {for(const pk in ALTPROD)if(ALTPROD[pk][0]==='!'&&P[pk])SOLESRC.add(P[pk].co);
