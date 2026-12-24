@@ -4881,6 +4881,39 @@ try{(function(){
  addCo("pkg",["huatian"]);addCo("design",["hyperlight"]);
 })();}catch(e){console.warn('Supplier depth batch 56 block',e);}
 
+/* ---------- Supplier depth audit, batch 57 (Dec 24 2026): 2 new companies, 17 publicly sourced links ---------- */
+try{(function(){
+ const near=s0=>{let bd=1e9,id=null;HUBS.forEach(h=>{const d=(h.lat-s0[1])**2+((h.lon-s0[2])*Math.cos(s0[1]*Math.PI/180))**2;if(d<bd){bd=d;id=h.id;}});return id;};
+ Object.assign(S,Object.fromEntries(Object.entries({"hodhasharon": ["Hod HaSharon, IL", 32.15, 34.89]}).filter(([k])=>!S[k])));
+ const N={"weebitnano": ["Weebit Nano", "design", ["hodhasharon"], ["Weebit", "Weebit Nano Ltd"], "Independent provider of qualified embedded ReRAM IP, licensed to semiconductor companies for non-volatile memory in their chips.", "Embedded ReRAM IP"], "pakal": ["Pakal Technologies", "power", ["sanfrancisco"], ["Pakal"], "Fabless chip company developing next-generation silicon power semiconductors, including its patented IGTO(t) switch meant to replace IGBTs.", "Silicon power switches"]};
+ for(const k in N){if(ORG[k])continue;const v=N[k];ORG[k]=[v[0],v[1],v[2],v[3]];const s0=S[v[2][0]];if(s0)ORG[k].hub=near(s0);
+  CO[k]={n:v[0],seg:v[1],hub:ORG[k].hub,sites:v[2],p:[],a:v[4],segLabel:v[5]};
+  const h=HUBS.find(x=>x.id===ORG[k].hub);if(h&&!h.eco.some(e=>e[3]===k))h.eco.push([v[0],v[1],v[5],k]);}
+ try{Object.assign(ORGURL,{"weebitnano": "https://www.weebit-nano.com/", "pakal": "https://www.pakal-tech.com/"});}catch(e){}
+ const DL=[
+  ["tsmc", "visic", "foundry", "650V GaN-on-Si process for VisIC 1200V GaN modules (Feb 2018)", "https://compoundsemiconductor.net/article/103418/VisIC_partners_with_TSMC_on_GaN-based_Power_devices"],
+  ["iqe", "visic", "wafer", "200mm D-mode GaN power epiwafers for EV inverter devices (Sep 2023)", "https://www.semiconductor-today.com/news_items/2023/sep/iqe-visic-200923.shtml"],
+  ["heraeus", "visic", "mat", "Sintering paste for VisIC GaN EV power module (Jul 2024)", "https://compoundsemiconductor.net/article/119877/VisIC_Heraeus_and_PINK_collaborate_on_GaN_EV_module"],
+  ["kyocera", "visic", "pkg", "Kyocera AVX Salzburg packaging and assembly of GaN discretes and modules (Oct 2022)", "https://compoundsemiconductor.net/article/115608/Kyocera_AVX_Salzburg_and_VisIC_extend_collaboration"],
+  ["hyundai", "visic", "deal", "Hyundai and Kia join $26M Round B as strategic investor (Dec 2025)", "https://compoundsemiconductor.net/article/123119/VisIC_announces_26M_investment_backed_by_Hyundai"],
+  ["visic", "zf", "ip", "Joint GaN inverter development for 400V drivelines with D3GaN (May 2020)", "https://semiconductor-today.com/news_items/2020/may/visic-140520.shtml"],
+  ["tsmc", "cgd", "foundry", "ICeGaN HEMTs made in volume on TSMC GaN process (Oct 2023)", "https://semiconductor-today.com/news_items/2023/oct/cgd-tsmc-101023.shtml"],
+  ["gf", "cgd", "foundry", "8-inch GaN process to supply single-chip ICeGaN devices (Oct 2025)", "https://www.semiconductor-today.com/news_items/2025/oct/cgd-gf-221025.shtml"],
+  ["itri", "cgd", "ip", "MoU on joint GaN USB-PD adaptor development, ITRI board designs (May 2024)", "https://iconnect007.com/article/140964/cambridge-gan-devices-signs-mou-with-itri-covering-ganbased-power-supply-development/140961/design"],
+  ["cgd", "nxp", "chips", "GaN devices for NXP data-center and automotive system solutions (Jun 2026)", "https://semiconductor-today.com/news_items/2026/jun/cgd-nxp-150626.shtml"],
+  ["cgd", "digikey", "chips", "Global distribution of ICeGaN HEMTs, stocked by DigiKey (Jun 2023)", "https://www.silicon.co.uk/press-release/cgd-signs-global-distribution-deal-with-high-service-leader-digikey"],
+  ["nxp", "hitachienergy", "chips", "GD3160 isolated gate driver paired with RoadPak SiC modules (Mar 2022)", "https://www.eejournal.com/industry_news/nxp-and-hitachi-energy-collaborate-on-power-module-to-accelerate-silicon-carbide-adoption-in-e-mobility/"],
+  ["pakal", "hitachienergy", "chips", "IGTO(t) silicon power switch for 3.3kV+ power modules (Feb 2026)", "https://www.hitachienergy.com/news-and-events/press-releases/2026/02/hitachi-energy-and-pakal-technologies-join-forces-in-breakthrough-silicon-power-semiconductor-for-high-voltage-modules"],
+  ["hitachienergy", "geely", "power", "Multi-year order for RoadPak SiC modules for ZEEKR EVs (May 2023)", "https://hitachienergy.com/news/features/2023/05/inauguration-new-silicon-carbide-e-mobility-production-line-at-hitachi-energy-semiconductors-in-lenzburg"],
+  ["oci", "dbhitek", "mat", "Semiconductor-grade phosphoric acid for Bucheon fab (Nov 2024)", "https://view.asiae.co.kr/en/article/2024111914443342751"],
+  ["synopsys", "dbhitek", "ip", "Interoperable PDKs for Synopsys Custom Compiler on BCD processes (May 2016)", "https://news.synopsys.com/2016-05-02-Dongbu-HiTek-Provides-Process-Design-Kits-for-Synopsys-Custom-Compiler-Solution?asPDF=1"],
+  ["weebitnano", "dbhitek", "ip", "ReRAM embedded memory IP license for 130nm BCD (Oct 2023)", "https://edacafe.com/nbc/articles/1/2033986/Weebit-Nano-licenses-ReRAM-DB-HiTek-global-top-10-foundry"]
+ ];
+ DL.forEach(([a,b,t,w,u])=>{if(!ORG[a]||!ORG[b]||!TY[t])return;if(LINKS.some(x=>x[0]===a&&x[1]===b))return;LINKS.push([a,b,t,w,u]);});
+ const addCo=(sid,ks)=>{const s=STG.find(x=>x.id===sid);if(!s)return;ks.forEach(k=>{if(ORG[k]&&!s.co.includes(k))s.co.push(k);});};
+ addCo("design",["weebitnano"]);addCo("pwrdev",["pakal"]);
+})();}catch(e){console.warn('Supplier depth batch 57 block',e);}
+
 /* ---------- what the arcs say ---------- */
 const SOLESRC=new Set();
 {for(const pk in ALTPROD)if(ALTPROD[pk][0]==='!'&&P[pk])SOLESRC.add(P[pk].co);
