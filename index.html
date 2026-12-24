@@ -4674,6 +4674,38 @@ try{(function(){
  
 })();}catch(e){console.warn('Supplier depth batch 49 block',e);}
 
+/* ---------- Supplier depth audit, batch 50 (Dec 24 2026): 0 new companies, 16 publicly sourced links ---------- */
+try{(function(){
+ const near=s0=>{let bd=1e9,id=null;HUBS.forEach(h=>{const d=(h.lat-s0[1])**2+((h.lon-s0[2])*Math.cos(s0[1]*Math.PI/180))**2;if(d<bd){bd=d;id=h.id;}});return id;};
+ Object.assign(S,Object.fromEntries(Object.entries({}).filter(([k])=>!S[k])));
+ const N={};
+ for(const k in N){if(ORG[k])continue;const v=N[k];ORG[k]=[v[0],v[1],v[2],v[3]];const s0=S[v[2][0]];if(s0)ORG[k].hub=near(s0);
+  CO[k]={n:v[0],seg:v[1],hub:ORG[k].hub,sites:v[2],p:[],a:v[4],segLabel:v[5]};
+  const h=HUBS.find(x=>x.id===ORG[k].hub);if(h&&!h.eco.some(e=>e[3]===k))h.eco.push([v[0],v[1],v[5],k]);}
+ try{Object.assign(ORGURL,{});}catch(e){}
+ const DL=[
+  ["pvatepla", "st", "equip", "Silicon carbide crystal growing systems for ST's SiC substrate production (Apr 2022)", "https://www.pvatepla.com/en/news/news-detail/news/pva-tepla-to-supply-silicon-carbide-crystal-growing-systems-to-stmicroelectronics/"],
+  ["pvatepla", "siltronic", "equip", "EUR 95M order for silicon crystal growing systems for Singapore 300mm fab (Aug 2021)", "https://www.eqs-news.com/news/ad-hoc/pva-tepla-gruppe-erhalt-grosauftrag-von-der-siltronic-ag/596e2c48-83d7-4e8a-a897-b69a624223af_en"],
+  ["parksys", "imec", "ip", "Joint development program on AFM metrology for 3D packaging and logic (Jun 2026)", "https://www.imec-int.com/en/press/park-systems-invests-advanced-metrology-portfolio-3d-packaging-and-logic-research"],
+  ["parksys", "tsmc", "equip", "Atomic force microscope (AFM) metrology tools supplied to TSMC (Jan 2026)", "https://daily.hankooki.com/news/articleView.html?idxno=1323399"],
+  ["parksys", "samsung", "equip", "Atomic force microscope (AFM) metrology tools (Dec 2026)", "https://www.greened.kr/news/articleView.html?idxno=356966"],
+  ["parksys", "skhynix", "equip", "Atomic force microscope (AFM) metrology tools (Dec 2026)", "https://www.greened.kr/news/articleView.html?idxno=356966"],
+  ["parksys", "micron", "equip", "Atomic force microscope (AFM) metrology tools (Dec 2026)", "https://www.greened.kr/news/articleView.html?idxno=356966"],
+  ["parksys", "intel", "equip", "Atomic force microscope (AFM) metrology tools (Dec 2026)", "https://www.greened.kr/news/articleView.html?idxno=356966"],
+  ["plasmatherm", "utac", "equip", "Singulator 300 plasma dicing system repeat order for Singapore packaging (May 2024)", "https://www.plasmatherm.com/repeat-order-with-utac/"],
+  ["plasmatherm", "imec", "equip", "Two Apex SLR plasma systems for ICP etch and HDP-CVD (Aug 2016)", "https://semiconductor-today.com/news_items/2016/aug/plasmatherm_030816.shtml"],
+  ["moseslake", "intel", "mat", "Ultra-high-purity process chemicals; Intel Distinguished Supplier Award (Mar 2024)", "https://www.intel.com/content/www/us/en/newsroom/news/intel-announces-2024-epic-supplier-program-award-recipients.html"],
+  ["moseslake", "samsung", "mat", "High-purity process chemicals; named among its biggest customers (Jan 2021)", "https://columbiabasinherald.com/news/2021/jan/05/making-world-work-moses-lake/"],
+  ["moseslake", "micron", "mat", "High-purity process chemicals; named among its biggest customers (Jan 2021)", "https://columbiabasinherald.com/news/2021/jan/05/making-world-work-moses-lake/"],
+  ["morita", "samsung", "mat", "High-purity hydrogen fluoride for chip etching and cleaning (Dec 2026)", "https://www.thelec.net/news/articleView.html?idxno=16388"],
+  ["morita", "skhynix", "mat", "High-purity hydrogen fluoride for chip etching and cleaning (Dec 2026)", "https://www.thelec.net/news/articleView.html?idxno=16388"],
+  ["mitsubishimat", "sumco", "deal", "Transferred semiconductor polysilicon business to SUMCO group company (Apr 2023)", "https://hsjcorp.com/en/pages/53/"]
+ ];
+ DL.forEach(([a,b,t,w,u])=>{if(!ORG[a]||!ORG[b]||!TY[t])return;if(LINKS.some(x=>x[0]===a&&x[1]===b))return;LINKS.push([a,b,t,w,u]);});
+ const addCo=(sid,ks)=>{const s=STG.find(x=>x.id===sid);if(!s)return;ks.forEach(k=>{if(ORG[k]&&!s.co.includes(k))s.co.push(k);});};
+ 
+})();}catch(e){console.warn('Supplier depth batch 50 block',e);}
+
 /* ---------- what the arcs say ---------- */
 const SOLESRC=new Set();
 {for(const pk in ALTPROD)if(ALTPROD[pk][0]==='!'&&P[pk])SOLESRC.add(P[pk].co);
