@@ -3968,6 +3968,34 @@ try{(function(){
  addCo("procmat",["axt"]);
 })();}catch(e){console.warn('Supplier depth batch 25 block',e);}
 
+/* ---------- Supplier depth audit, batch 26 (Dec 24 2026): 0 new companies, 12 publicly sourced links ---------- */
+try{(function(){
+ const near=s0=>{let bd=1e9,id=null;HUBS.forEach(h=>{const d=(h.lat-s0[1])**2+((h.lon-s0[2])*Math.cos(s0[1]*Math.PI/180))**2;if(d<bd){bd=d;id=h.id;}});return id;};
+ Object.assign(S,Object.fromEntries(Object.entries({}).filter(([k])=>!S[k])));
+ const N={};
+ for(const k in N){if(ORG[k])continue;const v=N[k];ORG[k]=[v[0],v[1],v[2],v[3]];const s0=S[v[2][0]];if(s0)ORG[k].hub=near(s0);
+  CO[k]={n:v[0],seg:v[1],hub:ORG[k].hub,sites:v[2],p:[],a:v[4],segLabel:v[5]};
+  const h=HUBS.find(x=>x.id===ORG[k].hub);if(h&&!h.eco.some(e=>e[3]===k))h.eco.push([v[0],v[1],v[5],k]);}
+ try{Object.assign(ORGURL,{});}catch(e){}
+ const DL=[
+  ["acmr", "jcet", "equip", "Wafer cleaning and packaging tools; 12.8% of ACM's 2017 revenue (Mar 2019)", "https://www.sec.gov/Archives/edgar/data/1680062/000165495419002737/acm_10k.htm"],
+  ["sandisk", "jcet", "deal", "JCET bought 80% of SanDisk's Shanghai packaging and test plant (Oct 2024)", "https://www.scmp.com/tech/big-tech/article/3280961/china-chip-packaging-giant-jcet-takes-over-shanghai-plant-us-flash-memory-maker-sandisk"],
+  ["jcet", "byd", "pkg", "BYD Excellent Supplier award for packaging and test (Jan 2011)", "https://jcetglobal.com/en/site/news-detail?id=1826"],
+  ["naura", "infineon", "equip", "Infineon Rising Star award at its global supplier conference (Oct 2026)", "https://stock.10jqka.com.cn/20261013/c680650005.shtml"],
+  ["hwatsing", "huahong", "equip", "CMP tools; 13.9% of Hwatsing's 2021 revenue, per IPO prospectus (Jun 2022)", "https://pdf.dfcfw.com/pdf/H2_AN202205311569116230_1.pdf"],
+  ["hwatsing", "smic", "equip", "CMP equipment customer named in Hwatsing IPO prospectus (Jun 2022)", "https://pdf.dfcfw.com/pdf/H2_AN202205311569116230_1.pdf"],
+  ["hwatsing", "intel", "equip", "CMP equipment for Intel's Dalian fab, per Hwatsing IPO prospectus (Jun 2022)", "https://pdf.dfcfw.com/pdf/H2_AN202205311569116230_1.pdf"],
+  ["keysight", "ti", "equip", "TI Supplier Excellence Award for parametric test equipment and services (May 2022)", "https://www.businesswire.com/news/home/20220526005531/en/Keysight-Technologies-Recognized-for-Supplier-Excellence-by-Texas-Instruments"],
+  ["synopsys", "keysight", "deal", "Keysight acquired Synopsys' Optical Solutions Group (Oct 2025)", "https://www.businesswire.com/news/home/20251017434407/en/Keysight-Completes-Acquisition-of-Synopsys-Optical-Solutions-Group-and-Ansys-PowerArtist"],
+  ["keysight", "tsmc", "ip", "RFIC design reference flow for TSMC N4PRF, with Synopsys and Ansys (Sep 2023)", "https://www.eejournal.com/industry_news/keysight-synopsys-and-ansys-accelerate-rfic-semiconductor-design-with-new-reference-flow-for-tsmcs-advanced-4nm-rf-finfet-process/"],
+  ["keysight", "intel", "ip", "RFPro EM design software certified for Intel Foundry 14A and 18A-P (Jul 2026)", "https://www.eejournal.com/industry_news/keysight-certifies-electromagnetic-design-software-for-intel-foundrys-latest-processes/"],
+  ["imec", "suss", "ip", "Joint development of wafer bonding for 3D integration (Jul 2009)", "https://www.3dincites.com/2009/07/imec-and-suss-microtec-to-collaborate-on-wafer-bonding-for-3d-integration/"]
+ ];
+ DL.forEach(([a,b,t,w,u])=>{if(!ORG[a]||!ORG[b]||!TY[t])return;if(LINKS.some(x=>x[0]===a&&x[1]===b))return;LINKS.push([a,b,t,w,u]);});
+ const addCo=(sid,ks)=>{const s=STG.find(x=>x.id===sid);if(!s)return;ks.forEach(k=>{if(ORG[k]&&!s.co.includes(k))s.co.push(k);});};
+ 
+})();}catch(e){console.warn('Supplier depth batch 26 block',e);}
+
 /* ---------- what the arcs say ---------- */
 const SOLESRC=new Set();
 {for(const pk in ALTPROD)if(ALTPROD[pk][0]==='!'&&P[pk])SOLESRC.add(P[pk].co);
