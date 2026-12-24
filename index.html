@@ -4585,6 +4585,40 @@ try{(function(){
  addCo("equip",["dca"]);
 })();}catch(e){console.warn('Supplier depth batch 46 block',e);}
 
+/* ---------- Supplier depth audit, batch 47 (Dec 24 2026): 2 new companies, 18 publicly sourced links ---------- */
+try{(function(){
+ const near=s0=>{let bd=1e9,id=null;HUBS.forEach(h=>{const d=(h.lat-s0[1])**2+((h.lon-s0[2])*Math.cos(s0[1]*Math.PI/180))**2;if(d<bd){bd=d;id=h.id;}});return id;};
+ Object.assign(S,Object.fromEntries(Object.entries({"yatton": ["Yatton, GB", 51.39, -2.83], "kalispell": ["Kalispell, US", 48.2, -114.31]}).filter(([k])=>!S[k])));
+ const N={"oxinstpt": ["Oxford Instruments Plasma Technology", "equip", ["yatton"], ["Oxford Instruments", "OIPT"], "Supplies plasma etch and deposition equipment and process solutions for making indium phosphide lasers and VCSELs; part of the Oxford Instruments Group.", "Plasma etch & deposition"], "classone": ["ClassOne Technology", "equip", ["kalispell"], ["ClassOne"], "Semiconductor equipment maker of electroplating and surface prep tools for wafers up to 200mm, including single-wafer Solstice systems.", "Electroplating & wet tools"]};
+ for(const k in N){if(ORG[k])continue;const v=N[k];ORG[k]=[v[0],v[1],v[2],v[3]];const s0=S[v[2][0]];if(s0)ORG[k].hub=near(s0);
+  CO[k]={n:v[0],seg:v[1],hub:ORG[k].hub,sites:v[2],p:[],a:v[4],segLabel:v[5]};
+  const h=HUBS.find(x=>x.id===ORG[k].hub);if(h&&!h.eco.some(e=>e[3]===k))h.eco.push([v[0],v[1],v[5],k]);}
+ try{Object.assign(ORGURL,{"oxinstpt": "https://plasma.oxinst.com", "classone": "https://www.classone.com"});}catch(e){}
+ const DL=[
+  ["aixtron", "aeluma", "equip", "AIXTRON G10-AsP MOCVD system for 150/200mm photonics wafers (Nov 2026)", "https://www.semiconductor-today.com/news_items/2026/nov/aixtron-aeluma-121126.shtml"],
+  ["tower", "aeluma", "foundry", "Tower named supply chain partner for lasers on larger silicon wafers (Apr 2026)", "https://www.semiconductor-today.com/news_items/2026/apr/aeluma-tower-sumitomochemical-240426.shtml"],
+  ["aimphotonics", "aeluma", "ip", "AIM Photonics 300mm Si photonics wafers for Aeluma QD laser R&D (Jan 2025)", "https://www.optica.org/about/newsroom/corporate_member_news/2025/aeluma_joins_aim_photonics_as_full_industry_member_to_accelerate_quantum_dot_laser_technology_for_si"],
+  ["aixtron", "aoi", "equip", "Multiple AIX 2800G4 MOCVD systems for AOI laser expansion (Apr 2019)", "https://aixtron.com/en/investors/AOI%20orders%20MOCVD%20technology%20from%20AIXTRON_n1151"],
+  ["oxinstpt", "aoi", "equip", "Plasma etch and deposition cluster tools for AOI InP production (Jan 2026)", "https://semiconductor-today.com/news_items/2026/jan/oipt-aoi-260126.shtml"],
+  ["classone", "aoi", "equip", "Solstice S8 tools for gold plating and metal lift-off on InP wafers (Aug 2025)", "https://www.globenewswire.com/de/news-release/2025/08/12/3131773/0/en/Applied-Optoelectronics-Chooses-ClassOne-Technology-s-Solstice-S8-System-to-Help-Meet-Rising-AI-Data-Center-Demand.html"],
+  ["aoi", "microsoft", "chips", "Optical transceivers; Microsoft was 28.8% of AOI 2025 revenue (Feb 2026)", "https://www.stocktitan.net/sec-filings/AAOI/10-k-applied-optoelectronics-inc-files-annual-report-8f7ad11e56f2.html"],
+  ["aoi", "oracle", "chips", "Data center optical transceivers; Oracle 12.4% of AOI 2024 revenue (Feb 2026)", "https://www.stocktitan.net/sec-filings/AAOI/10-k-applied-optoelectronics-inc-files-annual-report-8f7ad11e56f2.html"],
+  ["aixtron", "nlight", "equip", "AIXTRON MOCVD reactors for high-power laser diode epitaxy (May 2006)", "https://nlight.net/press-releases-content/nlight-achieves-high-power-and-high-brightness-by-using-mocvd-tools-with-integrated-vacuum-and-abatement"],
+  ["edwards", "nlight", "parts", "BOC Edwards Zenith III-V integrated pump and abatement on MOCVD tools (May 2006)", "https://nlight.net/press-releases-content/nlight-achieves-high-power-and-high-brightness-by-using-mocvd-tools-with-integrated-vacuum-and-abatement"],
+  ["nlight", "northrop", "chips", "Semiconductor and fiber lasers; Northrop Grumman a top nLIGHT customer (Feb 2026)", "https://www.sec.gov/Archives/edgar/data/1124796/000112479626000012/lasr-20251231.htm"],
+  ["nlight", "rtx", "chips", "Semiconductor and fiber lasers; Raytheon a top nLIGHT customer (Feb 2026)", "https://www.sec.gov/Archives/edgar/data/1124796/000112479626000012/lasr-20251231.htm"],
+  ["nlight", "baesys", "chips", "Semiconductor and fiber lasers; BAE Systems a top nLIGHT customer (Feb 2026)", "https://www.sec.gov/Archives/edgar/data/1124796/000112479626000012/lasr-20251231.htm"],
+  ["nlight", "mks", "parts", "Lasers; MKS Instruments listed among nLIGHT global customers (Feb 2024)", "https://www.sec.gov/Archives/edgar/data/1124796/000112479624000018/lasr-20231231.htm"],
+  ["tdk", "headway", "deal", "TDK bought Headway and its Milpitas head wafer fab via SAE Magnetics (Apr 2000)", "https://www.storagenewsletter.com/2022/10/04/history-2000-tdk-buys-rival-headway-in-disk-heads-for-122-million/"],
+  ["headway", "seagate", "chips", "Headway DSMR recording heads for Seagate server disk drives (Sep 1999)", "https://www.sec.gov/Archives/edgar/data/0001062371/000095013199005176/0000950131-99-005176.txt"],
+  ["samsung", "emagin", "deal", "Samsung Display completed $218M acquisition of eMagin (Oct 2023)", "https://www.globenewswire.com/news-release/2023/10/18/2762517/0/en/Samsung-Display-Completes-Acquisition-of-eMagin.html"],
+  ["emagin", "rtx", "chips", "Collins Aerospace $1.7M order for OLED microdisplays for F-35 helmets (Dec 2022)", "https://www.globenewswire.com/en/news-release/2022/12/15/2574584/0/en/eMagin-Receives-1-7M-Order-from-Collins-Aerospace.html"]
+ ];
+ DL.forEach(([a,b,t,w,u])=>{if(!ORG[a]||!ORG[b]||!TY[t])return;if(LINKS.some(x=>x[0]===a&&x[1]===b))return;LINKS.push([a,b,t,w,u]);});
+ const addCo=(sid,ks)=>{const s=STG.find(x=>x.id===sid);if(!s)return;ks.forEach(k=>{if(ORG[k]&&!s.co.includes(k))s.co.push(k);});};
+ addCo("equip",["oxinstpt", "classone"]);
+})();}catch(e){console.warn('Supplier depth batch 47 block',e);}
+
 /* ---------- what the arcs say ---------- */
 const SOLESRC=new Set();
 {for(const pk in ALTPROD)if(ALTPROD[pk][0]==='!'&&P[pk])SOLESRC.add(P[pk].co);
