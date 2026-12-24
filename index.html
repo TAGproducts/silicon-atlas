@@ -4270,6 +4270,42 @@ try{(function(){
  
 })();}catch(e){console.warn('Supplier depth batch 35 block',e);}
 
+/* ---------- Supplier depth audit, batch 36 (Dec 24 2026): 0 new companies, 20 publicly sourced links ---------- */
+try{(function(){
+ const near=s0=>{let bd=1e9,id=null;HUBS.forEach(h=>{const d=(h.lat-s0[1])**2+((h.lon-s0[2])*Math.cos(s0[1]*Math.PI/180))**2;if(d<bd){bd=d;id=h.id;}});return id;};
+ Object.assign(S,Object.fromEntries(Object.entries({}).filter(([k])=>!S[k])));
+ const N={};
+ for(const k in N){if(ORG[k])continue;const v=N[k];ORG[k]=[v[0],v[1],v[2],v[3]];const s0=S[v[2][0]];if(s0)ORG[k].hub=near(s0);
+  CO[k]={n:v[0],seg:v[1],hub:ORG[k].hub,sites:v[2],p:[],a:v[4],segLabel:v[5]};
+  const h=HUBS.find(x=>x.id===ORG[k].hub);if(h&&!h.eco.some(e=>e[3]===k))h.eco.push([v[0],v[1],v[5],k]);}
+ try{Object.assign(ORGURL,{});}catch(e){}
+ const DL=[
+  ["tsmc", "meta", "foundry", "Makes Meta's MTIA AI chips; Broadcom co-designs (Sep 2026)", "https://trendforce.com/news/2026/09/16/news-meta-targets-1h27-deployment-for-new-tsmc-made-ai-chip-claims-efficiency-edge-over-nvidia"],
+  ["arm", "meta", "ip", "Neoverse-based platforms for Meta ranking and recommendation systems (Oct 2025)", "https://newsroom.arm.com/news/arm-meta-strategic-partnership"],
+  ["skhynix", "meta", "memory", "Enterprise SSDs and server DRAM for Meta data centers; HBM supply talks (Feb 2026)", "https://news.skhynix.com/global-big-tech-ai-partnership-meta/"],
+  ["tsmc", "huawei", "foundry", "TSMC-made dies found in Huawei Ascend 910C AI chips, per teardown (Oct 2025)", "https://www.notebookcheck.net/TSMC-die-and-Samsung-memory-confirmed-in-Huawei-910C-set-to-replace-Nvidia-AI-chips.1130790.0.html"],
+  ["samsung", "huawei", "memory", "Last-gen HBM found in Huawei Ascend 910C, per teardown (Oct 2025)", "https://www.notebookcheck.net/TSMC-die-and-Samsung-memory-confirmed-in-Huawei-910C-set-to-replace-Nvidia-AI-chips.1130790.0.html"],
+  ["skhynix", "huawei", "memory", "Last-gen HBM found in Huawei Ascend 910C, per teardown (Oct 2025)", "https://www.notebookcheck.net/TSMC-die-and-Samsung-memory-confirmed-in-Huawei-910C-set-to-replace-Nvidia-AI-chips.1130790.0.html"],
+  ["qualcomm", "huawei", "chips", "Licensed sales of 4G phone chips to Huawei until US revoked licenses (May 2024)", "https://fortune.com/asia/2024/05/08/huawei-licenses-buy-chips-qualcomm-intel-revoked-us-export-restrictions/"],
+  ["intel", "huawei", "chips", "Laptop CPUs for Huawei laptops under US export license (Mar 2024)", "https://www.tomshardware.com/pc-components/cpus/intel-staves-off-amd-and-china-critics-to-keep-exclusive-export-license-to-huawei-intel-sells-90-of-cpus-used-in-the-companys-laptops"],
+  ["broadcom", "huawei", "chips", "Switching chips for Huawei networking gear, before 2019 export ban (May 2019)", "https://www.datacenterknowledge.com/data-center-chips/us-chipmakers-begin-to-cut-off-vital-supplies-to-huawei"],
+  ["infineon", "huawei", "chips", "Chip supplier to Huawei; most products not subject to US curbs (May 2019)", "https://www.datacenterknowledge.com/data-center-chips/us-chipmakers-begin-to-cut-off-vital-supplies-to-huawei"],
+  ["amsosram", "huawei", "chips", "ams said it had not suspended shipments to Huawei (May 2019)", "https://www.datacenterknowledge.com/data-center-chips/us-chipmakers-begin-to-cut-off-vital-supplies-to-huawei"],
+  ["nxp", "huawei", "chips", "Huawei core-supplier prize for a decade as a supplier (Nov 2018)", "https://yicaiglobal.com/news/huawei-exposes-its-surprising-group-of-key-suppliers-for-the-first-time"],
+  ["ti", "huawei", "chips", "Key chip supplier for Huawei communications equipment (Nov 2018)", "https://yicaiglobal.com/news/huawei-exposes-its-surprising-group-of-key-suppliers-for-the-first-time"],
+  ["adi", "huawei", "chips", "Key chip supplier for Huawei communications equipment (Nov 2018)", "https://yicaiglobal.com/news/huawei-exposes-its-surprising-group-of-key-suppliers-for-the-first-time"],
+  ["murata", "huawei", "parts", "Key component supplier for Huawei communications equipment (Nov 2018)", "https://yicaiglobal.com/news/huawei-exposes-its-surprising-group-of-key-suppliers-for-the-first-time"],
+  ["micron", "huawei", "memory", "Resumed shipping a subset of memory products to Huawei (Jun 2019)", "https://www.gsmarena.com/micron_restarts_chip_shipments_to_huawei-news-37784.php"],
+  ["silvaco", "epson", "ip", "PDK and design flow for Epson's 8-inch high-voltage CMOS process (Sep 2012)", "https://siliconsemiconductor.net/article/75884/Epson_Supplies_Silvacos_PDK_For_8-Inch_CMOS"],
+  ["teradyne", "ardentec", "equip", "J750 test systems, incl. the 6,000th J750 shipped to Ardentec (Dec 2019)", "https://investors.teradyne.com/news/teradyne-marks-the-6-000th-j750-semiconductor-test-system-shipment-with-ardentec/bae587b7-21d7-40f4-8ced-dbfe29fc7a68"],
+  ["silanna", "avnet", "chips", "Avnet franchise distribution of Silanna ADCs and laser drivers, Americas (Jan 2026)", "https://circuitdigest.com/news/silanna-semiconductor-avnet-forge-strategic-partnership-for-the-americas"],
+  ["silanna", "digikey", "chips", "DigiKey sells Silanna Plural ADC family worldwide (Nov 2025)", "https://www.electronicsforyou.biz/?p=129466"]
+ ];
+ DL.forEach(([a,b,t,w,u])=>{if(!ORG[a]||!ORG[b]||!TY[t])return;if(LINKS.some(x=>x[0]===a&&x[1]===b))return;LINKS.push([a,b,t,w,u]);});
+ const addCo=(sid,ks)=>{const s=STG.find(x=>x.id===sid);if(!s)return;ks.forEach(k=>{if(ORG[k]&&!s.co.includes(k))s.co.push(k);});};
+ 
+})();}catch(e){console.warn('Supplier depth batch 36 block',e);}
+
 /* ---------- what the arcs say ---------- */
 const SOLESRC=new Set();
 {for(const pk in ALTPROD)if(ALTPROD[pk][0]==='!'&&P[pk])SOLESRC.add(P[pk].co);
