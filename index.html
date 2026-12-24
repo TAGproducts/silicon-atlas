@@ -4371,6 +4371,29 @@ try{(function(){
  
 })();}catch(e){console.warn('Supplier depth batch 38 block',e);}
 
+/* ---------- Supplier depth audit, batch 39 (Dec 24 2026): 0 new companies, 7 publicly sourced links ---------- */
+try{(function(){
+ const near=s0=>{let bd=1e9,id=null;HUBS.forEach(h=>{const d=(h.lat-s0[1])**2+((h.lon-s0[2])*Math.cos(s0[1]*Math.PI/180))**2;if(d<bd){bd=d;id=h.id;}});return id;};
+ Object.assign(S,Object.fromEntries(Object.entries({}).filter(([k])=>!S[k])));
+ const N={};
+ for(const k in N){if(ORG[k])continue;const v=N[k];ORG[k]=[v[0],v[1],v[2],v[3]];const s0=S[v[2][0]];if(s0)ORG[k].hub=near(s0);
+  CO[k]={n:v[0],seg:v[1],hub:ORG[k].hub,sites:v[2],p:[],a:v[4],segLabel:v[5]};
+  const h=HUBS.find(x=>x.id===ORG[k].hub);if(h&&!h.eco.some(e=>e[3]===k))h.eco.push([v[0],v[1],v[5],k]);}
+ try{Object.assign(ORGURL,{});}catch(e){}
+ const DL=[
+  ["senju", "intel", "mat", "Solder materials; Intel EPIC Supplier Award 2026 (Mar 2026)", "https://newsroom.intel.com/?p=8187"],
+  ["senju", "rohm", "mat", "Supplier; ROHM Excellent Quality Award for stable supply (Jun 2021)", "https://www.senju.com/en/news/newsrelease/award/received-the-excellent-quality-award-from-rohm-coltd.php"],
+  ["senju", "tdk", "mat", "Supplier; TDK 2022 Supplier Environmental Award (May 2023)", "https://www.senju.com/en/news/newsrelease/award/the-supplier-environmental-award-from-tdk-corporation.php"],
+  ["senju", "ase", "mat", "ASE Best Supplier Award 2015 recipient (Mar 2016)", "https://iconnect007.com/article/96569/ase-hosts-annual-supplier-awards-ceremony-to-honor-its-network-of-partners/96572/smt"],
+  ["shimadzu", "amat", "parts", "Applied Materials supplier award, OEM category (Nov 2018)", "https://ir.appliedmaterials.com/node/22011/pdf"],
+  ["rubicon", "lginnotek", "wafer", "Sapphire for LEDs; about 38% of Rubicon 2012 revenue (FY2012 10-K) (Mar 2013)", "https://www.sec.gov/Archives/edgar/data/0001410172/000119312513106618/d444054d10k.htm"],
+  ["rubicon", "amsosram", "wafer", "Sapphire; about 15% of Rubicon 2015 revenue (FY2015 10-K) (Mar 2016)", "https://www.sec.gov/Archives/edgar/data/0001410172/000119312516502855/d287501d10k.htm"]
+ ];
+ DL.forEach(([a,b,t,w,u])=>{if(!ORG[a]||!ORG[b]||!TY[t])return;if(LINKS.some(x=>x[0]===a&&x[1]===b))return;LINKS.push([a,b,t,w,u]);});
+ const addCo=(sid,ks)=>{const s=STG.find(x=>x.id===sid);if(!s)return;ks.forEach(k=>{if(ORG[k]&&!s.co.includes(k))s.co.push(k);});};
+ 
+})();}catch(e){console.warn('Supplier depth batch 39 block',e);}
+
 /* ---------- what the arcs say ---------- */
 const SOLESRC=new Set();
 {for(const pk in ALTPROD)if(ALTPROD[pk][0]==='!'&&P[pk])SOLESRC.add(P[pk].co);
