@@ -4133,6 +4133,36 @@ try{(function(){
  addCo("procmat",["tokaicarbonjp"]);addCo("equip",["mycronic"]);
 })();}catch(e){console.warn('Supplier depth batch 30 block',e);}
 
+/* ---------- Supplier depth audit, batch 31 (Dec 24 2026): 0 new companies, 14 publicly sourced links ---------- */
+try{(function(){
+ const near=s0=>{let bd=1e9,id=null;HUBS.forEach(h=>{const d=(h.lat-s0[1])**2+((h.lon-s0[2])*Math.cos(s0[1]*Math.PI/180))**2;if(d<bd){bd=d;id=h.id;}});return id;};
+ Object.assign(S,Object.fromEntries(Object.entries({}).filter(([k])=>!S[k])));
+ const N={};
+ for(const k in N){if(ORG[k])continue;const v=N[k];ORG[k]=[v[0],v[1],v[2],v[3]];const s0=S[v[2][0]];if(s0)ORG[k].hub=near(s0);
+  CO[k]={n:v[0],seg:v[1],hub:ORG[k].hub,sites:v[2],p:[],a:v[4],segLabel:v[5]};
+  const h=HUBS.find(x=>x.id===ORG[k].hub);if(h&&!h.eco.some(e=>e[3]===k))h.eco.push([v[0],v[1],v[5],k]);}
+ try{Object.assign(ORGURL,{});}catch(e){}
+ const DL=[
+  ["agc", "zeiss", "mat", "Synthetic fused silica for litho lenses and SiC parts; ZEISS SMT Supplier Award 2020 (Jan 2022)", "https://www.agc.com/en/news/detail/1202709_2814.html"],
+  ["zeiss", "intel", "equip", "Intel 2022 EPIC Distinguished Supplier Award for ZEISS SMT (Apr 2022)", "https://zeiss.com/semiconductor-manufacturing-technology/news-and-events/smt-press-releases/intels-2022-epic-distinguished-supplier-award.html"],
+  ["zeiss", "imec", "ip", "Strategic partnership: lithography optics for imec's NanoIC sub-2nm pilot line (Mar 2025)", "https://zeiss.com/semiconductor-manufacturing-technology/news-and-events/smt-press-releases/2025/imec-and-zeiss-intensify-collaboration.html"],
+  ["zeiss", "tsmc", "equip", "MeRiT MG e-beam mask repair system for TSMC's Hsinchu mask shop (Jun 2005)", "https://siliconsemiconductor.net/article/67945/TSMC_and_Carl_Zeiss_SMT_push_repair_technology_for_advanced_photomasks"],
+  ["wonikqnc", "tsmc", "parts", "Quartzware from Wonik QnC's Taiwan factory (May 2022)", "https://thelec.net/news/articleView.html?idxno=4017"],
+  ["wonikqnc", "umc", "parts", "Quartzware from Wonik QnC's Taiwan factory (May 2022)", "https://thelec.net/news/articleView.html?idxno=4017"],
+  ["wonikqnc", "tel", "parts", "Quartzware and parts; TEL is one of three major clients (Sep 2022)", "https://view.asiae.co.kr/en/article/2022092607014593954"],
+  ["wonikqnc", "samsung", "parts", "Quartzware and parts cleaning; Samsung is one of three major clients (Sep 2022)", "https://view.asiae.co.kr/en/article/2022092607014593954"],
+  ["wonikqnc", "skhynix", "parts", "Quartzware for SK hynix fabs (Apr 2022)", "https://view.asiae.co.kr/en/article/2022040507374057309"],
+  ["ferrotec", "coherent", "equip", "Temescal UEFC-4900 e-beam metallization system for II-VI (Apr 2019)", "https://www.ferrotec.com/?p=3342"],
+  ["psemi", "cirrus", "ip", "Cirrus Logic licenses pSemi power conversion patents, settling suit (Feb 2026)", "https://www.businesswire.com/news/home/20260202269074/en/"],
+  ["psemi", "amd", "rf", "pSemi RF front end paired with AMD Zynq RFSoC DFE in a sub-6 GHz reference design (Jun 2024)", "https://psemi.com/2024/06/13/connectivity-unleashed-psemi-demonstrates-innovation-in-action-with-high-performance-rf-solutions-at-ims-2024/"],
+  ["psemi", "nordic", "rf", "pSemi PE562212 front-end module demoed with Nordic SoC board for 2.4 GHz IoT (Jun 2024)", "https://psemi.com/2024/06/13/connectivity-unleashed-psemi-demonstrates-innovation-in-action-with-high-performance-rf-solutions-at-ims-2024/"],
+  ["comet", "resonac", "ip", "Comet X-ray unit joins Resonac's JOINT3 panel-level interposer consortium (Sep 2025)", "https://www.finanzen.net/nachricht/aktien/comet-joins-joint3-consortium-14796854"]
+ ];
+ DL.forEach(([a,b,t,w,u])=>{if(!ORG[a]||!ORG[b]||!TY[t])return;if(LINKS.some(x=>x[0]===a&&x[1]===b))return;LINKS.push([a,b,t,w,u]);});
+ const addCo=(sid,ks)=>{const s=STG.find(x=>x.id===sid);if(!s)return;ks.forEach(k=>{if(ORG[k]&&!s.co.includes(k))s.co.push(k);});};
+ 
+})();}catch(e){console.warn('Supplier depth batch 31 block',e);}
+
 /* ---------- what the arcs say ---------- */
 const SOLESRC=new Set();
 {for(const pk in ALTPROD)if(ALTPROD[pk][0]==='!'&&P[pk])SOLESRC.add(P[pk].co);
