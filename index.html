@@ -4306,6 +4306,43 @@ try{(function(){
  
 })();}catch(e){console.warn('Supplier depth batch 36 block',e);}
 
+/* ---------- Supplier depth audit, batch 37 (Dec 24 2026): 1 new companies, 21 publicly sourced links ---------- */
+try{(function(){
+ const near=s0=>{let bd=1e9,id=null;HUBS.forEach(h=>{const d=(h.lat-s0[1])**2+((h.lon-s0[2])*Math.cos(s0[1]*Math.PI/180))**2;if(d<bd){bd=d;id=h.id;}});return id;};
+ Object.assign(S,Object.fromEntries(Object.entries({}).filter(([k])=>!S[k])));
+ const N={"alchip": ["Alchip Technologies", "services", ["alt_alchip"], ["Alchip", "世芯"], "The leading dedicated high-performance computing and AI ASIC company, partnering with tier-one systems and cloud service companies on advanced designs.", "AI ASIC design services"]};
+ for(const k in N){if(ORG[k])continue;const v=N[k];ORG[k]=[v[0],v[1],v[2],v[3]];const s0=S[v[2][0]];if(s0)ORG[k].hub=near(s0);
+  CO[k]={n:v[0],seg:v[1],hub:ORG[k].hub,sites:v[2],p:[],a:v[4],segLabel:v[5]};
+  const h=HUBS.find(x=>x.id===ORG[k].hub);if(h&&!h.eco.some(e=>e[3]===k))h.eco.push([v[0],v[1],v[5],k]);}
+ try{Object.assign(ORGURL,{"alchip": "https://www.alchip.com"});}catch(e){}
+ const DL=[
+  ["skhynix", "openai", "memory", "Letter of intent to supply DRAM/HBM for OpenAI's Stargate build-out (Oct 2025)", "https://www.theregister.com/2025/10/02/openai_ropes_in_samsung_and/"],
+  ["samsung", "openai", "memory", "Strategic memory partner supplying DRAM for OpenAI's Stargate initiative (Oct 2025)", "https://news.samsung.com/global/samsung-and-openai-announce-strategic-partnership-to-accelerate-advancements-in-global-ai-infrastructure"],
+  ["nvidia", "openai", "compute", "LOI to deploy at least 10 GW of Nvidia systems, first on Vera Rubin (Sep 2025)", "https://nvidianews.nvidia.com/news/openai-and-nvidia-announce-strategic-partnership-to-deploy-10gw-of-nvidia-systems"],
+  ["coreweave", "openai", "compute", "Up to $11.9B contract for dedicated GPU compute capacity (Mar 2025)", "https://www.coreweave.com/blog/coreweave-announces-agreement-with-openai-to-deliver-ai-infrastructure"],
+  ["amazon", "openai", "compute", "$38B AWS deal for Nvidia GB200/GB300 capacity on EC2 UltraServers (Nov 2025)", "https://www.aboutamazon.com/news/aws/aws-open-ai-workloads-compute-infrastructure"],
+  ["intel", "amazon", "foundry", "Custom AI fabric chip on Intel 18A and custom Xeon 6 on Intel 3 for AWS (Sep 2024)", "https://www.intel.com/content/www/us/en/newsroom/news/intel-strategic-collaboration.html"],
+  ["aoi", "amazon", "deal", "Amazon warrant vesting on up to $4B of purchases from AOI (Mar 2025)", "https://www.sec.gov/Archives/edgar/data/1158114/000168316825001580/appliedopto_8k.htm"],
+  ["credo", "amazon", "deal", "Warrant issued to Amazon vesting on Amazon's payments to Credo (Jan 2022)", "https://www.sec.gov/Archives/edgar/data/1807794/000162828022000095/credotechnologygroups-1.htm"],
+  ["alchip", "amazon", "ip", "ASIC design services for AWS in-house chips (Nov 2023)", "https://www.trendforce.com/news/2023/11/30/news-amazon-unveils-new-aws-designed-chips-boosting-orders-for-tsmc-and-alchip/"],
+  ["st", "zf", "power", "Multi-year supply of SiC devices for ZF inverters from 2025 (Apr 2023)", "https://newsroom.st.com/media-center/press-item.html/c3173.html"],
+  ["qualcomm", "zf", "chips", "Snapdragon Ride SoCs power ZF ProAI ADAS supercomputer (Jan 2026)", "https://www.qualcomm.com/news/releases/2026/01/zf-and-qualcomm-collaborate-to-deliver-scalable-adas-solution-po"],
+  ["nxp", "zf", "power", "GD316x isolated gate drivers in ZF 800V SiC traction inverters (Jun 2024)", "https://www.nxp.com/company/about-nxp/newsroom/NW-NXP-AND-ZF-COLLABORATE-ON-SIC-BASED"],
+  ["nvidia", "zf", "compute", "Nvidia DRIVE PX 2 AI computer as basis of ZF ProAI (Jan 2017)", "https://nvidianews.nvidia.com/news/transportation-supplier-zf-and-nvidia-announce-ai-based-self-driving-system-for-cars-trucks-commercial-vehicles"],
+  ["mobileye", "zf", "chips", "Mobileye EyeQ4 SoC paired with ZF Gen21 radar; ZF cameras use Mobileye tech (May 2021)", "https://press.zf.com/press/en/releases/release_26752.html"],
+  ["nvidia", "oracle", "compute", "Up to 131,072 Blackwell GPUs and GB200 NVL72 in OCI Zettascale Supercluster (Sep 2024)", "https://www.oracle.com/news/announcement/ocw24-oracle-offers-first-zettascale-cloud-computing-cluster-2024-09-11/"],
+  ["ampere", "oracle", "chips", "AmpereOne M CPUs in OCI A4 instances (Dec 2025)", "https://www.theregister.com/2025/12/15/oracle_isnt_done_with_ampere/"],
+  ["intel", "oracle", "chips", "Multiyear Xeon collaboration incl. Diamond Rapids for OCI X14 shapes (Oct 2026)", "https://futurumgroup.com/insights/oracle-makes-the-supercluster-multi-silicon-at-ai-world-2026/"],
+  ["sambanova", "oracle", "compute", "SN50 RDUs for decode-stage inference on OCI (Oct 2026)", "https://futurumgroup.com/insights/oracle-makes-the-supercluster-multi-silicon-at-ai-world-2026/"],
+  ["tsmc", "tesla", "foundry", "AI5 and AI6 chips made at TSMC Arizona Fab 21 as well as Samsung (Nov 2025)", "https://www.tomshardware.com/tech-industry/semiconductors/musk-confirms-tesla-ai5-and-ai6-will-be-made-at-samsung-and-tsmc"],
+  ["nvidia", "tesla", "compute", "Tesla's order of 12,000 H100 GPUs, later rerouted to X/xAI (Jun 2024)", "https://tollbit.theregister.com/2024/06/05/elon_musk_confirms_h100_destined"],
+  ["infineon", "tesla", "power", "Infineon parts going into Tesla Model 3 ramp (Aug 2017)", "https://www.teslarati.com/infineon-supply-tesla-model-3"]
+ ];
+ DL.forEach(([a,b,t,w,u])=>{if(!ORG[a]||!ORG[b]||!TY[t])return;if(LINKS.some(x=>x[0]===a&&x[1]===b))return;LINKS.push([a,b,t,w,u]);});
+ const addCo=(sid,ks)=>{const s=STG.find(x=>x.id===sid);if(!s)return;ks.forEach(k=>{if(ORG[k]&&!s.co.includes(k))s.co.push(k);});};
+ 
+})();}catch(e){console.warn('Supplier depth batch 37 block',e);}
+
 /* ---------- what the arcs say ---------- */
 const SOLESRC=new Set();
 {for(const pk in ALTPROD)if(ALTPROD[pk][0]==='!'&&P[pk])SOLESRC.add(P[pk].co);
