@@ -4246,6 +4246,30 @@ try{(function(){
  
 })();}catch(e){console.warn('Supplier depth batch 34 block',e);}
 
+/* ---------- Supplier depth audit, batch 35 (Dec 24 2026): 0 new companies, 8 publicly sourced links ---------- */
+try{(function(){
+ const near=s0=>{let bd=1e9,id=null;HUBS.forEach(h=>{const d=(h.lat-s0[1])**2+((h.lon-s0[2])*Math.cos(s0[1]*Math.PI/180))**2;if(d<bd){bd=d;id=h.id;}});return id;};
+ Object.assign(S,Object.fromEntries(Object.entries({}).filter(([k])=>!S[k])));
+ const N={};
+ for(const k in N){if(ORG[k])continue;const v=N[k];ORG[k]=[v[0],v[1],v[2],v[3]];const s0=S[v[2][0]];if(s0)ORG[k].hub=near(s0);
+  CO[k]={n:v[0],seg:v[1],hub:ORG[k].hub,sites:v[2],p:[],a:v[4],segLabel:v[5]};
+  const h=HUBS.find(x=>x.id===ORG[k].hub);if(h&&!h.eco.some(e=>e[3]===k))h.eco.push([v[0],v[1],v[5],k]);}
+ try{Object.assign(ORGURL,{});}catch(e){}
+ const DL=[
+  ["airproducts", "tsmc", "mat", "Specialty gases and gas cabinets for Hsinchu and Tainan fabs; TSMC supplier award (Dec 2009)", "https://investors.airproducts.com/node/17421"],
+  ["airproducts", "ti", "mat", "Gases, chemicals and equipment; TI 2010 Supplier Excellence Award (Jun 2011)", "https://prnewswire.com/news-releases/air-products-receives-supplier-excellence-award-from-texas-instruments-123041393.html"],
+  ["intel", "ims", "deal", "Intel acquired IMS, which runs as an Intel subsidiary (Mar 2016)", "https://semiengineering.com/multi-beam-market-heats-up"],
+  ["photronics", "ims", "deal", "Photronics invested in IMS alongside Intel Capital in a Series B round (Dec 2011)", "https://www.intel.com/pressroom/capital/pdfs/IMS_Series_B_Release.pdf"],
+  ["edwards", "brooks", "deal", "Atlas Copco's Edwards took over Brooks' CTI and Polycold cryopump business (Jul 2019)", "https://www.atlascopcogroup.com/en/media/corporate-press-releases/2019/20190701-closing-brooks"],
+  ["ulvac", "brooks", "deal", "Ulvac Cryogenics, a 50/50 cryopump joint venture in Japan with Brooks (Aug 2018)", "https://www.sec.gov/Archives/edgar/data/0000933974/000093397418000016/brks-20180827x8k.htm"],
+  ["amat", "brooks", "deal", "Applied Materials bought the Brooks Software fab-automation division (Nov 2007)", "https://www.sec.gov/Archives/edgar/data/0000933974/000095013507007225/b67559bae10vk.htm"],
+  ["hamamatsu", "accretech", "parts", "Stealth Dicing laser engines and patent licence for laser dicers; alliance ended (Sep 2017)", "https://www.hamamatsu.com/jp/en/product/lasers/laser-related-products/stealth-dicing-technology/alliance-partners.html"]
+ ];
+ DL.forEach(([a,b,t,w,u])=>{if(!ORG[a]||!ORG[b]||!TY[t])return;if(LINKS.some(x=>x[0]===a&&x[1]===b))return;LINKS.push([a,b,t,w,u]);});
+ const addCo=(sid,ks)=>{const s=STG.find(x=>x.id===sid);if(!s)return;ks.forEach(k=>{if(ORG[k]&&!s.co.includes(k))s.co.push(k);});};
+ 
+})();}catch(e){console.warn('Supplier depth batch 35 block',e);}
+
 /* ---------- what the arcs say ---------- */
 const SOLESRC=new Set();
 {for(const pk in ALTPROD)if(ALTPROD[pk][0]==='!'&&P[pk])SOLESRC.add(P[pk].co);
