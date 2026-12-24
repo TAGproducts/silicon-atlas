@@ -4437,6 +4437,33 @@ try{(function(){
  
 })();}catch(e){console.warn('Supplier depth batch 41 block',e);}
 
+/* ---------- Supplier depth audit, batch 42 (Dec 24 2026): 0 new companies, 11 publicly sourced links ---------- */
+try{(function(){
+ const near=s0=>{let bd=1e9,id=null;HUBS.forEach(h=>{const d=(h.lat-s0[1])**2+((h.lon-s0[2])*Math.cos(s0[1]*Math.PI/180))**2;if(d<bd){bd=d;id=h.id;}});return id;};
+ Object.assign(S,Object.fromEntries(Object.entries({}).filter(([k])=>!S[k])));
+ const N={};
+ for(const k in N){if(ORG[k])continue;const v=N[k];ORG[k]=[v[0],v[1],v[2],v[3]];const s0=S[v[2][0]];if(s0)ORG[k].hub=near(s0);
+  CO[k]={n:v[0],seg:v[1],hub:ORG[k].hub,sites:v[2],p:[],a:v[4],segLabel:v[5]};
+  const h=HUBS.find(x=>x.id===ORG[k].hub);if(h&&!h.eco.some(e=>e[3]===k))h.eco.push([v[0],v[1],v[5],k]);}
+ try{Object.assign(ORGURL,{});}catch(e){}
+ const DL=[
+  ["ebara", "intel", "equip", "Intel PQS award for CMP polishers, plating systems and dry pumps with abatement (Mar 2016)", "https://www.intc.com/news-events/press-releases/detail/287/intel-honors-27-companies-with-preferred-quality-supplier"],
+  ["ebara", "nanya", "equip", "CMP equipment; Nanya Outstanding FE Tool Supplier Award 2020 (Jul 2020)", "https://www.ebara.com/global-en/newsroom/2020/1189621_1673"],
+  ["dow", "tsmc", "mat", "CMP materials; TSMC Excellent Performance Award (Dec 2015)", "https://pr.tsmc.com/english/news/1873"],
+  ["dow", "onsemi", "mat", "CMP and lithography materials; ON Semi 2012 Perfect Quality Gold Award (Jun 2013)", "https://www.aol.com/2013/06/04/dow-electronic-materials-honored-with-on-semicondu/"],
+  ["agc", "intel", "mat", "EUV mask blanks; Intel 2025 EPIC award for EUV mask blank technology (Apr 2025)", "https://www.intel.com/content/www/us/en/newsroom/news/corporate/intel-announces-2025-epic-supplier-award-recipients.html"],
+  ["gigaphoton", "intel", "equip", "Lithography light sources; Intel 2024 EPIC Distinguished Supplier Award (Mar 2024)", "https://www.gigaphoton.com/news/9005"],
+  ["gigaphoton", "samsung", "equip", "Excimer laser light sources; Samsung BEST in Value supplier award (Oct 2015)", "https://www.koreanewswire.co.kr/newsRead.php?no=809174"],
+  ["gigaphoton", "skhynix", "equip", "Excimer laser light sources; SK hynix Best Partner of the Year award (Oct 2015)", "https://www.koreanewswire.co.kr/newsRead.php?no=809174"],
+  ["gigaphoton", "tsmc", "equip", "Light source service; letters of appreciation from TSMC Fab 12 and Fab 14 (Dec 2013)", "https://siliconsemiconductor.net/article/79221/_TSMC_awards_Gigaphoton_Taiwan"],
+  ["melco", "gigaphoton", "ip", "Jointly developed high-power CO2 drive laser for EUV light source (Oct 2013)", "https://www.photonics.com/Articles/Gigaphoton-Mitsubishi-Develop-COsub2-sub/a54971"],
+  ["asml", "cymer", "deal", "ASML completed acquisition of Cymer for cash plus ASML shares (May 2013)", "https://www.globenewswire.com/news-release/2013/05/30/1610321/0/en/asml-completes-acquisition-of-cymer.html"]
+ ];
+ DL.forEach(([a,b,t,w,u])=>{if(!ORG[a]||!ORG[b]||!TY[t])return;if(LINKS.some(x=>x[0]===a&&x[1]===b))return;LINKS.push([a,b,t,w,u]);});
+ const addCo=(sid,ks)=>{const s=STG.find(x=>x.id===sid);if(!s)return;ks.forEach(k=>{if(ORG[k]&&!s.co.includes(k))s.co.push(k);});};
+ 
+})();}catch(e){console.warn('Supplier depth batch 42 block',e);}
+
 /* ---------- what the arcs say ---------- */
 const SOLESRC=new Set();
 {for(const pk in ALTPROD)if(ALTPROD[pk][0]==='!'&&P[pk])SOLESRC.add(P[pk].co);
