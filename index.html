@@ -4225,6 +4225,27 @@ try{(function(){
  
 })();}catch(e){console.warn('Supplier depth batch 33 block',e);}
 
+/* ---------- Supplier depth audit, batch 34 (Dec 24 2026): 0 new companies, 5 publicly sourced links ---------- */
+try{(function(){
+ const near=s0=>{let bd=1e9,id=null;HUBS.forEach(h=>{const d=(h.lat-s0[1])**2+((h.lon-s0[2])*Math.cos(s0[1]*Math.PI/180))**2;if(d<bd){bd=d;id=h.id;}});return id;};
+ Object.assign(S,Object.fromEntries(Object.entries({}).filter(([k])=>!S[k])));
+ const N={};
+ for(const k in N){if(ORG[k])continue;const v=N[k];ORG[k]=[v[0],v[1],v[2],v[3]];const s0=S[v[2][0]];if(s0)ORG[k].hub=near(s0);
+  CO[k]={n:v[0],seg:v[1],hub:ORG[k].hub,sites:v[2],p:[],a:v[4],segLabel:v[5]};
+  const h=HUBS.find(x=>x.id===ORG[k].hub);if(h&&!h.eco.some(e=>e[3]===k))h.eco.push([v[0],v[1],v[5],k]);}
+ try{Object.assign(ORGURL,{});}catch(e){}
+ const DL=[
+  ["hanmi", "ase", "equip", "Flip-chip bonders under 80.5bn won supply contract (May 2025)", "https://news.metal.com/newscontent/103349888-hanmi-semiconductor-inks-80456-billion-won-equipment-deal-with-ase-technology-holding"],
+  ["hanmi", "spil", "equip", "Semiconductor equipment supply contract worth 3.3bn won (Jan 2021)", "https://view.asiae.co.kr/en/article/2021010813285838528"],
+  ["camtek", "intel", "equip", "Intel EPIC supplier award, Excellence in Business Enablement (Mar 2026)", "https://www.intel.com/content/www/us/en/newsroom/news/corporate/intel-announces-2026-epic-supplier-award-recipients.html"],
+  ["daifuku", "intel", "equip", "Intel Preferred Quality Supplier award, automated material handling (Mar 2016)", "https://www.intc.com/news-events/press-releases/detail/287/intel-honors-27-companies-with-preferred-quality-supplier"],
+  ["daifuku", "skhynix", "equip", "Cleanroom automated material handling systems supplier (Aug 2019)", "https://www.thelec.net/news/articleView.html?idxno=457"]
+ ];
+ DL.forEach(([a,b,t,w,u])=>{if(!ORG[a]||!ORG[b]||!TY[t])return;if(LINKS.some(x=>x[0]===a&&x[1]===b))return;LINKS.push([a,b,t,w,u]);});
+ const addCo=(sid,ks)=>{const s=STG.find(x=>x.id===sid);if(!s)return;ks.forEach(k=>{if(ORG[k]&&!s.co.includes(k))s.co.push(k);});};
+ 
+})();}catch(e){console.warn('Supplier depth batch 34 block',e);}
+
 /* ---------- what the arcs say ---------- */
 const SOLESRC=new Set();
 {for(const pk in ALTPROD)if(ALTPROD[pk][0]==='!'&&P[pk])SOLESRC.add(P[pk].co);
