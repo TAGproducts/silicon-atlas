@@ -4706,6 +4706,30 @@ try{(function(){
  
 })();}catch(e){console.warn('Supplier depth batch 50 block',e);}
 
+/* ---------- Supplier depth audit, batch 51 (Dec 24 2026): 1 new companies, 8 publicly sourced links ---------- */
+try{(function(){
+ const near=s0=>{let bd=1e9,id=null;HUBS.forEach(h=>{const d=(h.lat-s0[1])**2+((h.lon-s0[2])*Math.cos(s0[1]*Math.PI/180))**2;if(d<bd){bd=d;id=h.id;}});return id;};
+ Object.assign(S,Object.fromEntries(Object.entries({}).filter(([k])=>!S[k])));
+ const N={"qromis": ["Qromis", "mat", ["santaclara"], ["QROMIS", "Quora Technology"], "Develops QST engineered substrates for GaN LED, power and RF devices, licensed to manufacturing partners.", "GaN engineered substrates"]};
+ for(const k in N){if(ORG[k])continue;const v=N[k];ORG[k]=[v[0],v[1],v[2],v[3]];const s0=S[v[2][0]];if(s0)ORG[k].hub=near(s0);
+  CO[k]={n:v[0],seg:v[1],hub:ORG[k].hub,sites:v[2],p:[],a:v[4],segLabel:v[5]};
+  const h=HUBS.find(x=>x.id===ORG[k].hub);if(h&&!h.eco.some(e=>e[3]===k))h.eco.push([v[0],v[1],v[5],k]);}
+ try{Object.assign(ORGURL,{});}catch(e){}
+ const DL=[
+  ["mattson", "samsung", "equip", "Photoresist strip and rapid thermal processing tools at Samsung fabs (Jul 2026)", "https://trendforce.com/news/2026/07/06/news-samsung-sk-hynix-reportedly-look-beyond-chinese-tool-and-component-suppliers-amid-supply-chain-risks"],
+  ["mattson", "skhynix", "equip", "Photoresist strip and rapid thermal processing tools at SK hynix fabs (Jul 2026)", "https://trendforce.com/news/2026/07/06/news-samsung-sk-hynix-reportedly-look-beyond-chinese-tool-and-component-suppliers-amid-supply-chain-risks"],
+  ["mattson", "gf", "equip", "Wafer processing tools; GlobalFoundries was a 10%+ revenue customer in 2015 (Mar 2016)", "https://www.sec.gov/Archives/edgar/data/0000928421/000162828016012629/mtsn201510k.htm"],
+  ["mattson", "tsmc", "equip", "Wafer processing tools; TSMC and Samsung were 68% of 2013 revenue (Mar 2016)", "https://www.sec.gov/Archives/edgar/data/0000928421/000162828016012629/mtsn201510k.htm"],
+  ["mattson", "nanya", "equip", "Wafer processing tools; Nanya was 13% of Mattson's 2007 net sales (Mar 2010)", "https://www.sec.gov/Archives/edgar/data/0000928421/000113626110000065/form10k.htm"],
+  ["qromis", "kyma", "wafer", "GaN-on-QST templates used as seeds for Kyma's 100mm free-standing GaN (Nov 2017)", "https://compoundsemiconductor.net/article/102899/Kyma_Demos_100mm_Free-Standing_GaN_with_Qromis"],
+  ["kyma", "nrl", "wafer", "HVPE-grown GaN crystal material for NRL mid-infrared optics work (Oct 2012)", "https://compoundsemiconductor.net/article/90063/Kymas_GaN_materials_help_NRL_to_advance_novel_optics"],
+  ["isola", "sanmina", "mat", "Copper-clad laminates and prepregs for Sanmina's PCB fabrication (Mar 2013)", "https://www.sec.gov/Archives/edgar/data/0001533349/000104746913003526/a2211598zs-1a.htm"]
+ ];
+ DL.forEach(([a,b,t,w,u])=>{if(!ORG[a]||!ORG[b]||!TY[t])return;if(LINKS.some(x=>x[0]===a&&x[1]===b))return;LINKS.push([a,b,t,w,u]);});
+ const addCo=(sid,ks)=>{const s=STG.find(x=>x.id===sid);if(!s)return;ks.forEach(k=>{if(ORG[k]&&!s.co.includes(k))s.co.push(k);});};
+ addCo("procmat",["qromis"]);
+})();}catch(e){console.warn('Supplier depth batch 51 block',e);}
+
 /* ---------- what the arcs say ---------- */
 const SOLESRC=new Set();
 {for(const pk in ALTPROD)if(ALTPROD[pk][0]==='!'&&P[pk])SOLESRC.add(P[pk].co);
