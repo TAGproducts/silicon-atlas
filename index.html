@@ -4464,6 +4464,39 @@ try{(function(){
  
 })();}catch(e){console.warn('Supplier depth batch 42 block',e);}
 
+/* ---------- Supplier depth audit, batch 43 (Dec 24 2026): 1 new companies, 17 publicly sourced links ---------- */
+try{(function(){
+ const near=s0=>{let bd=1e9,id=null;HUBS.forEach(h=>{const d=(h.lat-s0[1])**2+((h.lon-s0[2])*Math.cos(s0[1]*Math.PI/180))**2;if(d<bd){bd=d;id=h.id;}});return id;};
+ Object.assign(S,Object.fromEntries(Object.entries({}).filter(([k])=>!S[k])));
+ const N={"skkeyfoundry": ["SK keyfoundry", "fab", ["cheongju"], ["Key Foundry", "SK key foundry"], "SK keyfoundry is a system semiconductor specialist and 8-inch foundry partner within the SK group, based in Cheongju, Korea.", "8-inch specialty foundry"]};
+ for(const k in N){if(ORG[k])continue;const v=N[k];ORG[k]=[v[0],v[1],v[2],v[3]];const s0=S[v[2][0]];if(s0)ORG[k].hub=near(s0);
+  CO[k]={n:v[0],seg:v[1],hub:ORG[k].hub,sites:v[2],p:[],a:v[4],segLabel:v[5]};
+  const h=HUBS.find(x=>x.id===ORG[k].hub);if(h&&!h.eco.some(e=>e[3]===k))h.eco.push([v[0],v[1],v[5],k]);}
+ try{Object.assign(ORGURL,{"skkeyfoundry": "https://www.skkeyfoundry.com/en/"});}catch(e){}
+ const DL=[
+  ["samsung", "elmos", "foundry", "Expanded foundry deal after 10 Elmos products ramped on Samsung 130nm BCD (Jan 2025)", "https://www.elmos.com/english/about-elmos/newsroom/press-releases/news/elmos-expansion-of-collaboration-with-foundry-partner-samsung-foundry.html"],
+  ["skkeyfoundry", "elmos", "foundry", "Long-term 130nm wafer supply deal through 2037, on top of 350nm work (Sep 2026)", "https://www.eetasia.com/sk-keyfoundry-elmos-expand-partnership-with-130nm-wafer-supply-deal/"],
+  ["advantest", "elmos", "equip", "Elmos names Advantest preferred supplier for T2000 automotive IC testers (Mar 2021)", "https://www.advantest.com/en/news/2021/20210311.html"],
+  ["elmos", "avnet", "chips", "Avnet Silica adds Elmos to its automotive line card as distributor (Dec 2017)", "https://www.elmos.com/english/about-elmos/newsroom/press-releases/news/elmos-and-avnet-silica-intensify-their-partnership.html"],
+  ["mks", "ats", "equip", "Atotech (now part of MKS) plating lines in AT&S plants; energy-efficiency deal (Oct 2021)", "https://finishingandcoating.com/index.php/plating/857-atotech-at-s-to-optimize-energy-efficiency-in-plating-lines"],
+  ["ats", "marvell", "pkg", "Long-term IC substrate capacity agreement with AT&S (Dec 2026)", "https://evertiq.com/news/2026-12-11-hyperscaler-puts-more-than-400-million-into-ats-substrate-capacity"],
+  ["pfeiffer", "amat", "parts", "Applied Materials 2011 Sustainability supplier award for Pfeiffer Vacuum (Nov 2011)", "https://acnnewswire.com/press-release/english/8063/applied-materials-recognizes-five-companies-with-2011-supplier-award"],
+  ["pfeiffer", "asmi", "parts", "ASM PRISM award at ASM Supplier Day for 16-year vacuum supplier partnership (Jul 2026)", "https://techworks.org.uk/pfeiffer-honored-with-asm-prism-award-for-social-impact-excellence/"],
+  ["onto", "tsmc", "equip", "TSMC Excellent Production Support award for metrology and inspection tools (Dec 2025)", "https://www.businesswire.com/news/home/20251222031722/en/Onto"],
+  ["onto", "samsung", "equip", "Samsung over 10% of Onto revenue in 2021-2023 per annual report (Mar 2024)", "https://www.sec.gov/Archives/edgar/data/704532/000095017024042068/onto_annualreport_03.30.pdf"],
+  ["onto", "skhynix", "equip", "SK hynix a named major customer, over 10% of Onto revenue in 2022 (Mar 2024)", "https://www.sec.gov/Archives/edgar/data/704532/000095017024042068/onto_annualreport_03.30.pdf"],
+  ["shinetsu", "evg", "mat", "Shin-Etsu temporary bonding adhesives qualified on EVG's open materials platform (Mar 2012)", "https://www.prnewswire.com/news-releases/shin-etsu-microsi-joins-ev-groups-open-platform-for-temporary-bonding-materials-for-3d-ic-manufacturing-142618946.html"],
+  ["evg", "bosch", "equip", "Bosch names EVG a Preferred Supplier of semiconductor equipment (Jan 2022)", "https://www.evgroup.com/company/news/detail/ev-group-recognized-by-bosch-as-a-preferred-supplier-of-semiconductor-equipment"],
+  ["innolight", "nvidia", "chips", "InnoLight optical interconnect modules; Nvidia a named customer (Jul 2026)", "https://www.lightreading.com/finance/china-s-zhongji-innolight-set-for-7b-ipo-as-it-rides-ai-optical-boom"],
+  ["innolight", "google", "chips", "Optical transceivers; Google was InnoLight's largest customer (Aug 2015)", "https://www.sec.gov/Archives/edgar/data/0001450040/000119312515306338/d876175df1a.htm"],
+  ["innolight", "meta", "chips", "InnoLight optical interconnect modules; Meta a named customer (Jul 2026)", "https://www.lightreading.com/finance/china-s-zhongji-innolight-set-for-7b-ipo-as-it-rides-ai-optical-boom"],
+  ["innolight", "huawei", "chips", "InnoLight optical interconnect modules; Huawei a named customer (Jul 2026)", "https://www.lightreading.com/finance/china-s-zhongji-innolight-set-for-7b-ipo-as-it-rides-ai-optical-boom"]
+ ];
+ DL.forEach(([a,b,t,w,u])=>{if(!ORG[a]||!ORG[b]||!TY[t])return;if(LINKS.some(x=>x[0]===a&&x[1]===b))return;LINKS.push([a,b,t,w,u]);});
+ const addCo=(sid,ks)=>{const s=STG.find(x=>x.id===sid);if(!s)return;ks.forEach(k=>{if(ORG[k]&&!s.co.includes(k))s.co.push(k);});};
+ addCo("fab",["skkeyfoundry"]);
+})();}catch(e){console.warn('Supplier depth batch 43 block',e);}
+
 /* ---------- what the arcs say ---------- */
 const SOLESRC=new Set();
 {for(const pk in ALTPROD)if(ALTPROD[pk][0]==='!'&&P[pk])SOLESRC.add(P[pk].co);
