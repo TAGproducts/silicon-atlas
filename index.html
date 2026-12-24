@@ -4530,6 +4530,33 @@ try{(function(){
  addCo("pwrdev",["toshibaeds"]);
 })();}catch(e){console.warn('Supplier depth batch 44 block',e);}
 
+/* ---------- Supplier depth audit, batch 45 (Dec 24 2026): 0 new companies, 11 publicly sourced links ---------- */
+try{(function(){
+ const near=s0=>{let bd=1e9,id=null;HUBS.forEach(h=>{const d=(h.lat-s0[1])**2+((h.lon-s0[2])*Math.cos(s0[1]*Math.PI/180))**2;if(d<bd){bd=d;id=h.id;}});return id;};
+ Object.assign(S,Object.fromEntries(Object.entries({}).filter(([k])=>!S[k])));
+ const N={};
+ for(const k in N){if(ORG[k])continue;const v=N[k];ORG[k]=[v[0],v[1],v[2],v[3]];const s0=S[v[2][0]];if(s0)ORG[k].hub=near(s0);
+  CO[k]={n:v[0],seg:v[1],hub:ORG[k].hub,sites:v[2],p:[],a:v[4],segLabel:v[5]};
+  const h=HUBS.find(x=>x.id===ORG[k].hub);if(h&&!h.eco.some(e=>e[3]===k))h.eco.push([v[0],v[1],v[5],k]);}
+ try{Object.assign(ORGURL,{});}catch(e){}
+ const DL=[
+  ["bizlink", "lam", "parts", "Cables and harnesses; Lam Supplier Excellence Award, new product enablement (Aug 2026)", "https://www.bizlinktech.com/news/lam-research-2026-supplier-excellence-award"],
+  ["tsmc", "empower", "foundry", "Empower builds its IVRs and silicon capacitors on TSMC CMOS processes (Jun 2022)", "https://mcadcafe.com/nbc/articles/1/1929489/Empower-Semiconductor-Showcase-Innovation-Integrated-Voltage-Regulator-Silicon-Capacitor-Technologies-TSMC-2022-NA-Technology-Symposium"],
+  ["tower", "c2i", "foundry", "Tower named as a fab C2i works with on its power chips (May 2026)", "https://www.electronicsforu.com/electronics-startups/power-for-ai-is-a-trillion-dollar-opportunity-founders-c2i-semiconductor"],
+  ["gf", "c2i", "foundry", "GlobalFoundries named as a fab C2i works with on its power chips (May 2026)", "https://www.electronicsforu.com/electronics-startups/power-for-ai-is-a-trillion-dollar-opportunity-founders-c2i-semiconductor"],
+  ["tdk", "c2i", "deal", "TDK Ventures invested in C2i's $16.7M Series A round (May 2026)", "https://iconnect007.com/article/150197/tdk-ventures-invests-in-c2i-semiconductors-to-revolutionize-ai-data-center-power-delivery/150194/milaero"],
+  ["cadence", "nuvoton", "ip", "Nuvoton deployed Cadence Palladium Z1 emulation for MCU development (Aug 2020)", "https://www.cadence.com/ko_KR/home/company/newsroom/press-releases/pr/2020/nuvoton-accelerates-the-development-of-its-mcu-designs-with-the-.html"],
+  ["nuvoton", "google", "chips", "OpenTitan-based security chip for Chromebooks; also ECs and server BMCs (Jun 2024)", "https://design-reuse.com/news/news56335.html"],
+  ["tower", "nuvoton", "deal", "TPSCo split: Tower takes Uozu 12-inch fab, Nuvoton Japan takes Tonami 8-inch (Mar 2026)", "https://www.nasdaq.com/press-release/tower-semiconductor-and-nuvoton-technology-corporation-japan-announce-strategic"],
+  ["melco", "vincotech", "chips", "Mitsubishi seventh-gen M7 IGBT chips in Vincotech flow and MiniSKiiP modules (May 2017)", "https://electronicspecifier.com/products/power/next-gen-igbt-chips-power-six-flow-miniskiip-and-vinco-e3-modules"],
+  ["daeduck", "skhynix", "pkg", "Mass-producing GDDR7 package substrates for SK hynix (Sep 2026)", "https://dealsite.co.kr/articles/169433"],
+  ["daeduck", "amkor", "pkg", "Amkor named among Daeduck's major PCB and substrate customers (Jun 2022)", "https://www.ddaily.co.kr/page/view/2022062610482654218"]
+ ];
+ DL.forEach(([a,b,t,w,u])=>{if(!ORG[a]||!ORG[b]||!TY[t])return;if(LINKS.some(x=>x[0]===a&&x[1]===b))return;LINKS.push([a,b,t,w,u]);});
+ const addCo=(sid,ks)=>{const s=STG.find(x=>x.id===sid);if(!s)return;ks.forEach(k=>{if(ORG[k]&&!s.co.includes(k))s.co.push(k);});};
+ 
+})();}catch(e){console.warn('Supplier depth batch 45 block',e);}
+
 /* ---------- what the arcs say ---------- */
 const SOLESRC=new Set();
 {for(const pk in ALTPROD)if(ALTPROD[pk][0]==='!'&&P[pk])SOLESRC.add(P[pk].co);
