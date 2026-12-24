@@ -3905,6 +3905,42 @@ try{(function(){
  addCo("procmat",["toray"]);
 })();}catch(e){console.warn('Supplier depth batch 24 block',e);}
 
+/* ---------- Supplier depth audit, batch 25 (Dec 24 2026): 1 new companies, 20 publicly sourced links ---------- */
+try{(function(){
+ const near=s0=>{let bd=1e9,id=null;HUBS.forEach(h=>{const d=(h.lat-s0[1])**2+((h.lon-s0[2])*Math.cos(s0[1]*Math.PI/180))**2;if(d<bd){bd=d;id=h.id;}});return id;};
+ Object.assign(S,Object.fromEntries(Object.entries({}).filter(([k])=>!S[k])));
+ const N={"axt": ["AXT", "mat", ["fremont"], ["AXT Inc", "AXT, Inc."], "Develops and manufactures high-performance compound and single-element semiconductor wafer substrates in InP, GaAs and germanium.", "Compound semiconductor substrates"]};
+ for(const k in N){if(ORG[k])continue;const v=N[k];ORG[k]=[v[0],v[1],v[2],v[3]];const s0=S[v[2][0]];if(s0)ORG[k].hub=near(s0);
+  CO[k]={n:v[0],seg:v[1],hub:ORG[k].hub,sites:v[2],p:[],a:v[4],segLabel:v[5]};
+  const h=HUBS.find(x=>x.id===ORG[k].hub);if(h&&!h.eco.some(e=>e[3]===k))h.eco.push([v[0],v[1],v[5],k]);}
+ try{Object.assign(ORGURL,{"axt": "https://axt.com/"});}catch(e){}
+ const DL=[
+  ["aixtron", "iqe", "equip", "Multiple AIX 2800G4-TM MOCVD systems for 6-inch VCSEL epiwafers (Sep 2017)", "https://www.semiconductor-today.com/news_items/2017/sep/iqe_140917.shtml"],
+  ["axt", "iqe", "wafer", "$15.1M supply deal for 4- and 6-inch semi-insulating GaAs substrates (Dec 2007)", "https://www.lse.co.uk/rns/IQE/substrate-supply-contract-jtwlqatjumglaz3.html"],
+  ["axt", "lumentum", "wafer", "Long-term InP substrate supply and capacity reservation agreement (Jul 2026)", "https://semiconductor-today.com/news_items/2026/jul/axt-lumentum-300726.shtml"],
+  ["aixtron", "lumentum", "equip", "Multiple G10-AsP MOCVD systems for InP lasers and detectors (May 2026)", "https://www.trendforce.com/news/2026/05/29/news-aixtron-received-multiple-orders-from-lumentum-due-to-ai-optical-communication-boom/"],
+  ["iqe", "lumentum", "wafer", "Extended multi-year supply agreement for compound semiconductor epiwafers (Dec 2025)", "https://www.hl.co.uk/shares/stock-market-news/aim-and-small-cap-news/aim-bulletin/archive/iqe-extends-supply-deal-with-lumentum"],
+  ["sanmina", "lumentum", "pkg", "Builds optical components, pump lasers and transceivers; Lumentum value award (May 2016)", "https://compoundsemiconductor.net/article/99482/Lumentum_recognises_Sanmina_with_innovation_award"],
+  ["marvell", "lumentum", "deal", "Agrees to acquire Lumentum in all-stock deal valued at about $115B (Nov 2026)", "https://lightreading.com/optical-networking/marvell-lumentum-deal-tests-whether-ai-optics-go-single-vendor"],
+  ["lumentum", "huawei", "parts", "Optical networking parts; Huawei was largest China customer until 2024 halt (Aug 2025)", "https://www.sec.gov/Archives/edgar/data/0001633978/000162828025040830/lite-20250628.htm"],
+  ["cymer", "canon", "parts", "Excimer laser light sources for scanners; Canon 11% of Cymer 2004 revenue (Mar 2005)", "https://www.sec.gov/Archives/edgar/data/0000897067/000110465905011471/a05-1735_110k.htm"],
+  ["cymer", "nikon", "parts", "Excimer laser light sources for scanners; Nikon 22% of Cymer 2004 revenue (Mar 2005)", "https://www.sec.gov/Archives/edgar/data/0000897067/000110465905011471/a05-1735_110k.htm"],
+  ["amat", "screen", "ip", "SCREEN joins Applied's EPIC Center to co-develop clean and deposition flows (May 2026)", "https://www.marketscreener.com/news/applied-materials-inc-and-screen-semiconductor-solutions-co-ltd-partner-to-bring-advanced-wafer-ce7f5ad2de88f621"],
+  ["nikon", "screen", "deal", "SCREEN acquires Nikon's wafer bonding R&D business (Oct 2025)", "https://www.marketscreener.com/news/screen-acquisition-of-an-r-d-business-in-wafer-bonding-from-nikon-ce7d5cd8dd89fe24"],
+  ["ibm", "screen", "ip", "Joint development of cleaning processes for High NA EUV lithography (Sep 2025)", "https://newsroom.ibm.com/2025-09-24-screen-and-ibm-sign-agreement-for-next-generation-euv-lithography-cleaning-process-development"],
+  ["imec", "screen", "ip", "Strategic partnership renewed for 2027-2029 on cleaning and coater/developer R&D (Nov 2026)", "https://www.imec-int.com/en/press/renewal-strategic-partnership-2027-2029-imec"],
+  ["canon", "tie", "equip", "First FPA-1200NZ2C nanoimprint lithography system shipped (Sep 2024)", "https://global.canon/en/news/2024/20240926.html"],
+  ["rapidus", "canon", "foundry", "Trial production of Canon image-processing chips on 2nm (Mar 2026)", "https://english.adnkronos.com/2026/03/04/rapidus-to-make-chips-for-canon-synopsys-on-trial/"],
+  ["lam", "psmc", "equip", "Lam tools bought by MediaTek and leased to PSMC for dedicated capacity (Nov 2020)", "https://www.bnext.com.tw/article/59879/powerlogic-mtk-rent-equipment-"],
+  ["canon", "psmc", "equip", "Canon tools bought by MediaTek and leased to PSMC for dedicated capacity (Nov 2020)", "https://www.bnext.com.tw/article/59879/powerlogic-mtk-rent-equipment-"],
+  ["tel", "psmc", "equip", "TEL tools bought by MediaTek and leased to PSMC for dedicated capacity (Nov 2020)", "https://www.bnext.com.tw/article/59879/powerlogic-mtk-rent-equipment-"],
+  ["mediatek", "psmc", "deal", "Buys up to NT$1.62B of fab equipment to lease to PSMC for its capacity (Nov 2020)", "https://www.bnext.com.tw/article/59879/powerlogic-mtk-rent-equipment-"]
+ ];
+ DL.forEach(([a,b,t,w,u])=>{if(!ORG[a]||!ORG[b]||!TY[t])return;if(LINKS.some(x=>x[0]===a&&x[1]===b))return;LINKS.push([a,b,t,w,u]);});
+ const addCo=(sid,ks)=>{const s=STG.find(x=>x.id===sid);if(!s)return;ks.forEach(k=>{if(ORG[k]&&!s.co.includes(k))s.co.push(k);});};
+ addCo("procmat",["axt"]);
+})();}catch(e){console.warn('Supplier depth batch 25 block',e);}
+
 /* ---------- what the arcs say ---------- */
 const SOLESRC=new Set();
 {for(const pk in ALTPROD)if(ALTPROD[pk][0]==='!'&&P[pk])SOLESRC.add(P[pk].co);
