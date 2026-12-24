@@ -4619,6 +4619,35 @@ try{(function(){
  addCo("equip",["oxinstpt", "classone"]);
 })();}catch(e){console.warn('Supplier depth batch 47 block',e);}
 
+/* ---------- Supplier depth audit, batch 48 (Dec 24 2026): 1 new companies, 13 publicly sourced links ---------- */
+try{(function(){
+ const near=s0=>{let bd=1e9,id=null;HUBS.forEach(h=>{const d=(h.lat-s0[1])**2+((h.lon-s0[2])*Math.cos(s0[1]*Math.PI/180))**2;if(d<bd){bd=d;id=h.id;}});return id;};
+ Object.assign(S,Object.fromEntries(Object.entries({"gutenbach": ["Gütenbach, DE", 48.05, 8.14]}).filter(([k])=>!S[k])));
+ const N={"rena": ["RENA Technologies", "equip", ["gutenbach"], ["RENA"], "Provider of wet-processing equipment and solutions for semiconductor, green energy, medtech and glass applications.", "Wet process tools"]};
+ for(const k in N){if(ORG[k])continue;const v=N[k];ORG[k]=[v[0],v[1],v[2],v[3]];const s0=S[v[2][0]];if(s0)ORG[k].hub=near(s0);
+  CO[k]={n:v[0],seg:v[1],hub:ORG[k].hub,sites:v[2],p:[],a:v[4],segLabel:v[5]};
+  const h=HUBS.find(x=>x.id===ORG[k].hub);if(h&&!h.eco.some(e=>e[3]===k))h.eco.push([v[0],v[1],v[5],k]);}
+ try{Object.assign(ORGURL,{"rena": "https://www.rena.com"});}catch(e){}
+ const DL=[
+  ["tokuyama", "tsmc", "mat", "TSMC Excellent Performance Award for chemical materials (Dec 2022)", "https://pr.tsmc.com/english/news/2995"],
+  ["tokuyama", "umc", "mat", "Supplies high-purity electronic chemicals incl. IPA to UMC (Sep 2020)", "https://www.taipeitimes.com/News/biz/archives/2020/09/26/2003744072"],
+  ["tokuyama", "winbond", "mat", "Supplies high-purity electronic chemicals incl. IPA to Winbond (Sep 2020)", "https://www.taipeitimes.com/News/biz/archives/2020/09/26/2003744072"],
+  ["veeco", "intel", "equip", "Intel EPIC supplier award for excellence in anneal technology (Mar 2026)", "https://www.intel.com/content/www/us/en/newsroom/news/corporate/intel-announces-2026-epic-supplier-award-recipients.html"],
+  ["veeco", "ibm", "equip", "WaferStorm wet processing tool and JDA for hybrid-bonding packaging at Albany (Aug 2024)", "https://www.nasdaq.com/press-release/veeco-announces-agreement-ibm-explore-wet-processing-system-advanced-packaging"],
+  ["veeco", "imec", "ip", "Jointly developed 300mm MBE process for barium titanate on silicon photonics (Jan 2026)", "https://www.imec-int.com/en/press/veeco-and-imec-develop-300mm-compatible-process-enable-integration-barium-titanate-silicon"],
+  ["veeco", "lginnotek", "equip", "Veeco 10-K names LG Innotek a 10%+ customer for LED MOCVD tools (Feb 2011)", "https://www.sec.gov/Archives/edgar/data/0000103145/000104746911001284/a2202112z10-k.htm"],
+  ["veeco", "headway", "equip", "Veeco 10-K names TDK Headway a 10%+ customer of its tools in 2021 (Feb 2023)", "https://www.sec.gov/Archives/edgar/data/103145/000155837023001744/veco-20221231x10k.htm"],
+  ["agnitron", "veeco", "parts", "Veeco certified partner refurbishing and upgrading legacy Veeco MOCVD tools (Jul 2014)", "https://www.ledinside.com/node/20842"],
+  ["stellachemifa", "samsung", "mat", "Japan approved Stella Chemifa liquid HF exports to Korea for Samsung use (Nov 2019)", "https://cdn.technews.tw/2019/11/18/jp-stella-chemifa-export-permission-to-s-korea-ok/"],
+  ["stellachemifa", "skhynix", "mat", "Japan approved Stella Chemifa liquid HF exports to Korea for SK hynix use (Nov 2019)", "https://cdn.technews.tw/2019/11/18/jp-stella-chemifa-export-permission-to-s-korea-ok/"],
+  ["yes", "pti", "equip", "Volume order for VertaCure XP curing tools for flip-chip and wafer-level packaging (Mar 2021)", "https://www.semi.org/en/news-resources/press/YES_VertaCure-purchase"],
+  ["rena", "umicore", "equip", "RENA ACE wafer processing tool used in Umicore's germanium wafer development (Sep 2023)", "https://www.rena.com/en/news-events/press/pressdetail/umicore-collaborates-with-rena-technologies-to-develop-the-next-generation-of-germanium-wafers"]
+ ];
+ DL.forEach(([a,b,t,w,u])=>{if(!ORG[a]||!ORG[b]||!TY[t])return;if(LINKS.some(x=>x[0]===a&&x[1]===b))return;LINKS.push([a,b,t,w,u]);});
+ const addCo=(sid,ks)=>{const s=STG.find(x=>x.id===sid);if(!s)return;ks.forEach(k=>{if(ORG[k]&&!s.co.includes(k))s.co.push(k);});};
+ addCo("equip",["rena"]);
+})();}catch(e){console.warn('Supplier depth batch 48 block',e);}
+
 /* ---------- what the arcs say ---------- */
 const SOLESRC=new Set();
 {for(const pk in ALTPROD)if(ALTPROD[pk][0]==='!'&&P[pk])SOLESRC.add(P[pk].co);
