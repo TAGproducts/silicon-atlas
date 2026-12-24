@@ -4557,6 +4557,34 @@ try{(function(){
  
 })();}catch(e){console.warn('Supplier depth batch 45 block',e);}
 
+/* ---------- Supplier depth audit, batch 46 (Dec 24 2026): 1 new companies, 12 publicly sourced links ---------- */
+try{(function(){
+ const near=s0=>{let bd=1e9,id=null;HUBS.forEach(h=>{const d=(h.lat-s0[1])**2+((h.lon-s0[2])*Math.cos(s0[1]*Math.PI/180))**2;if(d<bd){bd=d;id=h.id;}});return id;};
+ Object.assign(S,Object.fromEntries(Object.entries({"turku": ["Turku, FI", 60.45, 22.27]}).filter(([k])=>!S[k])));
+ const N={"dca": ["DCA Instruments", "equip", ["turku"], ["DCA Instruments Oy", "DCA"], "Designs and builds custom ultra-high vacuum thin film deposition systems, including molecular beam epitaxy, sputtering and pulsed laser deposition; over 300 systems installed since 1989.", "UHV deposition tools"]};
+ for(const k in N){if(ORG[k])continue;const v=N[k];ORG[k]=[v[0],v[1],v[2],v[3]];const s0=S[v[2][0]];if(s0)ORG[k].hub=near(s0);
+  CO[k]={n:v[0],seg:v[1],hub:ORG[k].hub,sites:v[2],p:[],a:v[4],segLabel:v[5]};
+  const h=HUBS.find(x=>x.id===ORG[k].hub);if(h&&!h.eco.some(e=>e[3]===k))h.eco.push([v[0],v[1],v[5],k]);}
+ try{Object.assign(ORGURL,{"dca": "https://dca.fi/"});}catch(e){}
+ const DL=[
+  ["gf", "psiquantum", "foundry", "Makes PsiQuantum's 300mm photonic and electronic chip wafers in Malta, NY; deal extended (Dec 2026)", "https://thequantuminsider.com/2026/12/09/psiquantum-globalfoundries-extend-silicon-photonics-partnership/"],
+  ["dca", "psiquantum", "equip", "Built PsiQuantum a fully automated 300mm vacuum tool for barium titanate film deposition (Oct 2026)", "https://dca.fi/reference/major-quantum-computer-manufacturer-palo-alto/"],
+  ["tsmc", "peraso", "foundry", "Sole wafer foundry for Peraso's memory IC products, per its 10-K (Mar 2025)", "https://www.sec.gov/Archives/edgar/data/890394/000101376225004082/ea0235180-10k_perasoinc.htm"],
+  ["huawei", "baidu", "chips", "Baidu ordered 1,600 Ascend 910B AI chips from Huawei as an Nvidia alternative (Nov 2023)", "https://technode.com/2023/11/08/baidu-orders-ai-chips-from-huawei-as-alternative-to-nvidia-report/"],
+  ["nvidia", "baidu", "chips", "Baidu among Chinese firms ordering Nvidia A800 AI GPUs, about $5B in total (Aug 2023)", "https://www.tomshardware.com/news/chinese-companies-spend-big-on-nvidia-gpus-for-ai-projects"],
+  ["veeco", "spectrolab", "equip", "Spectrolab ordered multiple Veeco TurboDisc K-475 As/P MOCVD systems for solar cells (Jul 2008)", "https://www.pv-tech.org/tool_order_spectrolab_places_multi-unit_mocvd_order_with_veeco"],
+  ["veeco", "solaero", "equip", "Rocket Lab ordered multiple Lumina+ MOCVD tools to double space solar cell output in Albuquerque (Oct 2025)", "https://www.streetinsider.com/Basic+Content/Veeco+launches+Lumina%2B+MOCVD+system%2C+receives+Rocket+Lab+order/25424456.html"],
+  ["phison", "seagate", "chips", "Supplies NAND flash controllers and custom ASIC work for Seagate enterprise NVMe SSDs (Apr 2022)", "https://www.hpcwire.com/off-the-wire/seagate-and-phison-broaden-partnership-to-expand-nvme-ssd-portfolio/"],
+  ["sony", "seagate", "chips", "Sony makes laser diodes for Seagate's HAMR write heads, per Nikkei (Feb 2024)", "https://www.tomshardware.com/pc-components/hdds/new-hamr-lasers-could-usher-in-30tb-hdds-seagate-and-sony-team-up-for-production-report"],
+  ["micron", "seagate", "memory", "Multi-year pact covering SAS SSDs and strategic NAND supply to Seagate (Feb 2015)", "https://www.storagereview.com/news/micron-and-seagate-announce-strategic-partnership"],
+  ["veeco", "seagate", "equip", "Veeco 10-K names Seagate as a 10%+ customer for its data storage tools (Feb 2012)", "https://www.sec.gov/Archives/edgar/data/0000103145/000104746912001286/a2207410z10-k.htm"],
+  ["seagate", "kioxia", "deal", "Seagate put up to $1.25B into the Bain-led buyout of Toshiba Memory, now Kioxia (Sep 2017)", "https://finance.yahoo.com/news/seagate-1-25-billion-18-095122220.html"]
+ ];
+ DL.forEach(([a,b,t,w,u])=>{if(!ORG[a]||!ORG[b]||!TY[t])return;if(LINKS.some(x=>x[0]===a&&x[1]===b))return;LINKS.push([a,b,t,w,u]);});
+ const addCo=(sid,ks)=>{const s=STG.find(x=>x.id===sid);if(!s)return;ks.forEach(k=>{if(ORG[k]&&!s.co.includes(k))s.co.push(k);});};
+ addCo("equip",["dca"]);
+})();}catch(e){console.warn('Supplier depth batch 46 block',e);}
+
 /* ---------- what the arcs say ---------- */
 const SOLESRC=new Set();
 {for(const pk in ALTPROD)if(ALTPROD[pk][0]==='!'&&P[pk])SOLESRC.add(P[pk].co);
