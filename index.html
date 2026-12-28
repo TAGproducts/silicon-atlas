@@ -1510,7 +1510,6 @@ const AWARDS={
  hrl:[{d:'2026-12-18',ty:'contract',t:'$500M ceiling shared by six foundries: Defense Microelectronics Activity Rapid Assured Access contract to prototype and produce trusted military chips (Malibu, CA)',u:'https://thedefensepost.com/2026/12/19/us-lines-up-six-domestic-foundries-to-make-trusted-military-chips/',s:'The Defense Post'}],
  skywater:[{d:'2026-12-18',ty:'contract',t:'$500M ceiling shared by six foundries: Defense Microelectronics Activity Rapid Assured Access contract to prototype and produce trusted military chips (Minnesota)',u:'https://thedefensepost.com/2026/12/19/us-lines-up-six-domestic-foundries-to-make-trusted-military-chips/',s:'The Defense Post'}],
  intel:[{d:'2026-12-18',ty:'contract',t:'$500M ceiling shared by six foundries: Defense Microelectronics Activity Rapid Assured Access contract to prototype and produce trusted military chips, awarded to Intel Federal (Fairfax, VA)',u:'https://thedefensepost.com/2026/12/19/us-lines-up-six-domestic-foundries-to-make-trusted-military-chips/',s:'The Defense Post'}]};
-for(const k in AWARDS)if(!ORG[k])delete AWARDS[k];
 const awFmt=d=>new Date(d+'T12:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric'});
 let awOn=false;
 function awHubN(id){return Object.keys(AWARDS).filter(k=>ORG[k]&&ORG[k].hub===id).length;}
@@ -5182,6 +5181,8 @@ try{(()=>{const SRC_OLD=[
 
 /* Daily supply lines for companies that are added further down this file than DAILY_LINKS: add them now that every company exists. */
 (function(){DAILY_LINKS.forEach(([a,b,t,w,u])=>{if(!ORG[a]||!ORG[b]||!TY[t]||LINKS.some(x=>x[0]===a&&x[1]===b&&x[2]===t))return;LINKS.push([a,b,t,w,u]);});})();
+/* Awards for companies that never made it onto this map are dropped here, after every company has been added. */
+for(const k in AWARDS)if(!ORG[k])delete AWARDS[k];
 /* ---------- what the arcs say ---------- */
 const SOLESRC=new Set();
 {for(const pk in ALTPROD)if(ALTPROD[pk][0]==='!'&&P[pk])SOLESRC.add(P[pk].co);
@@ -6427,7 +6428,7 @@ header,#panel,#hint,#tourbtn,#arcleg{transition:opacity 1.1s ease}#wk .wkbar,#wk
 /* Weekly brief data. Every item is sourced. The weekly refresh edits only this WEEK object. */
 const WEEK={from:'Dec 17',to:'Dec 28, 2026',
  /* awards list: anything since awSince shows; since wkStart counts as "this week" */
- wkStart:'2026-12-21',awSince:'2026-12-01',awSinceTxt:'Dec 1',
+ wkStart:'2026-12-21',awSince:'2026-12-17',awSinceTxt:'Dec 17',
  lede:'Chip stocks lost 4.4% in the short Christmas week after a 4.6% drop on Dec 22, the day after <b>Congress finished passing tighter chip export controls</b>. In power chips, <b>suppliers and buyers moved to secure 200 mm silicon carbide</b>: Infineon signed a multi-year deal with Resonac, and Micron and Wolfspeed agreed a $600M collaboration. Memory and substrate buyers kept booking capacity years ahead.',
  kpi:[
   {v:'−4.4%',l:'Philadelphia Semiconductor Index, Christmas week to Dec 24',s:'Coinpaper',u:'https://coinpaper.com/41229/stock-market-today-s-and-p-500-gains-1-8-this-week-as-chip-stocks-lose-4-4',c:'#ff6b7d'},
@@ -6450,8 +6451,8 @@ const WEEK={from:'Dec 17',to:'Dec 28, 2026',
   note:{i:2,t:'Export bill sell-off'}},
  /* the two bar cards beside the chart */
  moves:[
-  {h:'The week to December 24',sub:'Change from the Dec 18 close',max:9,b:[{k:'nvidia',n:'Nvidia',v:0.4},{k:'tsmc',n:'TSMC (ADR)',v:-2.0},{k:'intel',n:'Intel',v:-2.9},{n:'Semiconductor index',v:-4.4},{k:'amd',n:'AMD',v:-6.2}]},
-  {h:'December 22 sell-off',sub:'One-day change in US trading',max:15,b:[{k:'cadence',n:'Cadence',v:-13.86},{k:'coherent',n:'Coherent',v:-12.62},{k:'synopsys',n:'Synopsys',v:-10.68},{k:'amat',n:'Applied Materials',v:-5.6},{n:'Semiconductor index',v:-4.57}]}],
+  {h:'The week to December 24',sub:'Change from the Dec 18 close',max:9,b:[{k:'nvidia',n:'Nvidia',v:0.4},{k:'tsmc',n:'TSMC (ADR)',v:-2.0},{k:'intel',n:'Intel',v:-2.9},{n:'Chip index',v:-4.4},{k:'amd',n:'AMD',v:-6.2}]},
+  {h:'December 22 sell-off',sub:'One-day change in US trading',max:15,b:[{k:'cadence',n:'Cadence',v:-13.86},{k:'coherent',n:'Coherent',v:-12.62},{k:'synopsys',n:'Synopsys',v:-10.68},{k:'amat',n:'Applied Materials',v:-5.6},{n:'Chip index',v:-4.57}]}],
  movesSrc:[['Kalkine','https://kalkine.ca/news/technology/what-is-driving-the-philadelphia-semiconductor-index-down-46-and-vaneck-semiconductor-etf-nasdaqsmh-lower-today'],['Coinpaper','https://coinpaper.com/41229/stock-market-today-s-and-p-500-gains-1-8-this-week-as-chip-stocks-lose-4-4']],
  /* silicon carbide and power electronics: same fields as stories */
  power:[
