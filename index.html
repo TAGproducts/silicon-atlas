@@ -5180,6 +5180,8 @@ try{(()=>{const SRC_OLD=[
  LINKS.forEach(l=>{if(l[4])return;const r=M.get(l[0]+">"+l[1]+":"+l[2]);if(!r)return;l[4]=r[4];if(r[3])l[3]=r[3];});
 })();}catch(e){console.warn('Older supply line sources block',e);}
 
+/* Daily supply lines for companies that are added further down this file than DAILY_LINKS: add them now that every company exists. */
+(function(){DAILY_LINKS.forEach(([a,b,t,w,u])=>{if(!ORG[a]||!ORG[b]||!TY[t]||LINKS.some(x=>x[0]===a&&x[1]===b&&x[2]===t))return;LINKS.push([a,b,t,w,u]);});})();
 /* ---------- what the arcs say ---------- */
 const SOLESRC=new Set();
 {for(const pk in ALTPROD)if(ALTPROD[pk][0]==='!'&&P[pk])SOLESRC.add(P[pk].co);
@@ -6387,6 +6389,7 @@ header,#panel,#hint,#tourbtn,#arcleg{transition:opacity 1.1s ease}#wk .wkbar,#wk
 .wkstories{display:flex;flex-direction:column;gap:0}
 .wks{display:grid;grid-template-columns:86px 1fr;gap:12px;padding:12px 0;border-top:1px solid var(--line)}
 .wks:first-child{border-top:0;padding-top:2px}
+@media (min-width:981px){.wkpow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 32px}.wkpow .wks:nth-child(2){border-top:0;padding-top:2px}}
 .wks .tg{align-self:start;justify-self:start;font:500 10px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--c);border:1px solid var(--c);border-radius:999px;padding:4px 7px;white-space:nowrap}
 .wks b{display:block;font:600 14.5px/1.3 var(--body);color:var(--ink)}
 .wks p{margin:3px 0 0;font:400 13px/1.45 var(--body);color:var(--ink2)}
@@ -6421,49 +6424,66 @@ header,#panel,#hint,#tourbtn,#arcleg{transition:opacity 1.1s ease}#wk .wkbar,#wk
 </style>
 <div id="wk" role="dialog" aria-modal="true" aria-labelledby="wkh" aria-hidden="true"><div class="wkin" id="wkin"></div></div>
 <script id="wk-js">
-/* Weekly brief data. Every item is sourced; update weekly. */
-const WEEK={from:'Nov 23',to:'Dec 2, 2026',
- lede:'Chip stocks staged their sharpest rebound in decades after <b>Nvidia\'s board reinstated Jensen Huang</b> as CEO, then opened December with the index\'s best first day since 1998. Underneath the rally, memory makers and analysts said the <b>DRAM shortage will deepen next year</b>, and buyers kept locking in packaging and materials capacity years ahead.',
+/* Weekly brief data. Every item is sourced. The weekly refresh edits only this WEEK object. */
+const WEEK={from:'Dec 17',to:'Dec 28, 2026',
+ /* awards list: anything since awSince shows; since wkStart counts as "this week" */
+ wkStart:'2026-12-21',awSince:'2026-12-01',awSinceTxt:'Dec 1',
+ lede:'Chip stocks lost 4.4% in the short Christmas week after a 4.6% drop on Dec 22, the day after <b>Congress finished passing tighter chip export controls</b>. In power chips, <b>suppliers and buyers moved to secure 200 mm silicon carbide</b>: Infineon signed a multi-year deal with Resonac, and Micron and Wolfspeed agreed a $600M collaboration. Memory and substrate buyers kept booking capacity years ahead.',
  kpi:[
-  {v:'+9.3%',l:'Philadelphia Semiconductor Index, week of Nov 23–27',s:'Longbridge / Zhitong',u:'https://longbridge.com/en/news/307174785',c:'#3ddc97'},
-  {v:'+4.7%',l:'Same index on Dec 1, its best December start since 1998',s:'Longbridge',u:'https://longbridge.com/en/news/307459700',c:'#3ddc97'},
-  {v:'50–60%',l:'Share of DRAM demand that supply can meet, per KB Securities',s:'Seoul Economic Daily',u:'https://en.sedaily.com/business/2026/12/02/memory-inventories-fall-below-10-days-samsung-hbm-prices',c:'#ff6b7d'},
-  {v:'<10 days',l:'Memory chip inventories, a record low',s:'Seoul Economic Daily',u:'https://en.sedaily.com/business/2026/12/02/memory-inventories-fall-below-10-days-samsung-hbm-prices',c:'#ffb347'}],
+  {v:'−4.4%',l:'Philadelphia Semiconductor Index, Christmas week to Dec 24',s:'Coinpaper',u:'https://coinpaper.com/41229/stock-market-today-s-and-p-500-gains-1-8-this-week-as-chip-stocks-lose-4-4',c:'#ff6b7d'},
+  {v:'$600M',l:'Micron and Wolfspeed collaboration, including a $200M equity stake',s:'Semiconductor Today',u:'https://semiconductor-today.com/news_items/2026/dec/wolfspeed-micron-171226.shtml',c:'#3ddc97'},
+  {v:'97%',l:'TSMC capacity utilization, as reported by DigiTimes',s:'Wccftech',u:'https://wccftech.com/tsmc-2nm-3nm-5nm-nodes-hit-97-percent-utilization-ai-demand/',c:'#ffb347'},
+  {v:'2035',l:'Year through which Ibiden says its chip substrates are nearly fully booked',s:'TrendForce',u:'https://www.trendforce.com/news/2026/12/23/news-ibidens-substrate-capacity-reportedly-nearly-sold-out-through-2035-leaving-no-room-for-chinese-customers/',c:'#ffb347'}],
  posts:[{n:"Mechanical Engineering",v:45.9},{n:"Industrial Engineering",v:43.1},{n:"Electrical Engineering",v:36.7},{n:"Software Development",v:23.3},{n:"Scientific Research & Development",v:22.9},{n:"Production & Manufacturing",v:17.2},{n:"All US jobs",v:4.5}],
+ hireH:'Hiring snapshot · counts from Dec 1',
  hire:[
   {v:'24,260',unit:'jobs',l:'Open postings at the 42 most-tracked chip companies',d:'−3.9% since Oct 26',s:'Apollo.io, Dec 1',c:'#7fb2ff'},
   {v:'+88%',co:'asml',l:'openings since Oct 26 (351 → 660), the fastest-growing',d:'MKS +81%, Marvell +23%',s:'Apollo.io, Dec 1',c:'#3ddc97'},
   {v:'−52%',co:'nxp',l:'openings since Oct 26 (723 → 347), the biggest pullback',d:'STMicro −39%, Zeiss −20%',s:'Apollo.io, Dec 1',c:'#ff6b7d'},
   {v:'190,183',l:'US chipmaking jobs, −3.5% from a year earlier',d:'Oregon −15%, Texas −15%, Boise +8%',s:'BLS QCEW, Mar 2026',u:'https://www.bls.gov/cew/',c:'#ffb347'}],
- /* closing prices, FMP end-of-day (Nov 26 market holiday) */
- px:{dates:['Nov 20','Nov 23','Nov 24','Nov 25','Nov 27','Nov 30','Dec 1'],
-  s:[{k:'nvidia',n:'Nvidia',c:'#76d672',p:[125.53,165.05,155.38,149.30,150.49,152.55,156.67]},
-     {k:'intel',n:'Intel',c:'#7fb2ff',p:[51.28,59.66,54.80,54.47,57.40,59.20,62.54]},
-     {k:'tsmc',n:'TSMC (ADR)',c:'#e86bff',p:[319.15,363.60,349.20,342.34,353.34,365.37,378.32]},
-     {k:'amd',n:'AMD',c:'#ffb347',p:[424.39,453.46,413.27,406.03,424.54,427.78,463.70]}],
-  note:{i:1,t:'Huang reinstated'}},
- dec1:[{k:'amd',n:'AMD',v:8.4},{k:'micron',n:'Micron',v:5.96},{k:'broadcom',n:'Broadcom',v:5.41},{n:'Semiconductor index',v:4.71},{k:'tsmc',n:'TSMC (ADR)',v:3.5},{k:'nvidia',n:'Nvidia',v:2.7}],
- asia:[{k:'skhynix',n:'SK hynix',v:11.44},{k:'samsung',n:'Samsung',v:7.04},{k:'tsmc',n:'TSMC (Taiwan)',v:4.59}],
+ /* closing prices, FMP end-of-day (Dec 24 short session, Dec 25 market holiday) */
+ px:{dates:['Dec 18','Dec 21','Dec 22','Dec 23','Dec 24'],base:'Dec 18',thru:'Dec 24',src:'Closing prices: Financial Modeling Prep end-of-day data. No trading Dec 25 (US holiday).',
+  s:[{k:'nvidia',n:'Nvidia',c:'#76d672',p:[141.22,141.44,134.93,140.81,141.83]},
+     {k:'intel',n:'Intel',c:'#7fb2ff',p:[58.80,59.20,56.87,58.00,57.07]},
+     {k:'tsmc',n:'TSMC (ADR)',c:'#e86bff',p:[355.06,358.04,347.09,349.85,348.11]},
+     {k:'amd',n:'AMD',c:'#ffb347',p:[512.84,504.94,475.64,487.62,481.10]}],
+  note:{i:2,t:'Export bill sell-off'}},
+ /* the two bar cards beside the chart */
+ moves:[
+  {h:'The week to December 24',sub:'Change from the Dec 18 close',max:9,b:[{k:'nvidia',n:'Nvidia',v:0.4},{k:'tsmc',n:'TSMC (ADR)',v:-2.0},{k:'intel',n:'Intel',v:-2.9},{n:'Semiconductor index',v:-4.4},{k:'amd',n:'AMD',v:-6.2}]},
+  {h:'December 22 sell-off',sub:'One-day change in US trading',max:15,b:[{k:'cadence',n:'Cadence',v:-13.86},{k:'coherent',n:'Coherent',v:-12.62},{k:'synopsys',n:'Synopsys',v:-10.68},{k:'amat',n:'Applied Materials',v:-5.6},{n:'Semiconductor index',v:-4.57}]}],
+ movesSrc:[['Kalkine','https://kalkine.ca/news/technology/what-is-driving-the-philadelphia-semiconductor-index-down-46-and-vaneck-semiconductor-etf-nasdaqsmh-lower-today'],['Coinpaper','https://coinpaper.com/41229/stock-market-today-s-and-p-500-gains-1-8-this-week-as-chip-stocks-lose-4-4']],
+ /* silicon carbide and power electronics: same fields as stories */
+ power:[
+  {tg:'SiC wafers',c:'#3ddc97',co:'resonac',t:'Infineon signs Resonac for 200 mm silicon carbide',d:'Resonac will supply 200 mm SiC epitaxial material under a new multi-year deal as Infineon moves production from 150 mm to 200 mm wafers. Infineon says it is widening its supplier base for flexibility and supply security.',dt:'Dec 21',s:'Semiconductor Today',u:'https://www.semiconductor-today.com/news_items/2026/dec/infineon-resonac-211226.shtml'},
+  {tg:'SiC deal',c:'#3ddc97',co:'wolfspeed',t:'Micron and Wolfspeed sign a $600M collaboration',d:'Micron takes a $200M stake and leases cleanroom space at Wolfspeed\'s Mohawk Valley fab from 2028. The two will develop 300 mm silicon carbide to carry heat out of AI chip packages, and plan to work together on US-made GaN power chips.',dt:'Dec 17',s:'Semiconductor Today',u:'https://semiconductor-today.com/news_items/2026/dec/wolfspeed-micron-171226.shtml'},
+  {tg:'SiC plant',c:'#3ddc97',co:'infineon',t:'Infineon backs a 200 mm silicon carbide wafer plant in India',d:'India\'s CUMI plans to spend about $141M over five years on an SiC substrate plant. Infineon brings its crystal growth and Cold Split know-how and signed on as a long-term buyer. CUMI has applied for Indian government support.',dt:'Dec 22',s:'TrendForce',u:'https://www.trendforce.com/news/2026/12/22/news-cumi-and-infineon-partner-to-manufacture-sic-substrate-wafers-for-compound-semiconductors-in-india/'},
+  {tg:'GaN',c:'#7fb2ff',co:'epc',t:'EPC starts mass production of a 100 V GaN chip for AI power',d:'The EPC2375 carries 134 A with a typical on-resistance of 0.8 mΩ. EPC aims it at AI data center power modules, industrial supplies and motor drives for robots.',dt:'Dec 21',s:'Power Semiconductors Weekly',u:'https://www.powersemiconductorsweekly.com/2026/12/21/epc-starts-mass-production-of-100-v-epc2375-gan-fet-for-ai-data-center-power-modules-and-motor-drives/'},
+  {tg:'GaN',c:'#7fb2ff',co:'infineon',t:'Infineon launches its fifth-generation 100 V GaN transistors',d:'Infineon says the new CoolGaN parts cut specific on-resistance by 40% from the previous generation. It plans to move production to 300 mm wafers by the end of 2027.',dt:'Dec 17',s:'Power Semiconductors Weekly',u:'https://www.powersemiconductorsweekly.com/2026/12/17/infineon-launches-100v-coolgan-g5-transistors-with-40-lower-specific-on-resistance-and-plans-for-300mm-manufacturing/'},
+  {tg:'GaN wafers',c:'#7fb2ff',t:'Mitsubishi Chemical and Japan Steel Works grow 6-inch GaN substrates',d:'The companies report 1/100 to 1/1000 of the crystal defects of conventional GaN substrates, and are preparing for 6-inch mass production.',dt:'Dec 18',s:'Semiconductor Today',u:'https://www.semiconductor-today.com/news_items/2026/dec/mitsubishichemical-japansteel-181226.shtml'}],
  stories:[
-  {tg:'Leadership',c:'#76d672',co:'nvidia',t:'Nvidia\'s board reinstates Jensen Huang as CEO',d:'The board voted unanimously to bring him back as president, CEO and director. Nvidia rose about 31% that day and the chip index jumped 14%.',dt:'Nov 23',s:'NVIDIA',u:'https://nvidianews.nvidia.com/news/nvidia-board-reinstates-jensen-huang-as-president-ceo-and-board-director'},
-  {tg:'Memory',c:'#ff6b7d',co:'samsung',t:'DRAM shortage seen worsening in 2027',d:'KB Securities expects DRAM demand to grow 26% next year against at most 20% supply growth, with 32% of DRAM wafers going to HBM. Samsung\'s average HBM price is projected to rise 150%.',dt:'Dec 1–2',s:'Seoul Economic Daily',u:'https://en.sedaily.com/business/2026/12/02/memory-inventories-fall-below-10-days-samsung-hbm-prices'},
-  {tg:'Packaging',c:'#e86bff',co:'ase',t:'ASPEED locks in advanced packaging capacity at ASE',d:'The largest maker of server management chips signed a long-term supply agreement with ASE, and Sigurd will build a dedicated test line for it. ASE has raised its 2026 capital spending to US$11.5 billion.',dt:'Dec 1',s:'Taipei Times',u:'https://www.taipeitimes.com/News/biz/archives/2026/12/02/2003868710'},
-  {tg:'Materials',c:'#7fb2ff',co:'sksiltron',t:'OCI signs $608M polysilicon deal with SK siltron',d:'Six years of semiconductor-grade polysilicon, delivered 2029–2034, extending a partnership that began in 2012.',dt:'Dec 2',s:'Korea Times',u:'https://www.koreatimes.co.kr/business/companies/20261202/oci-signs-608-mil-polysilicon-supply-deal-with-sk-siltron'},
-  {tg:'Coming up',c:'#ffd166',co:'tsmc',t:'TSMC Arizona expansion ceremony on Dec 4',d:'A White House official said the president plans to attend the ceremony for the expansion of TSMC\'s Phoenix plant.',dt:'Dec 4',s:'Taipei Times',u:'https://www.taipeitimes.com/News/biz/archives/2026/12/02/2003868710'}],
- extraAwards:[{d:'2026-11-25',t:'Diraq (not on the map): up to $38M CHIPS award for silicon quantum processors',u:'https://www.intelligentcio.com/north-america/2026/11/25/us-government-grants-us38-million-chips-act-award-to-advance-silicon-quantum-computing/',s:'Intelligent CIO'}],
- /* fresh postings found on Indeed, Dec 2 2026 */
+  {tg:'Policy',c:'#ff6b7d',co:'nvidia',t:'Congress passes tighter chip export controls',d:'The Senate approved the bill unanimously and the House passed it 331–0. It bars export licenses to China for chips such as Nvidia\'s Blackwell and requires 15 days\' notice to Congress for others such as the H200. President Trump said on Dec 27 that he will not sign it but will let it become law.',dt:'Dec 20–27',s:'ABC News',u:'https://abcnews.com/Politics/trump-sign-chip-export-control-bill-become-law/story?id=139199507'},
+  {tg:'Memory',c:'#e86bff',co:'samsung',t:'Memory supply contracts stretch from five years to seven',d:'Samsung and SK hynix have extended long-term agreements with large tech customers to as long as seven years, and Micron is doing the same. SK hynix has more than half of its 2027–2028 capacity under contract.',dt:'Dec 23',s:'Seoul Economic Daily',u:'https://en.sedaily.com/business/2026/12/23/samsung-sk-hynix-extend-memory-supply-contracts-to-seven'},
+  {tg:'Memory',c:'#e86bff',co:'skhynix',t:'SK hynix starts early mass production of HBM4E',d:'The first product stacks eight DRAM dies for 32 GB. SK hynix says it runs above 16 Gbps per pin and is more than 20% more power-efficient than HBM4.',dt:'Dec 27',s:'SK hynix',u:'https://news.skhynix.com/en/mass-production-hbm4e/'},
+  {tg:'Substrates',c:'#7fb2ff',co:'ibiden',t:'Ibiden nearly sold out through 2035',d:'Its president says existing and planned capacity is nearly fully booked by customers including Nvidia, Intel, AMD and Cisco. Ibiden expects to double capacity by 2030 while demand grows to 3.5 times today\'s level.',dt:'Dec 23',s:'TrendForce, citing Bloomberg',u:'https://www.trendforce.com/news/2026/12/23/news-ibidens-substrate-capacity-reportedly-nearly-sold-out-through-2035-leaving-no-room-for-chinese-customers/'},
+  {tg:'Foundry',c:'#ffb347',co:'tsmc',t:'TSMC reported at 97% utilization, with price rises ahead',d:'DigiTimes reports demand for 2, 3 and 5 nm wafers is above supply. Advanced-node prices are reported to rise 5–10% in 2027.',dt:'Dec 24',s:'Wccftech, citing DigiTimes',u:'https://wccftech.com/tsmc-2nm-3nm-5nm-nodes-hit-97-percent-utilization-ai-demand/'},
+  {tg:'Coming up',c:'#ffd166',t:'Export control law due to take effect on Jan 1',d:'PBS News reports that the bill becomes law on January 1, 2027 without the president\'s signature. China has warned of retaliation.',dt:'Jan 1',s:'PBS News',u:'https://www.pbs.org/newshour/politics/trump-says-he-wont-sign-ai-chips-export-control-bill-but-it-can-become-law-without-him'}],
+ /* awards to companies that are not on the map: {d:'YYYY-MM-DD',t,u,s} */
+ extraAwards:[],
+ /* fresh postings found on Indeed, searched on jobsAsof */
+ jobsFrom:'Dec 17',jobsTo:'Dec 28',jobsAsof:'Dec 28, 2026',
  jobs:[
-  {co:'nvidia',t:'Senior Hardware System Engineer',l:'Santa Clara, CA',d:'Dec 2',p:'$173K–$416K',u:'https://to.indeed.com/aa6vdjwq2jxt'},
-  {co:'intel',t:'Senior Computational Lithography Engineer (SMO)',l:'Hillsboro, OR',d:'Dec 2',p:'$150K–$285K',u:'https://to.indeed.com/aadj6kvp6dgj'},
-  {co:'nvidia',t:'Product Development Engineer',l:'Santa Clara, CA',d:'Dec 2',p:'$173K–$325K',u:'https://to.indeed.com/aahj8s4mxl9h'},
-  {co:'amat',t:'Process Engineer',l:'Santa Clara, CA',d:'Dec 1',p:'$163K–$224K',u:'https://to.indeed.com/aatqk2ntx9pm'},
-  {co:'samsung',t:'Process Integration Engineer',l:'Austin, TX',d:'Dec 1',p:'$95K–$120K',u:'https://to.indeed.com/aat6sl79lg6y'},
-  {co:'intel',t:'Supplier Quality & Reliability Engineering Manager',l:'Hillsboro, OR',d:'Dec 1',p:'$180K–$254K',u:'https://to.indeed.com/aaclm4zhpjm7'},
-  {co:'rtx',t:'Semiconductor Engineer',l:'Goleta, CA',d:'Dec 1',p:'$118K–$225K',u:'https://to.indeed.com/aawn7fn4nwp9'},
-  {co:'coherent',t:'Dry Etch Engineer',l:'Fremont, CA',d:'Dec 1',p:'$65K–$113K',u:'https://to.indeed.com/aa78vnnk6v6d'},
-  {co:'intel',t:'Intel Foundry Process TD Engineer',l:'Hillsboro, OR',d:'Nov 30',p:'$115K–$220K',u:'https://to.indeed.com/aat2qc6v74wn'},
-  {co:'micron',t:'Product Applications Engineer (new grad)',l:'Boise, ID',d:'Nov 29',p:'$101K–$215K',u:'https://to.indeed.com/aazr72ndt98z'},
-  {co:'micron',t:'Sr Engineer, Advanced DRAM Process Integration',l:'Boise, ID',d:'Nov 24',p:'$76K–$127K',u:'https://to.indeed.com/aaxvcwsr46wg'}]};
+  {co:'wolfspeed',t:'Director, Custom Silicon Product Line',l:'Durham, NC',d:'Dec 28',p:'Pay not listed',u:'https://to.indeed.com/aaxtpvnqwqxs'},
+  {co:'wolfspeed',t:'Manufacturing Equipment Technician, Wets/Clean/Ash',l:'Marcy, NY',d:'Dec 28',p:'$22–$31 an hour',u:'https://to.indeed.com/aafj4z692f2x'},
+  {co:'amat',t:'Process Engineer V',l:'Santa Clara, CA',d:'Dec 21',p:'$163K–$224K',u:'https://to.indeed.com/aamvx62z6qhp'},
+  {co:'gf',t:'Quantum Device Modeling Engineer',l:'Austin, TX',d:'Dec 21',p:'$143K–$247K',u:'https://to.indeed.com/aaxyzfrbw2yd'},
+  {co:'micron',t:'Senior Photolithography Process Engineer',l:'Boise, ID',d:'Dec 20',p:'$82K–$107K',u:'https://to.indeed.com/aagyvy2x2lvj'},
+  {co:'intel',t:'Process Integration Defect Development Engineer',l:'Albuquerque, NM',d:'Dec 18',p:'$134K–$255K',u:'https://to.indeed.com/aakkns6r8t84'},
+  {co:'infineon',t:'Space & Defense Regional Key Account Manager',l:'El Segundo, CA',d:'Dec 17',p:'$179K–$246K',u:'https://to.indeed.com/aaxx7mk2hhyy'},
+  {co:'onsemi',t:'Device Characterization & Yield Engineer',l:'Hopewell Junction, NY',d:'Dec 17',p:'$114K–$194K',u:'https://to.indeed.com/aavlchpjrrt4'},
+  {co:'ti',t:'Applications Engineer, Space Power',l:'Dallas, TX',d:'Dec 17',p:'$90K–$127K',u:'https://to.indeed.com/aadzqkgjzhrj'},
+  {co:'ti',t:'Quality Engineer, Linear Power',l:'Dallas, TX',d:'Dec 17',p:'$105K–$143K',u:'https://to.indeed.com/aatmp4ldyvc8'},
+  {co:'gf',t:'RF Technology Development Device Engineer (new grad)',l:'Essex Junction, VT',d:'Dec 17',p:'$85K–$146K',u:'https://to.indeed.com/aa7lwyqr24vl'}]};
 
 (function(){
 const wk=document.getElementById('wk'),wkin=document.getElementById('wkin');
@@ -6480,38 +6500,39 @@ function lineChart(){const D=WEEK.px,W=640,H=250,L=36,R=78,T=14,B=28,n=D.dates.l
  ser.forEach(s=>{const d=s.ix.map((v,i)=>`${i?'L':'M'}${x(i).toFixed(1)},${y(v).toFixed(1)}`).join('');
   g+=`<path d="${d}" fill="none" stroke="${s.c}" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1" class="wkdraw"><title>${esc(s.n)}</title></path><circle cx="${x(n-1)}" cy="${y(s.ix[n-1])}" r="3.5" fill="${s.c}"/>`;});
  ends.forEach(e=>{g+=`<text x="${W-R+8}" y="${e.ly+3.5}" fill="${e.s.c}" font-size="11" font-weight="600" font-family="IBM Plex Mono,monospace">${pct(e.v-100)}</text>`;});
- return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Share prices of Nvidia, Intel, TSMC and AMD indexed to 100 on Nov 20">${g}</svg>`;}
+ return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Share prices of Nvidia, Intel, TSMC and AMD indexed to 100 on ${WEEK.px.base}">${g}</svg>`;}
 function bars(arr,max){const mx=max||Math.max(...arr.map(a=>Math.abs(a.v)));return `<div class="wkbars">${arr.map(a=>{const c=a.v>=0?'#3ddc97':'#ff6b7d';
  return `<div class="wkbr" style="--c:${a.k?c:'#7fb2ff'}"><span class="nm">${a.k?coBtn(a.k,a.n):esc(a.n)}</span><span class="tr"><i data-w="${Math.max(3,Math.abs(a.v)/mx*100)}"></i></span><span class="v">${pct(a.v)}</span></div>`;}).join('')}</div>`;}
-function awardsTL(){const it=[];for(const k in AWARDS){if(!ORG[k])continue;AWARDS[k].forEach(a=>{if(a.d>='2026-11-01')it.push({k,...a});});}
+function awardsTL(){const it=[];for(const k in AWARDS){if(!ORG[k])continue;AWARDS[k].forEach(a=>{if(a.d>=WEEK.awSince)it.push({k,...a});});}
  WEEK.extraAwards.forEach(a=>it.push({...a,ext:1}));it.sort((a,b)=>b.d.localeCompare(a.d));
- const wkStart='2026-11-23';const f=d=>new Date(d+'T12:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric'});
+ const wkStart=WEEK.wkStart;const f=d=>new Date(d+'T12:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric'});
  const nw=it.filter(a=>a.d>=wkStart).length;
  return {nw,html:`<div class="wktl">${it.map(a=>`<div class="wkt${a.d<wkStart?' old':''}" style="--c:${a.ext?'#8f9bb8':'#ffd166'}"><span class="d">${f(a.d)}${a.d<wkStart?' · earlier this month':' · this week'}</span><b>${a.ext?'':coBtn(a.k)+' · '}${a.ty==='funding'?'Funding':a.ext?'Funding':'Contract'}</b><span>${esc(a.t)} · <a href="${esc(a.u)}" target="_blank" rel="noopener">${esc(a.s)} ↗</a></span></div>`).join('')}</div>`};}
 function topHirers(){const jk=Object.keys(JOBS).filter(k=>ORG[k]).sort((a,b)=>JOBS[b]-JOBS[a]).slice(0,10);const mx=JOBS[jk[0]];
  return `<div class="wkbars">${jk.map(k=>`<div class="wkbr" style="--c:#ffb347"><span class="nm">${coBtn(k)}</span><span class="tr"><i data-w="${JOBS[k]/mx*100}"></i></span><span class="v">${JOBS[k].toLocaleString()}</span></div>`).join('')}</div>`;}
+const story=s=>`<div class="wks" style="--c:${s.c}"><span class="tg">${esc(s.tg)}</span><div><b>${esc(s.t)}</b><p>${esc(s.d)}</p><div class="m">${esc(s.dt)} · <a href="${esc(s.u)}" target="_blank" rel="noopener">${esc(s.s)} ↗</a>${s.co&&ORG[s.co]?` · <button data-wkco="${s.co}">${esc(nm(s.co))} on the globe ›</button>`:''}</div></div></div>`;
 function build(){const A=awardsTL();const J=WEEK.jobs.filter(j=>ORG[j.co]);
  wkin.innerHTML=`<div class="wkbar"><div><div class="wkey">Market pulse · weekly brief</div><h2 class="wkh" id="wkh">This week in silicon…</h2><div class="wkdate">${WEEK.from} – ${WEEK.to}</div></div>
   <button class="wkx" id="wkclose" aria-label="Close the weekly brief and return to the globe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg>Back to globe</button></div>
  <p class="wklede">${WEEK.lede}</p>
  <div class="wkgrid">
   <div class="wkc wkkpi">${WEEK.kpi.map(k=>`<div class="wkk" style="--c:${k.c}"><b>${k.v}</b><span>${esc(k.l)}</span><small><a href="${k.u}" target="_blank" rel="noopener">${esc(k.s)} ↗</a></small></div>`).join('')}</div>
-  <div class="wkhl">Hiring snapshot</div>
+  <div class="wkhl">${esc(WEEK.hireH)}</div>
   <div class="wkc wkkpi">${WEEK.hire.map(k=>`<div class="wkk" style="--c:${k.c}"><b>${k.v}${k.unit?`<i class="wku"> ${esc(k.unit)}</i>`:''}</b><span>${k.co&&ORG[k.co]?coBtn(k.co)+' · ':''}${esc(k.l)}</span><em>${esc(k.d)}</em><small>${k.u?`<a href="${k.u}" target="_blank" rel="noopener">${esc(k.s)} ↗</a>`:esc(k.s)}</small></div>`).join('')}</div>
   <div class="wkc w12"><h3>US job postings vs a year ago</h3><p class="sub">Change in Indeed job postings, 7 days to Nov 13, 2026 vs the same week of 2025. All industries, by job family.</p><div class="wkwide">${bars(WEEK.posts.map(p=>({...p,k:''})),50)}</div>
    <p class="src">Source: <a href="https://github.com/hiring-lab/job_postings_tracker" target="_blank" rel="noopener">Indeed Hiring Lab job postings index ↗</a> (CC BY 4.0). An index of posting volume, not a count of jobs.</p></div>
   <div class="wkc w12"><h3>Hiring vs unemployment, last 20 quarters</h3><p class="sub">Engineering job postings fell through 2024 while unemployment crept up, then rebounded sharply in 2026 as unemployment eased.</p>${HVU_LEG}${hvuSvg(1100,300,0)}<p class="src" style="white-space:normal;overflow-wrap:anywhere">${HVU_SRC}</p></div>
-  <div class="wkc w8 wkline"><h3>Big stock moves</h3><p class="sub">Share prices indexed to 100 at the Nov 20 close, through Dec 1</p>
+  <div class="wkc w8 wkline"><h3>Big stock moves</h3><p class="sub">Share prices indexed to 100 at the ${WEEK.px.base} close, through ${WEEK.px.thru}</p>
    <div class="wkleg">${WEEK.px.s.map(s=>`<span style="--c:${s.c}"><i></i>${esc(s.n)}</span>`).join('')}</div>${lineChart()}
-   <p class="src">Closing prices: Financial Modeling Prep end-of-day data. No trading Nov 26 (US holiday).</p></div>
-  <div class="wkc w4"><h3>December 1 rally</h3><p class="sub">One-day change in US trading</p>${bars(WEEK.dec1,9)}
-   <h3 style="margin-top:16px">Asia, November 30</h3><p class="sub">One-day change in Seoul and Taipei</p>${bars(WEEK.asia,12)}
-   <p class="src"><a href="https://www.heygotrade.com/en/news/nvidia-nvda-stock-news-december-2-2026/" target="_blank" rel="noopener">Gotrade ↗</a> · <a href="https://longbridge.com/en/news/307459700" target="_blank" rel="noopener">Longbridge ↗</a> · <a href="https://longbridge.com/en/news/307174785" target="_blank" rel="noopener">Longbridge (Asia) ↗</a></p></div>
-  <div class="wkc w8"><h3>The stories that mattered</h3><p class="sub">Tap a company to fly to it on the globe</p><div class="wkstories">${WEEK.stories.map(s=>`<div class="wks" style="--c:${s.c}"><span class="tg">${esc(s.tg)}</span><div><b>${esc(s.t)}</b><p>${esc(s.d)}</p><div class="m">${esc(s.dt)} · <a href="${esc(s.u)}" target="_blank" rel="noopener">${esc(s.s)} ↗</a>${s.co&&ORG[s.co]?` · <button data-wkco="${s.co}">${esc(nm(s.co))} on the globe ›</button>`:''}</div></div></div>`).join('')}</div></div>
-  <div class="wkc w4"><h3>New awards</h3><p class="sub">${A.nw} this week · contracts and public funding since Nov 1</p>${A.html}</div>
-  <div class="wkc w8"><h3>New open jobs</h3><p class="sub">${J.length} fresh postings from companies on the map, Nov 24 – Dec 2</p><div class="wkjobs">${J.map(j=>`<div class="wkj"><a href="${esc(j.u)}" target="_blank" rel="noopener">${esc(j.t)} ↗</a><span class="pay">${esc(j.p)}<small>${esc(j.d)}</small></span><span class="co">${coBtn(j.co)} · ${esc(j.l)}</span></div>`).join('')}</div>
-   <p class="src">Postings: Indeed, searched Dec 2, 2026. Pay ranges as listed.</p></div>
-  <div class="wkc w4"><h3>Who is hiring most</h3><p class="sub">Open postings right now · Apollo, ${JOBS_ASOF}</p>${topHirers()}</div>
+   <p class="src">${esc(WEEK.px.src)}</p></div>
+  <div class="wkc w4">${WEEK.moves.map((m,i)=>`<h3${i?' style="margin-top:16px"':''}>${esc(m.h)}</h3><p class="sub">${esc(m.sub)}</p>${bars(m.b,m.max)}`).join('')}
+   <p class="src">${WEEK.movesSrc.map(s=>`<a href="${esc(s[1])}" target="_blank" rel="noopener">${esc(s[0])} ↗</a>`).join(' · ')}</p></div>
+  <div class="wkc w12"><h3>Silicon carbide and power electronics</h3><p class="sub">Power chip news, ${WEEK.from} – ${WEEK.to}. Tap a company to fly to it on the globe</p><div class="wkstories wkpow">${WEEK.power.map(story).join('')}</div></div>
+  <div class="wkc w8"><h3>The stories that mattered</h3><p class="sub">Tap a company to fly to it on the globe</p><div class="wkstories">${WEEK.stories.map(story).join('')}</div></div>
+  <div class="wkc w4"><h3>New awards</h3><p class="sub">${A.nw} this week · contracts and public funding since ${WEEK.awSinceTxt}</p>${A.html}</div>
+  <div class="wkc w8"><h3>New open jobs</h3><p class="sub">${J.length} fresh postings from companies on the map, ${WEEK.jobsFrom} – ${WEEK.jobsTo}</p><div class="wkjobs">${J.map(j=>`<div class="wkj"><a href="${esc(j.u)}" target="_blank" rel="noopener">${esc(j.t)} ↗</a><span class="pay">${esc(j.p)}<small>${esc(j.d)}</small></span><span class="co">${coBtn(j.co)} · ${esc(j.l)}</span></div>`).join('')}</div>
+   <p class="src">Postings: Indeed, searched ${WEEK.jobsAsof}. Pay ranges as listed.</p></div>
+  <div class="wkc w4"><h3>Who is hiring most</h3><p class="sub">Open postings counted ${JOBS_ASOF} · Apollo</p>${topHirers()}</div>
  </div>
  <p class="wknote">A weekly snapshot, not a live feed. Stock moves are reported price changes and are not investment advice. Awards are the same sourced list shown in Market pulse. Fresh postings are a sample of what was found, not a full count.</p>`;}
 let open=false,lastFocus=null;
