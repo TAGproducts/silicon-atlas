@@ -273,9 +273,7 @@ details.how{margin-top:18px;border-top:1px solid var(--line);padding-top:10px}de
 .stg:focus-visible{outline:1px solid var(--c)}
 .stg.lit{background:linear-gradient(90deg,transparent 14px,color-mix(in srgb,var(--c) 20%,transparent) 44px,transparent)}
 .stg.lit .nd{background:var(--c);color:#060a16;box-shadow:0 0 0 4px #0a0f20,0 0 22px var(--c)}.stg.lit b{color:#fff}.stg.lit em{border-color:var(--c);color:var(--c)}
-.stg{transition:background .5s}body.walk .stg:not(.lit){opacity:.62}.stg{transition:background .5s,opacity .5s}
-#walkcap{display:none}
-@media (max-width:760px){#walkcap{position:fixed;left:14px;bottom:98px;max-width:calc(100vw - 150px);z-index:4;display:flex;align-items:center;gap:9px;opacity:0;transition:opacity .4s;pointer-events:none;font:600 14px/1.2 var(--display);color:#fff}#walkcap.on{opacity:1}#walkcap i{flex:none;width:27px;height:27px;border-radius:50%;display:grid;place-items:center;background:var(--c);color:#060a16;font:500 10px/1 var(--mono)}}
+body.walk .stg:not(.lit){opacity:.62}.stg{transition:background .5s,opacity .5s}
 .stgx{margin:4px 0 12px 43px;padding:12px 14px 14px;border:1px solid color-mix(in srgb,var(--c) 35%,transparent);border-radius:12px;background:linear-gradient(180deg,color-mix(in srgb,var(--c) 7%,transparent),rgba(8,12,24,.4));animation:fin .35s ease both}
 .stgx p{font-size:13px;margin-bottom:4px}
 .stgl{font:500 10px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--ink3);margin:14px 0 6px}
@@ -5660,17 +5658,15 @@ function tlArcs(){const live=arcs.filter(a=>a.l&&a.group==='web'&&!a.dying);if(!
 const WALK={on:false,i:-1,left:0,last:0,tm:0,HOLD:4000,WHOLE:8000,S:STG.filter(s=>!s.g)};
 function walkStart(){WALK.on=true;WALK.i=-1;WALK.left=900;WALK.last=performance.now();document.body.classList.add('walk');}
 function walkLight(k){const s=WALK.S[k];pc.querySelectorAll('.stg.lit').forEach(b=>b.classList.remove('lit'));
- const cap=document.getElementById('walkcap');cap.classList.toggle('on',!!s);if(s){cap.style.setProperty('--c',s.c);cap.innerHTML=`<i>${String(k+1).padStart(2,'0')}</i><b>${esc(s.n)}</b>`;}
  const row=s&&pc.querySelector(`[data-stage="${s.id}"]`);if(!row){pc.scrollTo({top:0,behavior:'smooth'});return;}row.classList.add('lit');
- const r=row.getBoundingClientRect(),p=pc.getBoundingClientRect();if(k===0)pc.scrollTo({top:0,behavior:'smooth'});else if(r.bottom>p.bottom-70||r.top<p.top+20)pc.scrollTo({top:pc.scrollTop+r.top-p.top-p.height*.35,behavior:'smooth'});}
+ const r=row.getBoundingClientRect(),p=pc.getBoundingClientRect();if(isMobile())pc.scrollTo({top:pc.scrollTop+r.top-p.top-4,behavior:'smooth'});else if(k===0)pc.scrollTo({top:0,behavior:'smooth'});else if(r.bottom>p.bottom-70||r.top<p.top+20)pc.scrollTo({top:pc.scrollTop+r.top-p.top-p.height*.35,behavior:'smooth'});}
 function walkTick(now){if(!WALK.on)return;WALK.left-=Math.min(500,Math.max(0,now-WALK.last));WALK.last=now;if(WALK.left>0||dragging)return;
  WALK.i=WALK.i>=WALK.S.length?0:WALK.i+1;walkLight(WALK.i);
  if(WALK.i<WALK.S.length){clearFX('web');drawStage(WALK.S[WALK.i].id);WALK.left=WALK.HOLD;}else{clearFX('stage');if(webOn)drawWeb();WALK.left=WALK.WHOLE;}}
 /* quiet: something else is about to draw, so don't bring the whole web back here */
-function walkStop(quiet){if(quiet)clearTimeout(WALK.tm);if(!WALK.on)return;const whole=WALK.i>=WALK.S.length;WALK.on=false;document.body.classList.remove('walk');document.getElementById('walkcap').classList.remove('on');
+function walkStop(quiet){if(quiet)clearTimeout(WALK.tm);if(!WALK.on)return;const whole=WALK.i>=WALK.S.length;WALK.on=false;document.body.classList.remove('walk');
  pc.querySelectorAll('.stg.lit').forEach(b=>b.classList.remove('lit'));clearFX('stage');
  if(!quiet&&!whole)WALK.tm=setTimeout(()=>{if(st.level==='earth'&&lens==='chain'&&webOn&&!stageSel)drawWeb();},260);}
-document.body.insertAdjacentHTML('beforeend','<div id="walkcap" aria-hidden="true"></div>');
 ['pointerdown','touchstart','wheel','keydown','click'].forEach(t=>document.addEventListener(t,()=>walkStop(),{capture:true,passive:true}));
 
 /* ---------- lens state ---------- */
