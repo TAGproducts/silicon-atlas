@@ -34,7 +34,8 @@ html body #tour>.tr-top,html body #tour>.tr-h,html body #tour>.tr-p,html body #t
 @keyframes tmflow{to{background-position:-200% 0}}}#tbench{position:fixed;z-index:30;transform:translateX(-50%);display:none;align-items:center;gap:6px;padding:5px 11px 5px 9px;border-radius:999px;border:1px solid rgba(160,185,240,.28);background:rgba(9,13,26,.7);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);color:var(--ink2);font:500 12px/1 var(--body);cursor:pointer;white-space:nowrap;transition:background .35s,border-color .35s,color .35s,box-shadow .35s}#tbench.show{display:inline-flex}#tbench .lk{font-size:11px;opacity:.55;filter:grayscale(1);transition:opacity .35s,filter .35s}#tbench:hover{color:var(--ink);border-color:rgba(160,185,240,.5)}#tbench.locked{background:rgba(120,18,28,.85);border-color:#ff5d6c;color:#ffd7db;box-shadow:0 0 22px rgba(255,93,108,.45);animation:tbshake .45s ease}#tbench.locked .lk{opacity:1;filter:none}@keyframes tbshake{0%,100%{transform:translateX(-50%)}20%{transform:translateX(calc(-50% - 5px))}40%{transform:translateX(calc(-50% + 5px))}60%{transform:translateX(calc(-50% - 3px))}80%{transform:translateX(calc(-50% + 3px))}}.hvbox{border:1px solid var(--line);border-radius:12px;padding:10px 10px 8px;background:rgba(255,255,255,.02)}.hvleg{display:flex;flex-wrap:wrap;gap:4px 12px;margin:0 0 6px;font:500 11px/1.2 var(--body);color:var(--ink2)}.hvleg span{display:inline-flex;align-items:center;gap:5px}.hvleg i{width:12px;height:3px;border-radius:2px;background:var(--c)}.hvleg i.d{background:repeating-linear-gradient(90deg,var(--c) 0 4px,transparent 4px 7px)}.blsln{margin:12px 0 4px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.03)}.blsln>b{display:block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;opacity:.7;margin-bottom:3px}.blsln>span{display:block;font-size:13.5px;line-height:1.45}.blsln em{font-style:normal;font-weight:600}.blsln small{display:block;margin-top:6px;font-size:11px;opacity:.6}.blsln small a{color:inherit}.blsc>div{display:flex;justify-content:space-between;gap:10px;font-size:12.5px;padding:4px 0;border-bottom:1px solid var(--line)}.blsc .coord{font-size:11px;margin-top:6px}.navback{display:inline-flex;align-items:center;gap:4px;margin:0 0 12px;padding:6px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);color:inherit;font:inherit;font-size:12.5px;cursor:pointer;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.navback:hover{background:rgba(255,255,255,.14)}.riskdd>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:8px}.riskdd>summary::-webkit-details-marker{display:none}.riskdd>summary h3{flex:1;margin-bottom:0}.riskdd .chev{font-size:15px;opacity:.95;padding:0 4px;transition:transform .2s;transform:rotate(-90deg)}.riskdd[open] .chev{transform:none}.riskdd[open]>summary{margin-bottom:8px}.riskdd>summary{margin-top:22px}.riskdd>summary h3{margin:0}.riskdd .ddbtn{flex:none;font-size:12.5px;padding:5px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.07);color:inherit;white-space:nowrap}.riskdd>summary:hover .ddbtn{background:rgba(255,255,255,.15)}.riskdd .dh{display:none}.riskdd[open] .dh{display:inline}.riskdd[open] .ds{display:none}.rcard h4{font:600 13px/1.3 var(--display,inherit);margin:16px 0 4px;letter-spacing:.02em}.rcard{margin-top:6px}.more>summary{list-style:none;cursor:pointer;margin:8px 0}.more>summary::-webkit-details-marker{display:none}.ddbtn2{font-size:12.5px;padding:5px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.07)}.more[open]>summary{display:none}.blwait{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:12.5px;opacity:.75;pointer-events:none}</style>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400&display=swap">
+<link rel="preload" as="script" href="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400&display=swap"></noscript>
 <style>
 /* Layout: full-bleed WebGL globe; a docked instrument panel (right on desktop, bottom sheet on phones) that widens into an exploded-view bench. Single dark look by design. */
 :root{
@@ -270,6 +271,11 @@ details.how{margin-top:18px;border-top:1px solid var(--line);padding-top:10px}de
 .stg.on .nd{background:var(--c);color:#060a16;box-shadow:0 0 0 4px #0a0f20,0 0 18px var(--c)}
 .stg.on em{border-color:var(--c);color:var(--c)}
 .stg:focus-visible{outline:1px solid var(--c)}
+.stg.lit{background:linear-gradient(90deg,transparent 14px,color-mix(in srgb,var(--c) 20%,transparent) 44px,transparent)}
+.stg.lit .nd{background:var(--c);color:#060a16;box-shadow:0 0 0 4px #0a0f20,0 0 22px var(--c)}.stg.lit b{color:#fff}.stg.lit em{border-color:var(--c);color:var(--c)}
+.stg{transition:background .5s}body.walk .stg:not(.lit){opacity:.62}.stg{transition:background .5s,opacity .5s}
+#walkcap{display:none}
+@media (max-width:760px){#walkcap{position:fixed;left:14px;bottom:98px;max-width:calc(100vw - 150px);z-index:4;display:flex;align-items:center;gap:9px;opacity:0;transition:opacity .4s;pointer-events:none;font:600 14px/1.2 var(--display);color:#fff}#walkcap.on{opacity:1}#walkcap i{flex:none;width:27px;height:27px;border-radius:50%;display:grid;place-items:center;background:var(--c);color:#060a16;font:500 10px/1 var(--mono)}}
 .stgx{margin:4px 0 12px 43px;padding:12px 14px 14px;border:1px solid color-mix(in srgb,var(--c) 35%,transparent);border-radius:12px;background:linear-gradient(180deg,color-mix(in srgb,var(--c) 7%,transparent),rgba(8,12,24,.4));animation:fin .35s ease both}
 .stgx p{font-size:13px;margin-bottom:4px}
 .stgl{font:500 10px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--ink3);margin:14px 0 6px}
@@ -1607,7 +1613,7 @@ function stageHtml(){let n=0,h='<div class="chain">';
    if(pr.length)h+=`<div class="stgl">Take one apart</div>`+pr.map(k=>`<button class="cta" style="--c:${COL[P[k].parts[0].seg]}" data-p="${k}"><span><b>${esc(P[k].n)}</b><small>${esc(P[k].kind)} · ${esc(P[k].spec)}</small></span><span>›</span></button>`).join('');
    h+=`<div class="stgl">${co.length} companies · shown on the globe</div><div class="tags">${co.map(k=>`<button class="tag" data-co="${k}" style="--c:${COL[ORG[k][1]]};cursor:pointer"><i></i>${AWARDS[k]?'<span class="awb">★</span> ':''}${esc(ORG[k][0].split(' (')[0])}</button>`).join('')}</div></div>`;}});
  return h+'</div>';}
-function drawStage(){clearFX('stage');const s=STG.find(x=>x.id===stageSel);if(!s||st.level!=='earth')return;const seen={};
+function drawStage(id=stageSel){clearFX('stage');const s=STG.find(x=>x.id===id);if(!s||st.level!=='earth')return;const seen={};
  s.co.filter(k=>ORG[k]).forEach(k=>{const sk=ORG[k][2][0],key=S[sk][0];if(seen[key]){seen[key].push(ORG[k][0].split(' (')[0]);return;}seen[key]=[ORG[k][0].split(' (')[0]];seen[key].sk=sk;});
  Object.values(seen).forEach(a=>addMarker(a.sk,s.c,'stage',a.length>2?`${a.slice(0,2).join(', ')} +${a.length-2}`:a.join(', ')));
  const inS=new Set(s.co.filter(k=>ORG[k]));let i=0;
@@ -5263,23 +5269,55 @@ HUBS.forEach(h=>{const n=ll(h.lat,h.lon).normalize();const grp=new THREE.Group()
  globe.add(grp);pillars[h.id]={grp,cyl,tip,ring,rip,len,n,s:1,op:1,base:col.clone()};});
 
 /* arcs & site markers */
-const arcVS=`varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`;
-const arcFS=`uniform vec3 uC;uniform float uT;uniform float uSp;uniform float uRev;uniform float uOp;uniform float uSt;uniform float uGl;uniform float uBi;varying vec2 vUv;void main(){if(vUv.x>uRev)discard;if(uSt>.5&&fract(vUv.x*16.0-uT*.8)<.38)discard;
- float f=fract(vUv.x*2.5-uT*.55*uSp);float pulse=smoothstep(0.,.3,f)*(1.-smoothstep(.3,.36,f));if(uBi>.5){float g=fract((1.-vUv.x)*2.5-uT*.55*uSp+.5);pulse=max(pulse,smoothstep(0.,.3,g)*(1.-smoothstep(.3,.36,g)));}float head=smoothstep(uRev-.04,uRev,vUv.x)*step(uRev,.999);
- gl_FragColor=vec4(mix(uC,vec3(1.),uGl*.5)*(1.05+pulse*.35),min(1.,(.38+.62*pulse+head+uGl*.35)*uOp));}`;
+/* Every line in a batch is one instance of the same thin ribbon; the graphics card bends it along its curve.
+   Before Dec 2026 each line was its own tube mesh, and preparing ~1,600 of them froze a 2015 iMac for 17 s. */
+const arcVS=`attribute vec2 aT;attribute vec3 iA;attribute vec3 iB;attribute vec3 iC;attribute vec3 iD;attribute vec4 iCol;attribute vec4 iMove;attribute vec4 iForm;
+ uniform float uT;uniform float uNow;uniform float uFade;varying float vU;varying vec4 vCol;varying vec4 vS;varying float vBi;
+ void main(){float u=aT.x,k=clamp((uNow-iMove.z)/iMove.w,0.,1.),rev=1.-pow(1.-k,3.);
+  float bi=step(1.5,iForm.w),gl=iForm.w-2.*bi;vU=u;vCol=vec4(iCol.rgb,iCol.a*uFade);vS=vec4(uT+iMove.x,iMove.y,rev,iForm.z+2.*gl);vBi=bi;
+  if(k<=0.){gl_Position=vec4(2.,2.,2.,1.);return;}
+  float t=u-iForm.y*sin(6.2831853*u)*.15915494,m=1.-t;
+  vec3 p=m*m*m*iA+3.*m*m*t*iB+3.*m*t*t*iC+t*t*t*iD;
+  vec3 d=m*m*(iB-iA)+2.*m*t*(iC-iB)+t*t*(iD-iC);
+  vec4 mv=modelViewMatrix*vec4(p,1.);vec3 q=cross((modelViewMatrix*vec4(d,0.)).xyz,mv.xyz);
+  mv.xyz+=q/max(length(q),1e-6)*aT.y*iForm.x;gl_Position=projectionMatrix*mv;}`;
+const arcFS=`varying float vU;varying vec4 vCol;varying vec4 vS;varying float vBi;void main(){float uT=vS.x,uSp=vS.y,uRev=vS.z,uGl=step(1.5,vS.w),uSt=vS.w-2.*uGl;if(vU>uRev)discard;if(uSt>.5&&fract(vU*16.0-uT*.8)<.38)discard;
+ float f=fract(vU*2.5-uT*.55*uSp);float pulse=smoothstep(0.,.3,f)*(1.-smoothstep(.3,.36,f));if(vBi>.5){float g=fract((1.-vU)*2.5-uT*.55*uSp+.5);pulse=max(pulse,smoothstep(0.,.3,g)*(1.-smoothstep(.3,.36,g)));}float head=smoothstep(uRev-.04,uRev,vU)*step(uRev,.999);
+ gl_FragColor=vec4(mix(vCol.rgb,vec3(1.),uGl*.5)*(1.05+pulse*.35),min(1.,(.38+.62*pulse+head+uGl*.35)*vCol.a));}`;
+let arcBatches=[],arcOpen={},arcClock=0;const ARC_SPREAD={web:2200,stage:1100,stress:2200};
 let arcs=[],markers=[],arcLegOn=false;document.body.insertAdjacentHTML('beforeend','<div id="arcleg" aria-hidden="true"><span><i class="sl"></i>Slow pulse: long wait</span><span><i class="br"></i>Bright line: sole source</span></div>');
 function addArc(a,b,color,opts={}){const A=ll(a[1],a[2],R*1.002),B=ll(b[1],b[2],R*1.002);const d=A.distanceTo(B);if(d<.004)return;
  const h=1+.06+d*.32;const c1=A.clone().lerp(B,.25).normalize().multiplyScalar(h),c2=A.clone().lerp(B,.75).normalize().multiplyScalar(h);
  if(c1.lengthSq()<.01)return;
- const curve=new THREE.CubicBezierCurve3(A,c1,c2,B);const geo=new THREE.TubeGeometry(curve,opts.seg||96,opts.w||.0032,opts.rs||5,false);
- const mat=new THREE.ShaderMaterial({transparent:true,depthWrite:false,blending:THREE.NormalBlending,uniforms:{uC:{value:new THREE.Color(color)},uT:{value:Math.random()*3},uRev:{value:0},uOp:{value:opts.op||1},uSp:{value:opts.sp||1},uSt:{value:opts.st?1:0},uGl:{value:opts.gl?1:0},uBi:{value:opts.bi?1:0}},vertexShader:arcVS,fragmentShader:arcFS});
- const m=new THREE.Mesh(geo,mat);globe.add(m);arcs.push({m,mat,op:opts.op||1,t0:performance.now()+(opts.delay||0),dur:opts.dur||1300,group:opts.group||'a',dying:false});}
+ const g=opts.group||'a',c=new THREE.Color(color);let bt=arcOpen[g];if(!bt){bt=arcOpen[g]={group:g,recs:[],mesh:null,dying:false,base:performance.now()};arcBatches.push(bt);}
+ const r={A,c1,c2,B,c,op:opts.op||1,cur:opts.op||1,sp:opts.sp||1,w:opts.w||.0032,st:opts.st?1:0,gl:opts.gl?1:0,bi:opts.bi?1:0,delay:opts.delay||0,dur:opts.dur||1300,group:g,dying:false,b:bt,i:bt.recs.length};
+ bt.recs.push(r);arcs.push(r);}
+/* where a quarter of the curve's length falls, so pulses travel at an even speed */
+function arcEven(r){const N=16,L=[0];let px=r.A.x,py=r.A.y,pz=r.A.z,sum=0;for(let i=1;i<=N;i++){const t=i/N,m=1-t,a=m*m*m,b=3*m*m*t,c=3*m*t*t,d=t*t*t;const x=a*r.A.x+b*r.c1.x+c*r.c2.x+d*r.B.x,y=a*r.A.y+b*r.c1.y+c*r.c2.y+d*r.B.y,z=a*r.A.z+b*r.c1.z+c*r.c2.z+d*r.B.z;sum+=Math.hypot(x-px,y-py,z-pz);L.push(sum);px=x;py=y;pz=z;}
+ return sum?(L[N/4]/sum-.25)*Math.PI*2:0;}
+function arcBuild(b){const n=b.recs.length,SEGS=64,geo=new THREE.InstancedBufferGeometry(),t=[],ix=[];
+ for(let i=0;i<=SEGS;i++){t.push(i/SEGS,-1,i/SEGS,1);if(i<SEGS){const k=i*2;ix.push(k,k+1,k+2,k+1,k+3,k+2);}}
+ geo.setAttribute('aT',new THREE.Float32BufferAttribute(t,2));geo.setIndex(ix);
+ const at=(name,size,f)=>{const a=new Float32Array(n*size);b.recs.forEach((r,i)=>a.set(f(r),i*size));const q=new THREE.InstancedBufferAttribute(a,size);geo.setAttribute(name,q);return q;};
+ let mx=0;b.recs.forEach(r=>{if(r.delay>mx)mx=r.delay;});const cap=ARC_SPREAD[b.group],sq=cap&&mx>cap?cap/mx:1;
+ at('iA',3,r=>[r.A.x,r.A.y,r.A.z]);at('iB',3,r=>[r.c1.x,r.c1.y,r.c1.z]);at('iC',3,r=>[r.c2.x,r.c2.y,r.c2.z]);at('iD',3,r=>[r.B.x,r.B.y,r.B.z]);
+ b.col=at('iCol',4,r=>[r.c.r,r.c.g,r.c.b,r.cur]);b.move=at('iMove',4,r=>[Math.random()*3-arcClock,r.sp,r.delay*sq/1000,r.dur/1000]);at('iForm',4,r=>[r.w,arcEven(r),r.st,r.gl+2*r.bi]);
+ geo.instanceCount=n;
+ b.mat=new THREE.ShaderMaterial({transparent:true,depthWrite:false,side:THREE.DoubleSide,blending:THREE.NormalBlending,uniforms:{uT:{value:arcClock},uNow:{value:0},uFade:{value:1}},vertexShader:arcVS,fragmentShader:arcFS});
+ b.mesh=new THREE.Mesh(geo,b.mat);b.mesh.frustumCulled=false;b.mesh.raycast=()=>{};globe.add(b.mesh);b.base=performance.now();}
+/* change one line's strength, pulse speed or color while it is showing */
+function arcSet(r,op,sp,c){const b=r.b;r.cur=op;r.sp=sp;if(c)r.c.copy(c);if(!b.mesh)return;const k=r.i*4;b.col.array[k]=r.c.r;b.col.array[k+1]=r.c.g;b.col.array[k+2]=r.c.b;b.col.array[k+3]=op;b.move.array[k+1]=sp;b.col.needsUpdate=b.move.needsUpdate=true;}
+function arcTick(now,dt){arcClock+=dt;arcOpen={};let gone=false;
+ arcBatches=arcBatches.filter(b=>{if(!b.mesh){if(b.dying){gone=b.gone=true;return false;}arcBuild(b);}
+  const u=b.mat.uniforms;u.uT.value=arcClock;u.uNow.value=(now-b.base)/1000;
+  if(b.dying){const d=Math.max(0,Math.min(1,(now-b.dying)/400));u.uFade.value=1-d;if(d>=1){globe.remove(b.mesh);b.mesh.geometry.dispose();b.mat.dispose();gone=b.gone=true;return false;}}return true;});
+ if(gone)arcs=arcs.filter(r=>!r.b.gone);}
 function addMarker(key,color,group='a',text){const s=S[key];if(!s)return;const n=ll(s[1],s[2]).normalize();const grp=new THREE.Group();grp.position.copy(n.clone().multiplyScalar(R*1.003));grp.quaternion.setFromUnitVectors(UP,n);
  const col=new THREE.Color(color);const ring=new THREE.Mesh(new THREE.RingGeometry(.0052,.0068,32),new THREE.MeshBasicMaterial({color:col,transparent:true,opacity:.9,side:THREE.DoubleSide,depthWrite:false}));ring.rotation.x=-Math.PI/2;grp.add(ring);
  const dot=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex,color:col,transparent:true,blending:THREE.AdditiveBlending,depthWrite:false}));dot.scale.setScalar(.022);grp.add(dot);
  globe.add(grp);const el=document.createElement('div');el.className='site';el.style.setProperty('--c',color);el.innerHTML=`<b>●</b> ${esc(text||s[0])}`;ov.appendChild(el);
  markers.push({grp,ring,el,n,key,group,born:performance.now(),dying:false});}
-function clearFX(group){if((!group||group==='web')&&typeof twMesh!=='undefined'&&twMesh){globe.remove(twMesh);twMesh.geometry.dispose();twMesh.material.dispose();twMesh=null;}arcs.forEach(a=>{if(!group||a.group===group)a.dying=performance.now();});markers.forEach(m=>{if(!group||m.group===group){m.dying=performance.now();m.el.style.opacity=0;}});}
+function clearFX(group){if((!group||group==='web')&&typeof twMesh!=='undefined'&&twMesh){globe.remove(twMesh);twMesh.geometry.dispose();twMesh.material.dispose();twMesh=null;}const T0=performance.now();arcBatches.forEach(b=>{if((!group||b.group===group)&&!b.dying){b.dying=T0;if(arcOpen[b.group]===b)delete arcOpen[b.group];b.recs.forEach(r=>r.dying=T0);}});markers.forEach(m=>{if(!group||m.group===group){m.dying=performance.now();m.el.style.opacity=0;}});}
 
 /* ---------- labels ---------- */
 const ov=document.getElementById('ov'),svgL=document.getElementById('lines');
@@ -5333,10 +5371,10 @@ const NAVSTK=[];
 function navLabel(x){if(!x)return 'globe';if(x.level==='product'&&P[x.p])return P[x.p].n;if(x.level==='company'&&ORG[x.co])return ORG[x.co][0];if(x.level==='hub'){try{return hubOf(x.hub).n;}catch(e){}}return 'globe';}
 function navBack(){const prev=NAVSTK.pop();if(prev){go(prev,false);try{history.pushState(prev,'');}catch(e){}}else if(st.co)go({level:'company',co:st.co,hub:st.hub},false);else go({level:'earth'},false);}
 document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#navback')){e.preventDefault();navBack();}});
-function go(next,push=true){if(push&&st&&st.level&&JSON.stringify(st)!==JSON.stringify(next)){NAVSTK.push(st);if(NAVSTK.length>40)NAVSTK.shift();}st=next;selPart=null;clearFX();clearEco();panel.classList.remove('mini');
+function go(next,push=true){walkStop(true);if(push&&st&&st.level&&JSON.stringify(st)!==JSON.stringify(next)){NAVSTK.push(st);if(NAVSTK.length>40)NAVSTK.shift();}st=next;selPart=null;clearFX();clearEco();panel.classList.remove('mini');
  panel.classList.toggle('wide',st.level==='product');
  const mob=isMobile();
- if(st.level==='earth'){tgt.dist=baseDist();if(awOn)setTimeout(()=>{if(st.level==='earth')drawAw();},420);setTimeout(()=>{if(st.level!=='earth')return;if(lens==='market')drawMarketWeb();else if(lens==='health')drawHealthWeb(selCon);else if(lens==='stress')drawStress();else if(lens==='talent')drawTalentWeb();else if(webOn&&!stageSel)drawWeb();if(lens==='chain'&&stageSel)drawStage();},350);}
+ if(st.level==='earth'){tgt.dist=baseDist();if(awOn)setTimeout(()=>{if(st.level==='earth')drawAw();},420);setTimeout(()=>{if(st.level!=='earth')return;if(lens==='market')drawMarketWeb();else if(lens==='health')drawHealthWeb(selCon);else if(lens==='stress')drawStress();else if(lens==='talent')drawTalentWeb();else if(webOn&&!stageSel&&!WALK.on)drawWeb();if(lens==='chain'&&stageSel)drawStage();},350);}
  if(st.level==='hub'){const h=hubOf(st.hub);fly(h.lat,h.lon,mob?2.6:2.05);setTimeout(()=>{if(st.level==='hub'&&st.hub===h.id){buildEco(h);lens==='talent'?drawTalentWeb(h.id):drawWeb(h.id);}},700);}
  if(st.level==='company'){const o=ORG[st.co],plants=o[2],hq=S[plants[0]];const rel=relOf(st.co);const partners=lens==='talent'?twPartners(st.co):[...new Set(rel.map(r=>r.p))];
   const keys=plants.concat(partners.map(p=>ORG[p][2][0]));const ce=centroid(plants.length>1||!partners.length?plants:keys);fly(ce.lat,ce.lon,clampDist((mob?3.1:2.5)+Math.min(1.6,spread(keys)*.9)));
@@ -5616,7 +5654,24 @@ function tlArcs(){const live=arcs.filter(a=>a.l&&a.group==='web'&&!a.dying);if(!
   let pc=k?tlPct(k,TL.t):null,op,sp;
   if(!k||pc==null||!ok(su)||!ok(cu)){op=.04;sp=.3;pc=null;}else{op=Math.max(.1,Math.min(.95,.3+pc/160));sp=Math.max(.25,Math.min(3,1+pc/70));}
   if(!sel)op=Math.min(op,.03);op*=.4;
-  a.op=op;a.mat.uniforms.uOp.value+=(op-a.mat.uniforms.uOp.value)*.5;a.mat.uniforms.uSp.value=sp;a.mat.uniforms.uC.value.copy(pc==null?new THREE.Color('#55607a'):ytdColor(pc));});}
+  a.op=op;arcSet(a,a.cur+(op-a.cur)*.5,sp,pc==null?new THREE.Color('#55607a'):ytdColor(pc));});}
+
+/* ---------- opening walk: the supply chain lights up one section at a time until the visitor takes over ---------- */
+const WALK={on:false,i:-1,left:0,last:0,tm:0,HOLD:4000,WHOLE:8000,S:STG.filter(s=>!s.g)};
+function walkStart(){WALK.on=true;WALK.i=-1;WALK.left=900;WALK.last=performance.now();document.body.classList.add('walk');}
+function walkLight(k){const s=WALK.S[k];pc.querySelectorAll('.stg.lit').forEach(b=>b.classList.remove('lit'));
+ const cap=document.getElementById('walkcap');cap.classList.toggle('on',!!s);if(s){cap.style.setProperty('--c',s.c);cap.innerHTML=`<i>${String(k+1).padStart(2,'0')}</i><b>${esc(s.n)}</b>`;}
+ const row=s&&pc.querySelector(`[data-stage="${s.id}"]`);if(!row){pc.scrollTo({top:0,behavior:'smooth'});return;}row.classList.add('lit');
+ const r=row.getBoundingClientRect(),p=pc.getBoundingClientRect();if(k===0)pc.scrollTo({top:0,behavior:'smooth'});else if(r.bottom>p.bottom-70||r.top<p.top+20)pc.scrollTo({top:pc.scrollTop+r.top-p.top-p.height*.35,behavior:'smooth'});}
+function walkTick(now){if(!WALK.on)return;WALK.left-=Math.min(500,Math.max(0,now-WALK.last));WALK.last=now;if(WALK.left>0||dragging)return;
+ WALK.i=WALK.i>=WALK.S.length?0:WALK.i+1;walkLight(WALK.i);
+ if(WALK.i<WALK.S.length){clearFX('web');drawStage(WALK.S[WALK.i].id);WALK.left=WALK.HOLD;}else{clearFX('stage');if(webOn)drawWeb();WALK.left=WALK.WHOLE;}}
+/* quiet: something else is about to draw, so don't bring the whole web back here */
+function walkStop(quiet){if(quiet)clearTimeout(WALK.tm);if(!WALK.on)return;const whole=WALK.i>=WALK.S.length;WALK.on=false;document.body.classList.remove('walk');document.getElementById('walkcap').classList.remove('on');
+ pc.querySelectorAll('.stg.lit').forEach(b=>b.classList.remove('lit'));clearFX('stage');
+ if(!quiet&&!whole)WALK.tm=setTimeout(()=>{if(st.level==='earth'&&lens==='chain'&&webOn&&!stageSel)drawWeb();},260);}
+document.body.insertAdjacentHTML('beforeend','<div id="walkcap" aria-hidden="true"></div>');
+['pointerdown','touchstart','wheel','keydown','click'].forEach(t=>document.addEventListener(t,()=>walkStop(),{capture:true,passive:true}));
 
 /* ---------- lens state ---------- */
 let lens='chain',lensK=0,talentK=0;var TW_HUBN={},TW_HUBMAX=1;
@@ -5637,7 +5692,7 @@ function showPulses(){clearPulses();for(const k in EXP)EXP[k].forEach(e=>addPuls
 function drawMarketWeb(){clearFX('web');let i=0;LINKS.forEach(l=>{const cu=MKT[l[1]],su=MKT[l[0]];const v=cu?cu[1]:(su?su[1]:0);
  const op=Math.max(.12,Math.min(.95,.3+v/220)),sp=Math.max(.25,Math.min(3,1+v/80));
  addArc(S[ORG[l[0]][2][0]],S[ORG[l[1]][2][0]],ytdHex(v),{group:'web',op,w:.0022,seg:64,delay:(i++)*12,dur:1500,sp});const A=arcs[arcs.length-1];if(A&&A.group==='web')A.l=l;});}
-function setLens(v){if(lens===v)return;lens=v;document.getElementById('hmode').hidden=v!=='market';
+function setLens(v){walkStop(true);if(lens===v)return;lens=v;document.getElementById('hmode').hidden=v!=='market';
  HUBS.forEach(h=>{const sm=hubLbl[h.id].querySelector('small'),a=hubAgg(h.id);const hc=v==='health'?hubHealthCounts(h.id):null;sm.textContent=v==='market'&&a?`${fmtPct(a.ytd)} YTD · ${fmtCap(a.cap)}`:hc?`${hc.danger+hc.strained} strained · ${hc.healthy} healthy · ${hc.none} no data`:`${h.eco.length} companies${awHubN(h.id)?` · ★ ${awHubN(h.id)} with awards`:''} · tap to enter`;hubLbl[h.id].querySelector('i').style.background=v==='market'&&a?ytdHex(a.ytd):hc?'#'+hubHealthColor(h.id).getHexString():'';});document.querySelectorAll('#lens button').forEach(b=>b.classList.toggle('on',b.dataset.lens===v));
  clearFX('web');clearFX('con');clearPulses();clearStress();if(sPlay){clearInterval(sPlay);sPlay=null;}crumbs();if(v==='market'){showPulses();if(st.level==='earth')drawMarketWeb();}else if(v==='health'){if(st.level==='earth')drawHealthWeb(selCon);}else if(v==='stress'){if(!SIM)runSim();else drawStress();}else if(v==='talent'){if(st.level==='earth')drawTalentWeb();else if(st.level==='hub')drawTalentWeb(st.hub);}else if(st.level==='earth'&&webOn)drawWeb();else if(st.level==='hub')drawWeb(st.hub);if(st.level==='company'){go({...st},false);return;}
  const y=pc.scrollTop;render();pc.scrollTop=y;}
@@ -6098,7 +6153,7 @@ function drawStress(){clearStress();if(lens!=='stress'||!SIM||st.level!=='earth'
  [...seedL,...top].forEach(k=>addMarker(ORG[k][2][0],SIM.seeds.has(k)?'#ffffff':'#ff8a7a','stress',ORG[k][0]));}
 function stressTick(e,now){stressK+=((lens==='stress'&&st.level==='earth'?1:0)-stressK)*e;stGroup.visible=stressK>.01&&!!SIM;if(!SIM)return;
  const m=sMonth;const t0=Math.floor(m),f=m-t0,at=(arr,t)=>arr[Math.min(SH,t)];const val=arr=>at(arr,t0)*(1-f)+at(arr,t0+1)*f;
- stArcs.forEach(o=>{const x=val(SIM.ex[o.i]);const u=o.a.mat.uniforms;u.uC.value.copy(stressRamp(x));o.a.op=(.05+.95*Math.min(1,x*1.3))*stressK;if(!o.a.dying)u.uOp.value=o.a.op;u.uSp.value=.6+2*x;});
+ stArcs.forEach(o=>{const x=val(SIM.ex[o.i]);o.a.op=(.05+.95*Math.min(1,x*1.3))*stressK;arcSet(o.a,o.a.dying?o.a.cur:o.a.op,.6+2*x,stressRamp(x));});
  stNodes.forEach(o=>{const x=val(SIM.I[o.k]);o.sp.material.color.copy(stressRamp(x));o.sp.material.opacity=Math.min(1,x*1.6)*stressK;o.sp.scale.setScalar(.02+.09*Math.sqrt(x));});
  stRings.forEach(r=>{const t=((now/1000)*.5+r.ph)%1;r.ring.scale.setScalar(1+3*t);r.ring.material.opacity=(1-t)*.9*stressK;});}
 
@@ -6141,7 +6196,7 @@ function lblDeclutter(){if(st.level!=='earth'){HUBS.forEach(h=>hubLbl[h.id].styl
 /* ---------- frame loop ---------- */
 const tmp=new THREE.Vector3(),camDir=new THREE.Vector3();let last=performance.now();
 function project(v){tmp.copy(v).applyMatrix4(globe.matrixWorld).project(camera);return [(tmp.x*.5+.5)*innerWidth,(-tmp.y*.5+.5)*innerHeight,tmp.z];}
-function tick(now){const dt=Math.min(.05,(now-last)/1000);last=now;{const on=lens==='chain'&&webOn&&st.level!=='product'&&!(typeof stageSel!=='undefined'&&stageSel);if(on!==arcLegOn){arcLegOn=on;const e=document.getElementById('arcleg');if(e)e.classList.toggle('on',on);}}FXT.value=now/1000;
+function tick(now){const dt=Math.min(.05,(now-last)/1000);last=now;{const on=lens==='chain'&&webOn&&st.level!=='product'&&!(typeof stageSel!=='undefined'&&stageSel)&&!(WALK.on&&WALK.i<WALK.S.length);if(on!==arcLegOn){arcLegOn=on;const e=document.getElementById('arcleg');if(e)e.classList.toggle('on',on);}}FXT.value=now/1000;
  if(!dragging){tgt.lon+=vel.x;tgt.lat=Math.max(-70,Math.min(75,tgt.lat+vel.y));vel.x*=.92;vel.y*=.92;
   if(st.level==='earth'&&lens!=='stress'&&now-lastInteract>3500)tgt.lon+=dt*4;}
  const e=1-Math.pow(.0015,dt);view.lat+=(tgt.lat-view.lat)*e;view.lon+=(tgt.lon-view.lon)*e;view.dist+=(tgt.dist-view.dist)*e*.9;
@@ -6188,8 +6243,7 @@ function tick(now){const dt=Math.min(.05,(now-last)/1000);last=now;{const on=len
   ecoEls.forEach(o=>{const a=o.ang+t;const x=hx+Math.cos(a)*rx*o.rad*.72,y=hy+Math.sin(a)*ry*o.rad*.72;o.el.style.left=x+'px';o.el.style.top=y+'px';
    o.line.setAttribute('x1',hx);o.line.setAttribute('y1',hy);o.line.setAttribute('x2',x);o.line.setAttribute('y2',y);});}
  // arcs
- arcs=arcs.filter(a=>{a.mat.uniforms.uT.value+=dt;const k=Math.max(0,Math.min(1,(now-a.t0)/a.dur));a.mat.uniforms.uRev.value=1-Math.pow(1-k,3);
-  if(a.dying){const d=Math.min(1,(now-a.dying)/400);a.mat.uniforms.uOp.value=a.op*(1-d);if(d>=1){globe.remove(a.m);a.m.geometry.dispose();a.mat.dispose();return false;}}return true;});
+ walkTick(now);arcTick(now,dt);
  const placed=[];const mob=isMobile();
  markers=markers.filter(m=>{const age=(now-m.born)/1000;const s=Math.min(1,age*3);m.grp.scale.setScalar(s*(m.focus?2.4+.6*Math.sin(age*5):1+.15*Math.sin(age*4)));
   tmp.copy(m.n).applyQuaternion(globe.quaternion);const f=tmp.dot(camDir);const [x,y]=project(m.grp.position);
@@ -6203,7 +6257,9 @@ function setH(v){hmode=v;document.querySelectorAll('#hmode button').forEach(b=>b
 document.querySelectorAll('#hmode button').forEach(b=>b.onclick=()=>setH(b.dataset.h));
 filters();go({level:'earth'},false);if(isMobile()&&!(location.hash||'').slice(1)){panel.classList.add('mini');tgt.dist=8.2;layoutOffset();}if(!matchMedia('(prefers-reduced-motion:reduce)').matches){view.dist=tgt.dist*2.3;view.lon=tgt.lon-80;view.lat=tgt.lat+18;}try{history.replaceState(st,'');}catch(e){}
 {const hk=(location.hash||'').slice(1).toLowerCase();if(ORG[hk])setTimeout(()=>go({level:'company',co:hk,hub:hk===FEATURED?'mass':ORG[hk].hub}),400);else if(P[hk])setTimeout(()=>{const pp=P[hk];go({level:'product',p:hk,co:pp.co,hub:CO[pp.co].hub});},400);}
-requestAnimationFrame(tick);
+if(!location.hash&&!matchMedia('(prefers-reduced-motion:reduce)').matches)walkStart();
+/* let the header and the list appear first, then start the globe */
+requestAnimationFrame(()=>setTimeout(()=>requestAnimationFrame(tick),0));
 addEventListener('keydown',e=>{if(e.key==='Escape'){if(st.level==='product')go(st.co?{level:'company',co:st.co,hub:st.hub}:{level:'earth'});else if(st.level==='company')go({level:'hub',hub:st.hub});else if(st.level==='hub')go({level:'earth'});}});
 </script>
 
