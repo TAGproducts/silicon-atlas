@@ -6683,7 +6683,7 @@ function index(){const out=[],deg={},cities={},col=k=>COL[k]||'#9fb4e8',city=k=>
  if(window.CHIPT&&CHIPT.open)add('Tour','Chip tour','See inside a power chip in 3D','#ff9a5c',['see inside a chip','inside a chip','tour of a chip','3d chip tour'],[],1e6,()=>CHIPT.open('the Atlas'));
  return out;}
 function rate(it,s,t,ts){let best=99;const all=x=>ts.every(w=>(' '+x).includes(' '+w));
- it.n.forEach((n,i)=>{let r=99;if(n===s)r=0;else if(n.startsWith(s))r=1;else if((' '+n).includes(' '+s))r=2;else if(t.length>2&&(tight(n).startsWith(t)||ts.length>1&&all(n)))r=3;else if(t.length>2&&n.includes(s))r=4;if(r<99)r+=i?.2:0;if(r<best)best=r;});
+ it.n.forEach((n,i)=>{let r=99;if(n===s)r=0;else if(n.startsWith(s+' '))r=.5;else if(n.startsWith(s))r=1;else if((' '+n).includes(' '+s))r=2;else if(t.length>2&&(tight(n).startsWith(t)||ts.length>1&&all(n)))r=3;else if(t.length>2&&n.includes(s))r=4;if(r<99)r+=i?.2:0;if(r<best)best=r;});
  let via='';if(best>4.5&&t.length>2)for(const [x,raw] of it.x)if(all(x)){const v=(it.kind==='Place'?5.6:6)-(ts.every(w=>(' '+x+' ').includes(' '+w+' '))?.3:0);if(v<best){best=v;via=raw;}}
  return [best,via];}
 const KIND={Tour:0,Company:1,Place:2,Product:3};
