@@ -6090,6 +6090,89 @@ body.wk-on #tbeacon{z-index:61}.tour-pulse{animation:tpulse 1.4s ease-out infini
 })();
 </script>
 
+<style id="atsrch-css">
+#atsrchbtn{position:relative;flex:none;align-self:center;display:inline-grid;place-items:center;width:34px;height:34px;box-sizing:border-box;padding:0;border-radius:50%;border:1px solid rgba(160,185,240,.28);background:rgba(9,13,26,.7);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);color:var(--ink2);cursor:pointer;pointer-events:auto;-webkit-tap-highlight-color:transparent;transition:color .2s,border-color .2s}
+#atsrchbtn::after{content:"";position:absolute;inset:-5px -4px}#atsrchbtn:hover{color:#fff;border-color:var(--line2)}#atsrchbtn:focus-visible{outline:2px solid #9fc0ff;outline-offset:2px}
+#atsrchbtn svg,#atsrch .sr-bar svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;display:block;flex:none}
+#atsrch{position:fixed;inset:0;z-index:70;font-family:var(--body)}#atsrch .sr-bg{position:absolute;inset:0;background:rgba(3,5,10,.38);animation:srFade .2s both}
+#atsrch .sr-box{position:absolute}
+#atsrch .sr-bar{display:flex;align-items:center;gap:10px;height:44px;box-sizing:border-box;padding:0 4px 0 15px;border-radius:999px;border:1px solid rgba(160,185,240,.5);background:#0c1223;color:var(--ink2);animation:srOpen .28s cubic-bezier(.2,.8,.2,1) both}
+#atsrch.shut{pointer-events:none}#atsrch.shut .sr-bar{animation:srShut .17s ease-in both}#atsrch.shut #atsrchl{visibility:hidden}#atsrch.shut .sr-bg{animation:srFade .17s reverse both}
+@keyframes srOpen{from{clip-path:inset(0 var(--sr) 0 var(--sl) round 22px)}to{clip-path:inset(0 0 0 0 round 22px)}}@keyframes srShut{from{clip-path:inset(0 0 0 0 round 22px)}to{clip-path:inset(0 var(--sr) 0 var(--sl) round 22px);opacity:.4}}@keyframes srFade{from{opacity:0}to{opacity:1}}
+#atsrchq{flex:1;min-width:0;height:100%;border:0;outline:0;padding:0;margin:0;background:none;color:var(--ink);font:400 16px/1.2 var(--body);-webkit-appearance:none;appearance:none}#atsrchq::placeholder{color:#8b95ae;opacity:1}
+#atsrch .sr-x{flex:none;width:38px;height:38px;border:0;border-radius:50%;background:none;color:var(--ink2);font:400 22px/1 system-ui,sans-serif;cursor:pointer;padding:0}#atsrch .sr-x:hover{color:#fff;background:rgba(160,185,240,.12)}#atsrch .sr-x:focus-visible{outline:2px solid #9fc0ff;outline-offset:-2px}
+#atsrchl{margin-top:6px;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;border-radius:16px;border:1px solid rgba(160,185,240,.28);background:#0a1020;box-shadow:0 18px 50px rgba(0,0,0,.55);scrollbar-width:thin;scrollbar-color:var(--line2) transparent}#atsrchl:empty{display:none}
+#atsrchl .sr-r{display:grid;grid-template-columns:8px minmax(0,1fr) auto;gap:11px;align-items:center;min-height:48px;box-sizing:border-box;padding:6px 14px;cursor:pointer;border-bottom:1px solid var(--line);-webkit-tap-highlight-color:transparent}#atsrchl .sr-r:last-child{border-bottom:0}#atsrchl .sr-r.on{background:rgba(140,165,230,.16)}
+#atsrchl i{width:8px;height:8px;border-radius:50%;background:var(--c)}#atsrchl b{display:block;font:500 14px/1.25 var(--body);color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#atsrchl small{display:block;margin-top:2px;font:400 12px/1.3 var(--body);color:#8b95ae;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#atsrchl em{font:400 11px/1 var(--mono);color:#8b95ae}
+#atsrchl p{margin:0;padding:14px 16px;font-size:13px;line-height:1.45;color:var(--ink2);overflow-wrap:anywhere}
+@media (max-width:760px){.brand{grid-template-columns:minmax(0,1fr) auto auto!important}#atsrchbtn{grid-area:1/3/3/4;width:32px;height:32px;margin-left:-3px}}
+@media (max-width:350px){#atsrchbtn{margin-left:0}#atsrchbtn::after{inset:-6px -3px}}
+</style>
+<script id="atsrch-js">
+/* Search: a small magnifying glass beside the Silicon and Power switch. It opens over the header and goes away again, so it takes no room.
+   It reads the page's own ORG, P, HUBS and S each time it opens, so daily and weekly updates need no change here. Same block on both atlases. */
+(function(){
+const brand=document.querySelector('.brand'),sw=document.getElementById('atsw');if(!brand||!sw||document.getElementById('atsrchbtn'))return;
+const GL='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg>';
+const btn=document.createElement('button');btn.id='atsrchbtn';btn.type='button';btn.title='Search';btn.setAttribute('aria-label','Search the atlas');btn.setAttribute('aria-expanded','false');btn.innerHTML=GL;sw.insertAdjacentElement('afterend',btn);
+const box=document.createElement('div');box.id='atsrch';box.hidden=true;
+box.innerHTML='<div class="sr-bg"></div><div class="sr-box" role="search"><div class="sr-bar">'+GL+'<input id="atsrchq" type="text" inputmode="search" enterkeyhint="search" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="80" placeholder="Company, product or place" aria-label="Search companies, products and places" role="combobox" aria-autocomplete="list" aria-controls="atsrchl" aria-expanded="false"><button type="button" class="sr-x" aria-label="Close search">×</button></div><div id="atsrchl" role="listbox" aria-label="Search results"></div></div>';
+document.body.appendChild(box);
+const wrap=box.querySelector('.sr-box'),q=box.querySelector('input'),list=box.querySelector('#atsrchl'),MAX=20;
+let open=false,items=[],hits=[],at=0,shutT=0;
+const fold=s=>String(s==null?'':s).normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/ß/g,'ss').replace(/&/g,' and ').replace(/[^\p{L}\p{N}]+/gu,' ').trim().replace(/\bsilicon carbide\b/g,'sic').replace(/\bgallium nitride\b/g,'gan');
+const tight=s=>s.replace(/ /g,'');
+function index(){const out=[],deg={},cities={},col=k=>COL[k]||'#9fb4e8',city=k=>S[k]?S[k][0]:'';
+ LINKS.forEach(l=>{deg[l[0]]=(deg[l[0]]||0)+1;deg[l[1]]=(deg[l[1]]||0)+1;});
+ const add=(kind,name,sub,c,alias,extra,w,run)=>{const n=[name].concat(alias||[]).map(fold).filter(Boolean);out.push({kind,name,sub,c,n,x:(extra||[]).filter(Boolean).map(e=>[fold(e),e]),w:w||0,run});};
+ for(const k in ORG){const o=ORG[k],sites=(o[2]||[]).map(city).filter(Boolean);if(sites[0])(cities[o.hub]=cities[o.hub]||new Set()).add(sites[0]);
+  add('Company',o[0],[SEG[o[1]]&&SEG[o[1]][0],sites[0]].filter(Boolean).join(' · '),col(o[1]),(o[3]||[]).concat(k.length<=5?[k]:[]),sites,deg[k],()=>go({level:'company',co:k,hub:o.hub}));}
+ for(const k in P){const p=P[k],m=CO[p.co];if(!m)continue;add('Product',p.n,[m.n,p.kind].filter(Boolean).join(' · '),col((p.parts&&p.parts[0]||{}).seg),[],[m.n+' '+(p.kind||'')+' '+p.n+' '+(p.spec||'')],0,()=>go({level:'product',p:k,co:p.co,hub:m.hub}));}
+ HUBS.forEach(h=>add('Place',h.n,h.r,col(h.seg),[],[h.r].concat([...(cities[h.id]||[])]),0,()=>go({level:'hub',hub:h.id})));
+ if(window.CHIPT&&CHIPT.open)add('Tour','Chip tour','See inside a power chip in 3D','#ff9a5c',['see inside a chip','inside a chip','tour of a chip','3d chip tour'],[],1e6,()=>CHIPT.open('the Atlas'));
+ return out;}
+function rate(it,s,t,ts){let best=99;const all=x=>ts.every(w=>(' '+x).includes(' '+w));
+ it.n.forEach((n,i)=>{let r=99;if(n===s)r=0;else if(n.startsWith(s))r=1;else if((' '+n).includes(' '+s))r=2;else if(t.length>2&&(tight(n).startsWith(t)||ts.length>1&&all(n)))r=3;else if(t.length>2&&n.includes(s))r=4;if(r<99)r+=i?.2:0;if(r<best)best=r;});
+ let via='';if(best>4.5&&t.length>2)for(const [x,raw] of it.x)if(all(x)){best=6;via=raw;break;}
+ return [best,via];}
+const KIND={Tour:0,Company:1,Place:2,Product:3};
+function find(v){const s=fold(v);if(!s)return [];const t=tight(s),ts=s.split(' '),r=[];
+ for(const it of items){const [sc,via]=rate(it,s,t,ts);if(sc<99)r.push([sc,it,via]);}
+ return r.sort((a,b)=>a[0]-b[0]||b[1].w-a[1].w||KIND[a[1].kind]-KIND[b[1].kind]||a[1].name.localeCompare(b[1].name));}
+function mark(i,scroll){at=i;list.querySelectorAll('.sr-r').forEach((r,j)=>{const on=j===i;r.classList.toggle('on',on);r.setAttribute('aria-selected',on);if(on&&scroll)r.scrollIntoView({block:'nearest'});});if(hits.length)q.setAttribute('aria-activedescendant','sr-o'+i);else q.removeAttribute('aria-activedescendant');}
+function draw(){const all=find(q.value);hits=all.slice(0,MAX);list.innerHTML='';list.scrollTop=0;
+ hits.forEach(([,it,via],i)=>{const r=document.createElement('div');r.className='sr-r';r.id='sr-o'+i;r.setAttribute('role','option');r.dataset.i=i;r.style.setProperty('--c',it.c);
+  const d=document.createElement('div'),b=document.createElement('b'),m=document.createElement('small'),e=document.createElement('em');b.textContent=it.name;m.textContent=via&&via!==it.sub&&it.kind!=='Product'?(it.kind==='Place'?it.sub+' · includes '+via:it.sub.split(' · ')[0]+' · site in '+via):it.sub;e.textContent=it.kind;d.append(b,m);r.append(document.createElement('i'),d,e);list.appendChild(r);});
+ if(!hits.length&&fold(q.value)){const p=document.createElement('p');p.setAttribute('role','status');p.textContent='No match for “'+q.value.trim()+'”. Try a company, a product or a place.';list.appendChild(p);}
+ else if(all.length>MAX){const p=document.createElement('p');p.textContent='Showing '+MAX+' of '+all.length+'. Keep typing to narrow it down.';list.appendChild(p);}
+ q.setAttribute('aria-expanded',!!hits.length);mark(0);}
+/* A phone's keyboard covers the lower half, and a page inside another site can't measure it, so the list stays short while typing and grows once the keyboard is away. */
+function place(){if(!open)return;const b=btn.getBoundingClientRect(),W=innerWidth,mob=W<=760;let l,w;
+ if(mob){l=10;w=W-20;}else{const pn=document.getElementById('panel'),pl=pn?pn.getBoundingClientRect().left:W,room=(pl>200?pl:W)-14;w=Math.min(380,room-16);l=Math.max(16,Math.min(b.left-5,room-w));}
+ const top=Math.max(6,Math.round(b.top+b.height/2-22));wrap.style.left=l+'px';wrap.style.width=w+'px';wrap.style.top=top+'px';
+ wrap.style.setProperty('--sl',Math.max(0,Math.round(b.left-l))+'px');wrap.style.setProperty('--sr',Math.max(0,Math.round(l+w-b.right))+'px');
+ const vv=window.visualViewport,seen=(vv?Math.min(innerHeight,vv.height+vv.offsetTop):innerHeight)-top-50-12;
+ list.style.maxHeight=Math.max(110,mob&&document.activeElement===q?Math.min(seen,250):Math.min(seen,mob?innerHeight*.62:460))+'px';}
+function show(){if(open)return;clearTimeout(shutT);box.classList.remove('shut');items=index();open=true;box.hidden=false;q.value='';draw();btn.setAttribute('aria-expanded','true');q.focus({preventScroll:true});place();}
+function hide(back){if(!open)return;open=false;btn.setAttribute('aria-expanded','false');q.blur();box.classList.add('shut');clearTimeout(shutT);shutT=setTimeout(()=>{box.hidden=true;box.classList.remove('shut');list.innerHTML='';},180);if(back)btn.focus({preventScroll:true});}
+function pick(i){const h=hits[i];if(!h)return;hide();h[1].run();}
+btn.addEventListener('click',show);
+box.querySelector('.sr-bg').addEventListener('click',()=>hide());
+box.querySelector('.sr-x').addEventListener('click',()=>hide(true));
+q.addEventListener('input',draw);q.addEventListener('focus',place);q.addEventListener('blur',()=>setTimeout(place,60));
+list.addEventListener('mousedown',e=>e.preventDefault());
+list.addEventListener('mousemove',e=>{const r=e.target.closest('.sr-r');if(r&&+r.dataset.i!==at)mark(+r.dataset.i);});
+list.addEventListener('click',e=>{const r=e.target.closest('.sr-r');if(r)pick(+r.dataset.i);});
+addEventListener('keydown',e=>{if(!open||e.isComposing)return;const k=e.key;
+ if(k==='Escape'){e.stopImmediatePropagation();e.preventDefault();hide(true);}
+ else if(e.target!==q)return;
+ else if(k==='ArrowDown'||k==='ArrowUp'){e.preventDefault();if(hits.length)mark((at+(k==='ArrowDown'?1:hits.length-1))%hits.length,true);}
+ else if(k==='Enter'){e.preventDefault();pick(at);}},true);
+addEventListener('resize',place);if(window.visualViewport)visualViewport.addEventListener('resize',place);
+addEventListener('popstate',()=>hide());
+})();
+</script>
+
 <script id="tour-pos">
 /* Phone: "Take the tour" sits on the right, just under the header buttons (measured without Market pulse's extra row), and stays put across tabs */
 (function(){const btn=document.getElementById('tourbtn'),hd=document.querySelector('header'),hm=document.getElementById('hmode');if(!btn||!hd)return;
