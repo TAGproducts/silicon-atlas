@@ -367,11 +367,17 @@ h2{font-size:28px;letter-spacing:.01em;background:linear-gradient(180deg,#fff 30
 </style>
 
 <style id="atsw-css">.brand{flex-wrap:wrap;row-gap:8px}#atsw{display:inline-flex;gap:2px;padding:3px;border-radius:999px;border:1px solid rgba(160,185,240,.28);background:rgba(9,13,26,.7);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);pointer-events:auto}#atsw a{font:600 12px/1 var(--body);letter-spacing:.03em;color:var(--ink2);text-decoration:none;padding:7px 13px;border-radius:999px;transition:background .2s,color .2s}#atsw a:hover{color:#fff}#atsw a[aria-current]{background:linear-gradient(92deg,#dfe8ff,#9fc0ff);color:#0a1020}#atsw a:focus-visible{outline:2px solid #9fc0ff;outline-offset:2px}@media (max-width:760px){#atsw a{padding:8px 11px;font-size:11.5px}.brand{gap:8px}.brand h1{letter-spacing:.12em}}</style>
+<style id="atsw-phone">@media (max-width:760px){
+.brand{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:16px 10px;column-gap:10px;row-gap:5px;align-items:center;align-content:center}
+.brand h1{grid-area:1/1;line-height:16px;white-space:nowrap}.brand>span{grid-area:2/1;padding-left:19px;white-space:nowrap}
+#atsw{grid-area:1/2/3/3;align-self:center;height:32px;box-sizing:border-box;padding:2px;gap:0}
+#atsw a{position:relative;display:flex;align-items:center;padding:0 11px;font-size:11.5px}#atsw a::after{content:"";position:absolute;inset:-6px 0}}
+@media (max-width:350px){.brand{column-gap:6px}.brand h1{font-size:15px;letter-spacing:.06em;gap:8px}.brand>span{padding-left:17px;letter-spacing:.08em}#atsw a{padding:0 9px;font-size:11px}}</style>
 <div id="app">
   <canvas id="gl" aria-label="Interactive globe of power electronics hubs"></canvas>
   <div id="ov"><svg id="lines"></svg></div>
   <header>
-    <div class="brand"><h1>Power Atlas</h1><span>power electronics supply chain</span><nav id="atsw" aria-label="Choose an atlas"><a href="../" data-at="si">Silicon</a><a href="./" data-at="pw" aria-current="page">Power</a></nav></div>
+    <div class="brand"><h1>Power Atlas</h1><span>power electronics</span><nav id="atsw" aria-label="Choose an atlas"><a href="../" data-at="si">Silicon</a><a href="./" data-at="pw" aria-current="page">Power</a></nav></div>
     <div id="lens" role="group" aria-label="View"><button data-lens="chain" class="on">Supply chain</button><button data-lens="health">Supply health</button><button data-lens="stress">Stress test</button><button data-lens="market">Market pulse</button><button data-lens="talent">Talent web</button></div>
     <div id="hmode" role="group" aria-label="Tower height" hidden><button data-h="cap" class="on">Market cap</button><button data-h="jobs">Open jobs</button></div>
     <nav id="crumbs" aria-label="Location"></nav>
@@ -6124,37 +6130,56 @@ addEventListener('resize',q);addEventListener('orientationchange',q);setTimeout(
 </script>
 
 <style id="tour-orb-css">
+#tourbtn .tbm{display:none}
 @media (max-width:760px){
- #tourbtn.tb-orbing{animation:none;overflow:hidden;white-space:nowrap;text-overflow:clip;
-  transition:width .9s cubic-bezier(.65,0,.25,1),padding .9s cubic-bezier(.65,0,.25,1),color .35s ease,transform .6s cubic-bezier(.2,.8,.2,1),border-radius .9s ease}
- #tourbtn.tb-orb{color:transparent;padding-left:0;padding-right:0;
-  background:radial-gradient(circle at 35% 30%,#ffe3f6 0%,#ff7ad9 32%,#9c8cff 62%,#5b7fe0 100%)}
- #tourbtn.tb-orb::before{content:"";position:absolute;inset:-12px}
- #tourbtn.tb-small{transform:scale(.5)}
- #tourbtn.tb-pulse{animation:tbOrbPulse 1.8s ease-in-out infinite}
- @keyframes tbOrbPulse{
-  0%{transform:scale(.5);box-shadow:0 0 0 0 rgba(255,122,217,.75),0 0 12px 2px rgba(122,168,255,.6)}
-  50%{transform:scale(.6);box-shadow:0 0 0 9px rgba(255,122,217,0),0 0 22px 6px rgba(122,168,255,.85)}
-  100%{transform:scale(.5);box-shadow:0 0 0 0 rgba(255,122,217,0),0 0 12px 2px rgba(122,168,255,.6)}}
+ #tourbtn.tb-mo{animation:none;background:none;box-shadow:none;color:transparent;pointer-events:none}
+ #tourbtn.tb-mo .tbm{display:block;position:absolute;inset:0;pointer-events:none;will-change:transform}
+ .tbm i{position:absolute;display:block;font-style:normal}
+ .tbm .p{inset:0;will-change:transform}
+ .tbm .g{inset:6px 0 -6px;border-radius:999px;background:rgba(122,168,255,.35);filter:blur(12px);transform-origin:100% 50%;will-change:transform}
+ .tbm .d{top:0;bottom:0;right:0;border-radius:50%;opacity:0}
+ .tbm .r{background:rgba(255,122,217,.75)}
+ .tbm .h1{box-shadow:0 0 12px 2px rgba(122,168,255,.6)}
+ .tbm .h2{box-shadow:0 0 22px 6px rgba(122,168,255,.85)}
+ .tbm .c{inset:0;border-radius:999px;overflow:hidden;isolation:isolate}
+ .tbm .a{inset:0;border-radius:999px;overflow:hidden;background:linear-gradient(135deg,#ff7ad9,#7aa8ff);will-change:transform}
+ .tbm .o{inset:0;opacity:0}
+ .tbm .t{inset:0;display:grid;place-items:center;white-space:nowrap;color:#0b1020}
+ .tbm .k{top:-12px;bottom:-12px;right:-12px;border-radius:50%;pointer-events:auto}
 }
-@media (max-width:760px) and (prefers-reduced-motion:reduce){#tourbtn.tb-pulse{animation:none}}
 </style>
 <script id="tour-orb">
-/* Phone: after the tour button has flashed for 4.5 s, it folds right into a sphere, halves in size and pulses. A tap opens it back up; it folds again after 8 s if not used. */
-(function(){const btn=document.getElementById('tourbtn');if(!btn)return;
-const phone=()=>innerWidth<=760;let st='full',tm=[],idle=0;
-const T=(f,ms)=>{tm.push(setTimeout(f,ms));};const clr=()=>{tm.forEach(clearTimeout);tm=[];clearTimeout(idle);};
+/* Phone: after two flashes the tour button folds right into a small pulsing dot, in one movement. A tap opens it back up; it folds again after 8 s if not used.
+   Only transform and opacity move, on one clock and one curve, so the globe drawing behind it can't make it stutter. The button's own box never changes size. */
+(function(){const btn=document.getElementById('tourbtn');if(!btn||!btn.animate)return;
+const FOLD=1300,OPEN=620,EASE='cubic-bezier(.4,0,.2,1)',EOPEN='cubic-bezier(.25,.7,.2,1)';
+const phone=()=>innerWidth<=760,calm=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
+let st='full',idle=0,T0=0,L=null,run=[],loop=[],X=0,G=1;
+function build(){const r=btn.getBoundingClientRect(),h=r.height,s=document.createElement('span');X=r.width-h;G=h/r.width;s.className='tbm';s.setAttribute('aria-hidden','true');
+ s.innerHTML='<i class="p"><i class="g"></i><i class="d r"></i><i class="d h1"></i><i class="d h2"></i><i class="c"><i class="a"><i class="o"></i><i class="t"></i></i></i></i><i class="k"></i>';
+ const q=c=>s.querySelector(c);L={s,p:q('.p'),g:q('.g'),r:q('.r'),h1:q('.h1'),h2:q('.h2'),a:q('.a'),o:q('.o'),t:q('.t'),k:q('.k')};
+ L.t.textContent=btn.textContent;for(const e of [L.r,L.h1,L.h2])e.style.width=h+'px';L.k.style.width=h+24+'px';
+ s.style.transformOrigin=L.p.style.transformOrigin=(r.width-h/2)+'px 50%';
+ L.o.style.background='radial-gradient(circle '+(.955*h).toFixed(2)+'px at '+(.35*h).toFixed(2)+'px '+(.3*h).toFixed(2)+'px,#ffe3f6 0%,#ff7ad9 32%,#9c8cff 62%,#5b7fe0 100%)';btn.appendChild(s);}
+/* move every layer from wherever it is now, so a tap half way through never jumps */
+function go(shut,ms){const e=shut?EASE:EOPEN,J=[[L.s,'transform',shut?'scale(.5)':'scale(1)',ms,e],[L.a,'transform',shut?'translateX('+X+'px)':'translateX(0px)',ms,e],[L.t,'transform',shut?'translateX('+(-X/2)+'px)':'translateX(0px)',ms,e],
+  [L.p,'transform','scale(1)',ms,e],[L.g,'transform',shut?'scaleX('+G+')':'scaleX(1)',ms,e],[L.o,'opacity',shut?1:0,ms,e],[L.t,'opacity',shut?0:1,shut?ms*.36:ms,shut?'ease-in-out':'ease-in'],[L.g,'opacity',shut?0:1,ms,e],[L.h1,'opacity',shut?1:0,ms,e],[L.h2,'opacity',0,ms*.5,'ease-out'],[L.r,'opacity',0,ms*.3,'ease-out']]
+  .map(j=>[...j,getComputedStyle(j[0])[j[1]]]);
+ const old=run.concat(loop);loop=[];run=J.map(([el,p,to,d,ez,from])=>el.animate([{[p]:from,easing:ez},{[p]:to}],{duration:Math.max(1,d),fill:'both'}));old.forEach(a=>a.cancel());return run[0];}
+function pulse(delay){const o={duration:1800,iterations:Infinity,delay},z='ease-in-out';
+ loop=[L.p.animate([{transform:'scale(1)',easing:z},{transform:'scale(1.2)',easing:z},{transform:'scale(1)'}],o),
+  L.h2.animate([{opacity:0,easing:z},{opacity:1,easing:z},{opacity:0}],o),
+  L.r.animate([{opacity:1,transform:'scale(1)',easing:'ease-out'},{opacity:0,transform:'scale(1.65)',offset:.5},{opacity:0,transform:'scale(1.65)'}],o)];}
+function reset(){clearTimeout(idle);run.concat(loop).forEach(a=>a.cancel());run=[];loop=[];if(L){L.s.remove();L=null;}btn.classList.remove('tb-mo');st='full';btn.setAttribute('aria-label','Take the guided tour');}
 function fold(){if(!phone()||st!=='full'||btn.hidden||!btn.offsetWidth){if(st==='full')idle=setTimeout(fold,4000);return;}
- clr();st='folding';const w=btn.offsetWidth,h=btn.offsetHeight;btn.classList.remove('tb-intro');btn.style.width=w+'px';btn.style.height=h+'px';
- btn.classList.add('tb-orbing');void btn.offsetWidth;btn.classList.add('tb-orb');btn.style.width=h+'px';
- T(()=>{btn.classList.add('tb-small');},950);
- T(()=>{btn.classList.add('tb-pulse');st='orb';btn.setAttribute('aria-label','Open the guided tour button');},1600);}
-function unfold(){clr();st='opening';btn.classList.remove('tb-pulse','tb-small');
- T(()=>{btn.classList.remove('tb-orb');btn.style.width=btn.scrollWidth+'px';},450);
- T(()=>{btn.classList.remove('tb-orbing');btn.style.width='';btn.style.height='';st='full';btn.setAttribute('aria-label','Take the guided tour');idle=setTimeout(fold,8000);},1400);}
-addEventListener('click',e=>{if(e.target!==btn&&!btn.contains(e.target))return;if(st==='full')return;e.stopPropagation();e.preventDefault();if(st==='orb'||st==='folding')unfold();},true);
+ clearTimeout(idle);st='folding';build();btn.classList.remove('tb-intro');btn.classList.add('tb-mo');const m=go(true,calm()?1:FOLD);if(!calm())pulse(FOLD*.92);
+ m.onfinish=()=>{if(st==='folding'){st='orb';btn.setAttribute('aria-label','Open the guided tour button');}};}
+function unfold(){st='opening';T0=performance.now();go(false,calm()?1:OPEN).onfinish=()=>{if(st!=='opening')return;reset();idle=setTimeout(fold,8000);};}
+addEventListener('click',e=>{if(e.target!==btn&&!btn.contains(e.target))return;if(st==='opening'&&performance.now()-T0>380)reset();if(st==='full')return;e.stopPropagation();e.preventDefault();if(st==='orb'||st==='folding')unfold();},true);
 btn.addEventListener('click',()=>clearTimeout(idle));
-addEventListener('resize',()=>{if(!phone()&&st!=='full'){clr();btn.classList.remove('tb-pulse','tb-small','tb-orb','tb-orbing');btn.style.width='';btn.style.height='';st='full';}});
-idle=setTimeout(fold,1200+4500);})();
+addEventListener('resize',()=>{if(!phone()&&st!=='full')reset();});
+/* start at the still moment after the second flash (42% of tbIntro), not half way through the third */
+const fl=btn.getAnimations?btn.getAnimations().find(a=>a.animationName==='tbIntro'):null;
+idle=setTimeout(fold,Math.max(1500,1200+.42*8500-(fl&&fl.currentTime||0)));})();
 </script>
 </body></html>
