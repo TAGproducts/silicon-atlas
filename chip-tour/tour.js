@@ -4,6 +4,7 @@
 var $ = function (i) { return document.getElementById(i); }, cv = $("view"), HALF = 70, RAD = Math.PI / 180;
 var gl = null, opt = { antialias: true, alpha: false, preserveDrawingBuffer: /shot/.test(location.search) };
 try { gl = cv.getContext("webgl", opt) || cv.getContext("experimental-webgl", opt); } catch (e) {}
+if (!$("play")) { var pb = document.createElement("button"); pb.type = "button"; pb.id = "play"; pb.innerHTML = "<i></i>Play tour"; $("go").insertBefore(pb, $("go").firstChild); }   // a browser may still hold an older copy of the page
 if (!gl) { $("wait").textContent = "This browser can't show 3D. Try the page on your phone."; return; }
 var CH = DESIGNS, STOPS = [], calm = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
 CH.forEach(function (c, i) { c.stops.forEach(function (st, j) { st.ch = i; st.n = j; st.world = st.world || c.id; STOPS.push(st); }); });
