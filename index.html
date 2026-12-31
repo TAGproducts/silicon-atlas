@@ -1,5 +1,6 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>Silicon Atlas</title>
+<script>if(new URLSearchParams(location.search).get("atlas")==="power")location.replace("power/"+location.hash);</script>
 <style id="atlas-extra">
 .coname{color:inherit;text-decoration:none;border-bottom:1px dotted rgba(159,198,255,.45)}.coname:hover{color:#9fc6ff;border-bottom-style:solid}h2 .coname{border-bottom-width:2px}.cobuy{display:inline-block;margin-left:8px;padding:1px 8px;border:1px solid rgba(123,224,168,.5);border-radius:10px;font-size:11px;font-weight:500;letter-spacing:.02em;color:#7be0a8;text-decoration:none;vertical-align:middle}.cobuy:hover{background:rgba(123,224,168,.15);color:#fff}h2 .cobuy{font-size:12px;vertical-align:4px}
 
@@ -367,11 +368,12 @@ h2{font-size:28px;letter-spacing:.01em;background:linear-gradient(180deg,#fff 30
 @media (max-width:760px){h2{font-size:23px}.brand h1{font-size:16px}#panel{box-shadow:0 -24px 60px rgba(0,0,0,.55)}#panel::before{left:0;right:0;top:-1px;bottom:auto;width:auto;height:1px;background:linear-gradient(90deg,transparent,rgba(127,178,255,.7) 30%,rgba(232,107,255,.35) 70%,transparent)}}
 </style>
 
+<style id="atsw-css">.brand{flex-wrap:wrap;row-gap:8px}#atsw{display:inline-flex;gap:2px;padding:3px;border-radius:999px;border:1px solid rgba(160,185,240,.28);background:rgba(9,13,26,.7);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);pointer-events:auto}#atsw a{font:600 12px/1 var(--body);letter-spacing:.03em;color:var(--ink2);text-decoration:none;padding:7px 13px;border-radius:999px;transition:background .2s,color .2s}#atsw a:hover{color:#fff}#atsw a[aria-current]{background:linear-gradient(92deg,#dfe8ff,#9fc0ff);color:#0a1020}#atsw a:focus-visible{outline:2px solid #9fc0ff;outline-offset:2px}@media (max-width:760px){#atsw a{padding:8px 11px;font-size:11.5px}.brand{gap:8px}.brand h1{letter-spacing:.12em}}</style>
 <div id="app">
   <canvas id="gl" aria-label="Interactive globe of semiconductor hubs"></canvas>
   <div id="ov"><svg id="lines"></svg></div>
   <header>
-    <div class="brand"><h1>Silicon Atlas</h1><span>semiconductor supply chain</span></div>
+    <div class="brand"><h1>Silicon Atlas</h1><span>semiconductor supply chain</span><nav id="atsw" aria-label="Choose an atlas"><a href="./" data-at="si" aria-current="page">Silicon</a><a href="power/" data-at="pw">Power</a></nav></div>
     <div id="lens" role="group" aria-label="View"><button data-lens="chain" class="on">Supply chain</button><button data-lens="health">Supply health</button><button data-lens="stress">Stress test</button><button data-lens="market">Market pulse</button><button data-lens="talent">Talent web</button></div>
     <div id="hmode" role="group" aria-label="Tower height" hidden><button data-h="cap" class="on">Market cap</button><button data-h="jobs">Open jobs</button></div>
     <nav id="crumbs" aria-label="Location"></nav>
@@ -6253,7 +6255,10 @@ function setH(v){hmode=v;document.querySelectorAll('#hmode button').forEach(b=>b
 document.querySelectorAll('#hmode button').forEach(b=>b.onclick=()=>setH(b.dataset.h));
 filters();go({level:'earth'},false);if(isMobile()&&!(location.hash||'').slice(1)){panel.classList.add('mini');tgt.dist=8.2;layoutOffset();}if(!matchMedia('(prefers-reduced-motion:reduce)').matches){view.dist=tgt.dist*2.3;view.lon=tgt.lon-80;view.lat=tgt.lat+18;}try{history.replaceState(st,'');}catch(e){}
 {const hk=(location.hash||'').slice(1).toLowerCase();if(ORG[hk])setTimeout(()=>go({level:'company',co:hk,hub:hk===FEATURED?'mass':ORG[hk].hub}),400);else if(P[hk])setTimeout(()=>{const pp=P[hk];go({level:'product',p:hk,co:pp.co,hub:CO[pp.co].hub});},400);}
-if(!location.hash&&!matchMedia('(prefers-reduced-motion:reduce)').matches)walkStart();
+const VIEW0=(new URLSearchParams(location.search).get('view')||'').toLowerCase(),VIEWOK=['health','stress','market','talent'].includes(VIEW0);
+if(!location.hash&&!VIEWOK&&!matchMedia('(prefers-reduced-motion:reduce)').matches)walkStart();
+if(VIEWOK)setTimeout(()=>setLens(VIEW0),500);
+document.querySelectorAll('#atsw a').forEach(a=>{const u=a.getAttribute('href');a.addEventListener('click',e=>{if(a.hasAttribute('aria-current')){e.preventDefault();return;}a.href=u+(lens==='chain'?'':'?view='+lens);});});
 /* let the header and the list appear first, then start the globe */
 requestAnimationFrame(()=>setTimeout(()=>requestAnimationFrame(tick),0));
 addEventListener('keydown',e=>{if(e.key==='Escape'){if(st.level==='product')go(st.co?{level:'company',co:st.co,hub:st.hub}:{level:'earth'});else if(st.level==='company')go({level:'hub',hub:st.hub});else if(st.level==='hub')go({level:'earth'});}});
