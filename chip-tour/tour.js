@@ -217,8 +217,10 @@ FLOW.balance.arcs = 21; FLOW.balance.fine = 3; FLOW.balance.arc = function (k) {
 
 // ---------- camera
 var cur = null, nxt = null, fly = 0, from = null, isOff = false, off01 = 0, eye = [0, 0, 0], look = { a: 0, p: 0 }, want = { a: 0, p: 0 }, zoom = 1, M = new Float32Array(16), fv, fh, idx = 0, last = 0, named = true, split = .5;
+var q = 1, fN = 0, fT = 0;                                    // slower machines get fewer pixels, so the motion stays smooth
+function pace(ms) { if (nxt || document.hidden || ms > 400) { fN = fT = 0; return; } fT += ms; if (++fN < 45) return; if (fT / fN > 36 && q > .62) q = Math.max(.6, q * .82); fN = fT = 0; }
 function fit() {
-  var w = cv.clientWidth, h = cv.clientHeight, r = Math.min(window.devicePixelRatio || 1, 2); if (cv.width !== Math.round(w * r) || cv.height !== Math.round(h * r)) { cv.width = Math.round(w * r); cv.height = Math.round(h * r); }
+  var w = cv.clientWidth, h = cv.clientHeight, r = Math.min(window.devicePixelRatio || 1, 2, Math.sqrt(3.2e6 / Math.max(1, w * h))) * q; if (cv.width !== Math.round(w * r) || cv.height !== Math.round(h * r)) { cv.width = Math.round(w * r); cv.height = Math.round(h * r); }
   var as = w / h; fv = as > 1 ? 52 : Math.min(66, 2 * Math.atan(Math.tan(27 * RAD) / as) / RAD); fv /= zoom; fh = 2 * Math.atan(Math.tan(fv / 2 * RAD) * as) / RAD;
   if (fh > 112) { fh = 112; fv = 2 * Math.atan(Math.tan(56 * RAD) / as) / RAD; }
 }
@@ -240,7 +242,7 @@ function drawScene(st, al, home) {
   gl.disableVertexAttribArray(SCENE.a.p); gl.disableVertexAttribArray(SCENE.a.t);
 }
 function frame(ms) {
-  requestAnimationFrame(frame); var t = ms / 1000, dt = Math.min(.05, t - last || 0); last = t; if (!cur || !cur.ready) return; fit();
+  requestAnimationFrame(frame); var t = ms / 1000, dt = Math.min(.05, t - last || 0); if (last) pace((t - last) * 1000); last = t; if (!cur || !cur.ready) return; fit();
   off01 += ((isOff ? 1 : 0) - off01 > 0 ? 1 : -1) * Math.min(Math.abs((isOff ? 1 : 0) - off01), dt / (calm ? .3 : 1.1));
   var h, p, e = 0, i;
   var jump = nxt && nxt.world !== cur.world;
@@ -319,7 +321,7 @@ function paint() {
   var s = STOPS[idx], c = CH[s.ch], sw = s.sw || ["Switched on", "Switched off"], nx = STOPS[idx + 1]; say(s.name, isOff ? s.off : s.on); $("prev").disabled = idx === 0; $("next").disabled = !nx; $("next").textContent = "Next";
   if ($("dots").ch !== s.ch) { $("dots").ch = s.ch; $("dots").innerHTML = ""; c.stops.forEach(function (q) { var b = document.createElement("button"); b.type = "button"; b.setAttribute("aria-label", "Stop " + (q.n + 1) + ": " + q.name); b.onclick = function () { go(STOPS.indexOf(q)); }; $("dots").appendChild(b); }); }
   Array.prototype.forEach.call($("dots").children, function (b, i) { b.setAttribute("aria-current", i === s.n ? "step" : "false"); });
-  Array.prototype.forEach.call($("tabs").children, function (b, i) { b.setAttribute("aria-pressed", String(i === s.ch)); });
+  Array.prototype.forEach.call($("tabs").querySelectorAll("button"), function (b, i) { b.setAttribute("aria-pressed", String(i === s.ch)); });
   $("on").textContent = sw[0]; $("off").textContent = sw[1]; $("on").setAttribute("aria-pressed", String(!isOff)); $("off").setAttribute("aria-pressed", String(isOff)); document.body.className = s.sw ? "wrong" : "";
 }
 function flip(v) { isOff = v; paint(); sharp(cur); }
@@ -346,6 +348,6 @@ window.addEventListener("keydown", function (e) {
   if (e.key === "ArrowRight" || e.key === "PageDown") go(idx + 1); else if (e.key === "ArrowLeft" || e.key === "PageUp") go(idx - 1); else if (e.key === " ") flip(!isOff); else if (e.key === "a") want.a -= 8; else if (e.key === "d") want.a += 8; else if (e.key === "w") want.p += 6; else if (e.key === "s") want.p -= 6; else return; e.preventDefault();
 });
 cv.addEventListener("webglcontextlost", function (e) { e.preventDefault(); $("wait").style.display = "block"; $("wait").textContent = "The phone ran short of memory. Reload the page to go on."; });
-window.TOUR = { go: go, flip: flip, state: function () { return { idx: idx, ready: !!(cur && cur.ready), split: split, isOff: isOff, sharp: !!(cur && (isOff ? cur.bigoff : cur.bigon)), flying: !!nxt, off: off01, a: look.a, p: look.p, zoom: zoom }; } };
+window.TOUR = { go: go, flip: flip, state: function () { return { idx: idx, ready: !!(cur && cur.ready), split: split, isOff: isOff, sharp: !!(cur && (isOff ? cur.bigoff : cur.bigon)), flying: !!nxt, off: off01, a: look.a, p: look.p, zoom: zoom, q: q }; } };
 var first = 0; STOPS.forEach(function (s, i) { if ('#' + s.key === location.hash) first = i; }); paint(); go(first); requestAnimationFrame(frame);
 })();
