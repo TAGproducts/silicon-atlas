@@ -282,13 +282,13 @@ function tags() {
   $('split').style.display = cur.b ? 'block' : 'none'; $('split').style.left = split * 100 + '%';
 }
 function place() {
-  var w = cv.clientWidth, h = cv.clientHeight, used = [];
+  var w = cv.clientWidth, h = cv.clientHeight, used = [], two = cur.b && !nxt ? h - 75 : 1e4, tw = w * split; if (two < 1e4) used.push([tw - 50, two, 46], [tw + 74, two, 72]);
   tagEls.forEach(function (q) {
     var v = q[1], c = M[3] * v[0] + M[7] * v[1] + M[11] * v[2] + M[15], x = (M[0] * v[0] + M[4] * v[1] + M[8] * v[2] + M[12]) / c, y = (M[1] * v[0] + M[5] * v[1] + M[9] * v[2] + M[13]) / c, on = named && !nxt && !(cur.sw && isOff) && c > 0 && Math.abs(x) < .97 && Math.abs(y) < .94;
     var X = (x * .5 + .5) * w, Y = (.5 - y * .5) * h, half = q[0].offsetWidth / 2 || 40, T, k, hit = function (u) { return Math.abs(u[0] - X) < u[2] + half + 4 && Math.abs(u[1] - T) < 36; };
     if (X < half + 4 || X > w - half - 4) on = false; if (q[2] === 'l' && X + half > w * split - 6 || q[2] === 'r' && X - half < w * split + 6) on = false;
-    T = Math.max(Y + 38, h * .3); for (k = 0; on && k < 3 && used.some(hit); k++) T += 38;      // names hang below the part they name, never over the top of the picture
-    if (used.some(hit) || T > h - 20) on = false; if (on) used.push([X, T, half]);
+    T = Math.max(Y + 38, h * .3); if (Math.abs(T - two) < 38 && X + half > tw - 104 && X - half < tw + 154) T = Math.min(two - 37, Y - 26); for (k = 0; on && k < 3 && used.some(hit); k++) T += 38;      // names hang below the part they name, never over the top of the picture
+    if (used.some(hit) || T > h - 20 || T > h - 70 && X + half > w - 146) on = false; if (on) used.push([X, T, half]);
     q[0].style.visibility = q[3].style.visibility = on ? "visible" : "hidden"; q[0].style.transform = "translate(" + X.toFixed(1) + "px," + T.toFixed(1) + "px) translate(-50%,-50%)";
     q[3].style.transform = "translate(" + X.toFixed(1) + "px," + Y.toFixed(1) + "px)"; q[3].style.height = Math.max(0, T - Y - 15).toFixed(1) + "px";
   });
@@ -318,8 +318,15 @@ function go(i) {
   });
 }
 function say(h, t) { $("name").textContent = h; $("text").textContent = t; }
+var ghost = null;
+function level(s) {                                          // room for the longer of a stop's two texts, so the picture keeps its size when you switch
+  var t = $("text"); if (!ghost) { ghost = document.createElement("p"); ghost.style.cssText = "position:absolute;visibility:hidden;left:0;top:0;margin:0;pointer-events:none"; ghost.setAttribute("aria-hidden", "true"); document.body.appendChild(ghost); }
+  var c = window.getComputedStyle(t), w = t.clientWidth; if (!w) return; ghost.style.width = w + "px"; ghost.style.font = c.fontStyle + " " + c.fontWeight + " " + c.fontSize + "/" + c.lineHeight + " " + c.fontFamily;
+  ghost.textContent = s.on; var a = ghost.offsetHeight; ghost.textContent = s.off; t.style.minHeight = Math.max(a, ghost.offsetHeight) + "px"; ghost.textContent = "";
+}
+window.addEventListener("resize", function () { level(STOPS[idx]); });
 function paint() {
-  var s = STOPS[idx], c = CH[s.ch], sw = s.sw || ["Switched on", "Switched off"], nx = STOPS[idx + 1]; say(s.name, isOff ? s.off : s.on); $("prev").disabled = idx === 0; $("next").disabled = !nx; $("next").textContent = "Next";
+  var s = STOPS[idx], c = CH[s.ch], sw = s.sw || ["Switched on", "Switched off"], nx = STOPS[idx + 1]; say(s.name, isOff ? s.off : s.on); $("prev").disabled = idx === 0; $("next").disabled = !nx; level(s);
   if ($("dots").ch !== s.ch) { $("dots").ch = s.ch; $("dots").innerHTML = ""; c.stops.forEach(function (q) { var b = document.createElement("button"); b.type = "button"; b.setAttribute("aria-label", "Stop " + (q.n + 1) + ": " + q.name); b.onclick = function () { go(STOPS.indexOf(q)); }; $("dots").appendChild(b); }); }
   Array.prototype.forEach.call($("dots").children, function (b, i) { b.setAttribute("aria-current", i === s.n ? "step" : "false"); });
   Array.prototype.forEach.call($("tabs").querySelectorAll("button"), function (b, i) { b.setAttribute("aria-pressed", String(i === s.ch)); });
@@ -341,7 +348,7 @@ if (CH.length < 2) $("tabs").style.display = "none";
 })();
 $("prev").onclick = function () { go(idx - 1); }; $("next").onclick = function () { go(idx + 1); }; $("on").onclick = function () { flip(false); }; $("off").onclick = function () { flip(true); };
 $("names").onclick = function () { named = !named; this.setAttribute("aria-pressed", String(named)); if (!named) paint(); };
-function full(v) { $("stage").className = v ? "full" : ""; $("full").setAttribute("aria-pressed", String(v)); $("full").textContent = v ? "Show text" : "Hide text"; }
+function full(v) { $("stage").className = v ? "full" : ""; $("full").setAttribute("aria-pressed", String(v)); $("full").setAttribute("aria-label", v ? "Show the text" : "Hide the text for a bigger view"); if (!v) level(STOPS[idx]); }
 $("full").onclick = function () { full($("stage").className !== "full"); };
 $("about").onclick = function () { hush(); $("sheet").hidden = false; $("close").focus(); }; $("close").onclick = function () { $("sheet").hidden = true; $("about").focus(); };
 window.addEventListener("keydown", function (e) {

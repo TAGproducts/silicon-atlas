@@ -390,13 +390,13 @@ h2{font-size:28px;letter-spacing:.01em;background:linear-gradient(180deg,#fff 30
 
 <style id="chipt-css">
 #chipt{position:fixed;top:0;left:0;right:0;bottom:0;z-index:2147483000;display:flex;flex-direction:column;background:#04090c;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}#chipt iframe{flex:1 1 auto;width:100%;min-height:0;border:0;display:block;background:#04090c}
-#chipt button{flex:none;min-height:46px;padding:0 16px;border:0;border-top:1px solid #1d333d;background:#10212a;color:#eef4f6;font:600 15px/1.2 var(--body);cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#chipt button:hover{background:#1a3440}#chipt button:focus-visible{outline:2px solid #fff;outline-offset:-3px}@media(max-height:480px){#chipt button{min-height:38px}}</style>
+#chipt button{flex:none;min-height:40px;padding:0 16px;border:0;border-top:1px solid #1d333d;background:#10212a;color:#eef4f6;font:600 15px/1.2 var(--body);cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#chipt button:hover{background:#1a3440}#chipt button:focus-visible{outline:2px solid #fff;outline-offset:-3px}@media(max-height:480px){#chipt button{min-height:38px}}</style>
 <script id="chipt-js">
 /* The chip tour, full screen over the map. It loads only when picked under "Take the tour" or in the search. Keep this block and the few CHIPT marks below. */
 window.CHIPT={on:false};
-CHIPT.open=function(name){if(CHIPT.on)return;var d=document.createElement('div'),f=document.createElement('iframe'),b=document.createElement('button');
- d.id='chipt';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');d.setAttribute('aria-label','Inside a power chip');f.title='Inside a power chip';f.src='../chip-tour/?v=4';b.type='button';b.textContent='\u2039 Back to '+name;b.onclick=CHIPT.back;
- d.appendChild(f);d.appendChild(b);document.body.appendChild(d);CHIPT.on=true;try{history.pushState(history.state,'');CHIPT.pushed=true;}catch(e){CHIPT.pushed=false;}b.focus();};
+CHIPT.open=function(name,link){if(CHIPT.on)return;var d=document.createElement('div'),f=document.createElement('iframe'),b=document.createElement('button');
+ d.id='chipt';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');d.setAttribute('aria-label','Inside a power chip');f.title='Inside a power chip';f.src='../chip-tour/?v=5';b.type='button';b.textContent='\u2039 Back to '+name;b.onclick=CHIPT.back;
+ d.appendChild(f);d.appendChild(b);document.body.appendChild(d);CHIPT.on=true;CHIPT.pushed=false;if(!link)try{history.pushState(history.state,'');CHIPT.pushed=true;}catch(e){CHIPT.pushed=false;}b.focus();};
 CHIPT.hide=function(){var d=document.getElementById('chipt');if(d)d.parentNode.removeChild(d);CHIPT.on=false;};
 CHIPT.back=function(){if(!CHIPT.on)return;if(CHIPT.pushed)history.back();else CHIPT.hide();};
 addEventListener('popstate',function(e){if(CHIPT.on){e.stopImmediatePropagation();CHIPT.hide();}},true);
@@ -5967,7 +5967,7 @@ document.querySelectorAll('#hmode button').forEach(b=>b.onclick=()=>setH(b.datas
 filters();go({level:'earth'},false);if(isMobile()&&!(location.hash||'').slice(1)){panel.classList.add('mini');tgt.dist=8.2;layoutOffset();}if(!matchMedia('(prefers-reduced-motion:reduce)').matches){view.dist=tgt.dist*2.3;view.lon=tgt.lon-80;view.lat=tgt.lat+18;}try{history.replaceState(st,'');}catch(e){}
 {const hk=(location.hash||'').slice(1).toLowerCase();if(ORG[hk])setTimeout(()=>go({level:'company',co:hk,hub:hk===FEATURED?'mass':ORG[hk].hub}),400);else if(P[hk])setTimeout(()=>{const pp=P[hk];go({level:'product',p:hk,co:pp.co,hub:CO[pp.co].hub});},400);}
 const VIEW0=(new URLSearchParams(location.search).get('view')||'').toLowerCase(),VIEWOK=['health','stress','market','talent'].includes(VIEW0);
-if(!location.hash&&!VIEWOK&&!matchMedia('(prefers-reduced-motion:reduce)').matches)walkStart();
+if(!location.hash&&!VIEWOK&&!/[?&]tour=(atlas|chip)\b/.test(location.search)&&!matchMedia('(prefers-reduced-motion:reduce)').matches)walkStart();
 if(VIEWOK)setTimeout(()=>setLens(VIEW0),500);
 document.querySelectorAll('#atsw a').forEach(a=>{const u=a.getAttribute('href');a.addEventListener('click',e=>{if(a.hasAttribute('aria-current')){e.preventDefault();return;}a.href=u+(lens==='chain'?'':'?view='+lens);});});
 /* let the header and the list appear first, then start the globe */
@@ -6307,5 +6307,24 @@ addEventListener('keydown',e=>{if(box.hidden)return;const i=bs.indexOf(document.
  if(e.key==='Escape')hide(true);else if(e.key==='ArrowDown'||e.key==='ArrowUp')bs[i===0?1:0].focus();else if(e.key==='Tab'){hide(true);return;}else return;e.preventDefault();e.stopImmediatePropagation();},true);
 addEventListener('resize',place);
 window.TPICK={show,hide};})();
+</script>
+<style id="tourlink-css">
+#tourgo{position:fixed;inset:0;z-index:69;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(3,5,10,.5)}
+#tourgo div{box-sizing:border-box;width:100%;max-width:340px;padding:24px 22px 12px;border-radius:20px;text-align:center;border:1px solid rgba(160,185,240,.45);background:#0c1223;box-shadow:0 24px 70px rgba(0,0,0,.6)}
+#tourgo h2{margin:0 0 6px;font:600 22px/1.2 var(--display,inherit);color:#eef2fb}#tourgo p{margin:0 0 18px;font:400 15px/1.45 var(--body);color:#c9d1e4}
+#tourgo button{display:block;width:100%;min-height:48px;border:0;border-radius:999px;font:600 16px/1 var(--body);cursor:pointer;-webkit-tap-highlight-color:transparent}
+#tourgo .go{background:linear-gradient(135deg,#ff7ad9,#7aa8ff);color:#0b1020;box-shadow:0 6px 24px rgba(122,168,255,.35)}#tourgo .go:hover{filter:brightness(1.08)}
+#tourgo .no{margin-top:4px;background:none;color:#b9c4dc;font-size:14px;font-weight:500}#tourgo .no:hover{color:#fff}#tourgo button:focus-visible{outline:2px solid #9fc0ff;outline-offset:2px}
+</style>
+<script id="tourlink-js">
+/* Links from the TAG website's menu: ?tour=atlas shows one start button (a browser lets sound start only after a tap), ?tour=chip opens the chip tour. */
+(function(){const m=/[?&]tour=(atlas|chip)\b/.exec(location.search);if(!m||!window.tourStart||!window.CHIPT)return;
+if(m[1]==='chip'){CHIPT.open('the Atlas',true);return;}
+const b=document.createElement('div');b.id='tourgo';b.setAttribute('role','dialog');b.setAttribute('aria-modal','true');b.setAttribute('aria-label','Power Atlas tour');
+b.innerHTML='<div><h2>Power Atlas tour</h2><p>A voice leads you around the map.</p><button type="button" class="go">\u25B6\uFE0E Start the tour</button><button type="button" class="no">Look around first</button></div>';
+document.body.appendChild(b);const go=b.querySelector('.go'),no=b.querySelector('.no');
+function shut(){b.remove();removeEventListener('keydown',key,true);}
+function key(e){if(e.key==='Escape')shut();else if(e.key==='Tab')(document.activeElement===go?no:go).focus();else return;e.preventDefault();e.stopImmediatePropagation();}
+addEventListener('keydown',key,true);go.onclick=()=>{shut();tourStart();};no.onclick=shut;b.addEventListener('click',e=>{if(e.target===b)shut();});go.focus({preventScroll:true});})();
 </script>
 </body></html>
