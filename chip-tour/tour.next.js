@@ -242,19 +242,19 @@ function drawScene(st, al, home) {
   gl.disableVertexAttribArray(SCENE.a.p); gl.disableVertexAttribArray(SCENE.a.t);
 }
 function frame(ms) {
-  requestAnimationFrame(frame); var t = ms / 1000, dt = Math.min(.05, t - last || 0); if (last) pace((t - last) * 1000); last = t; if (!cur || !cur.ready) return; fit();
+  requestAnimationFrame(frame); var t = ms / 1000, gone = last ? t - last : 0, dt = Math.min(.05, gone); if (last) pace((t - last) * 1000); last = t; if (!cur || !cur.ready) return; fit();
   off01 += ((isOff ? 1 : 0) - off01 > 0 ? 1 : -1) * Math.min(Math.abs((isOff ? 1 : 0) - off01), dt / (calm ? .3 : 1.1));
   var h, p, e = 0, i;
   var jump = nxt && nxt.world !== cur.world;
   if (nxt) {
-    fly = Math.min(1, fly + dt / (calm ? .5 : jump ? 1.1 : 2.1)); e = fly * fly * fly * (fly * (fly * 6 - 15) + 10); var a = from.eye, b = nxt.cam, c = nxt.via || [(a[0] + b[0]) / 2, Math.min(a[1], b[1]) * .6 + Math.max(a[1], b[1]) * .4 - 1.5, (a[2] + b[2]) / 2], cut = calm || jump;
+    fly = Math.min(1, fly + Math.min(.2, gone) / (calm ? .5 : jump ? 1.1 : 2.1)); e = fly * fly * fly * (fly * (fly * 6 - 15) + 10); var a = from.eye, b = nxt.cam, c = nxt.via || [(a[0] + b[0]) / 2, Math.min(a[1], b[1]) * .6 + Math.max(a[1], b[1]) * .4 - 1.5, (a[2] + b[2]) / 2], cut = calm || jump;
     for (i = 0; i < 3; i++) eye[i] = cut ? (e < .5 ? a[i] : b[i]) : (1 - e) * (1 - e) * a[i] + 2 * e * (1 - e) * c[i] + e * e * b[i];
     if (cut) { h = e < .5 ? from.h : heading(nxt, want); p = e < .5 ? from.p : want.p; } else { h = from.h + (heading(nxt, want) - from.h) * e; p = from.p + (want.p - from.p) * e; }
   } else {
     if (Math.abs(vel.a) + Math.abs(vel.p) > .02 && !drag) { want.a += vel.a; want.p += vel.p; vel.a *= .93; vel.p *= .93; }
     clampLook(want, cur); var s = Math.min(1, dt * 14); look.a += (want.a - look.a) * s; look.p += (want.p - look.p) * s; clampLook(look, cur); for (i = 0; i < 3; i++) eye[i] = cur.cam[i]; h = heading(cur, look); p = look.p;
   }
-  voice(dt); matrix(h, p); gl.viewport(0, 0, cv.width, cv.height); gl.depthMask(true); gl.clearColor(.004, .012, .018, 1); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT); gl.enable(gl.DEPTH_TEST);
+  voice(Math.min(1, gone)); matrix(h, p); gl.viewport(0, 0, cv.width, cv.height); gl.depthMask(true); gl.clearColor(.004, .012, .018, 1); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT); gl.enable(gl.DEPTH_TEST);
   if (jump) { var on2 = e >= .5, v = Math.abs(e - .5) * 2; layer(on2 ? nxt : cur, v, dt, t, v); }
   else {
     var x = nxt ? Math.max(0, Math.min(1, (e - .30) / .45)) : 0;
@@ -355,7 +355,11 @@ function face() { document.body.setAttribute("data-play", talk ? "1" : "0"); $("
 function hush() { if (!talk) return; talk = 0; if (V) V.pause(); face(); }
 function here() { return cur && cur === STOPS[idx] && cur.ready && !nxt; }
 function cue() { V.pause(); if (V.at !== idx) { V.src = "voice/" + STOPS[idx].key + ".mp3"; V.at = idx; V.flipped = false; V.load(); } talk = 2; rest = .15; swing = 0; }
-function speak() { talk = 1; var p = V.play(); if (p && p.catch) p.catch(function (e) { if (talk === 1 && e.name !== "AbortError") { hush(); if (e.name !== "NotAllowedError") lost(); } }); }
+function ahead() {                                            // fetch the next stop's pictures while this one is being read
+  var g = STOPS[idx + 1]; if (!talk || !g || g.pre || g.ready) return; g.pre = 1;
+  parts(g).forEach(function (p) { ["img/" + (p.shape || p.key) + "-depth.png", "img/" + (p.kon || p.key + "-on") + "-small.jpg", "img/" + (p.koff || p.key + "-off") + "-small.jpg"].forEach(function (u) { get(u, 4e5, function () {}); }); });
+}
+function speak() { talk = 1; setTimeout(ahead, 2500); var p = V.play(); if (p && p.catch) p.catch(function (e) { if (talk === 1 && e.name !== "AbortError") { hush(); if (e.name !== "NotAllowedError") lost(); } }); }
 function lost() { var h = $("hint"); h.textContent = "The voice didn't load. Check the connection."; h.style.opacity = 1; setTimeout(hint, 6000); }
 function play() {
   if (talk) { hush(); return; } hint();
