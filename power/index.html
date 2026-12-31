@@ -6122,18 +6122,22 @@ const wrap=box.querySelector('.sr-box'),q=box.querySelector('input'),list=box.qu
 let open=false,items=[],hits=[],at=0,shutT=0;
 const fold=s=>String(s==null?'':s).normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/ß/g,'ss').replace(/&/g,' and ').replace(/[^\p{L}\p{N}]+/gu,' ').trim().replace(/\bsilicon carbide\b/g,'sic').replace(/\bgallium nitride\b/g,'gan');
 const tight=s=>s.replace(/ /g,'');
+/* "Tokyo, JP" is also found as Japan, and "Chandler, AZ" as Arizona */
+const US={};'AL Alabama,AK Alaska,AZ Arizona,AR Arkansas,CA California,CO Colorado,CT Connecticut,DE Delaware,DC Washington DC,FL Florida,GA Georgia,HI Hawaii,ID Idaho,IL Illinois,IN Indiana,IA Iowa,KS Kansas,KY Kentucky,LA Louisiana,ME Maine,MD Maryland,MA Massachusetts,MI Michigan,MN Minnesota,MS Mississippi,MO Missouri,MT Montana,NE Nebraska,NV Nevada,NH New Hampshire,NJ New Jersey,NM New Mexico,NY New York,NC North Carolina,ND North Dakota,OH Ohio,OK Oklahoma,OR Oregon,PA Pennsylvania,RI Rhode Island,SC South Carolina,SD South Dakota,TN Tennessee,TX Texas,UT Utah,VT Vermont,VA Virginia,WA Washington,WV West Virginia,WI Wisconsin,WY Wyoming'.split(',').forEach(x=>US[x.slice(0,2)]=x.slice(3)+' USA United States');Object.assign(US,{ON:'Ontario Canada',QC:'Quebec Canada',BC:'British Columbia Canada'});
+let RN=null;try{RN=new Intl.DisplayNames('en',{type:'region'});}catch(e){}
+const full=k=>{const s=S[k],m=s&&/, ([A-Z]{2})\b/.exec(s[0]);if(!m)return '';if(s[2]<-50&&US[m[1]])return US[m[1]];try{return RN?RN.of(m[1]):'';}catch(e){return '';}};
 function index(){const out=[],deg={},cities={},col=k=>COL[k]||'#9fb4e8',city=k=>S[k]?S[k][0]:'';
  LINKS.forEach(l=>{deg[l[0]]=(deg[l[0]]||0)+1;deg[l[1]]=(deg[l[1]]||0)+1;});
- const add=(kind,name,sub,c,alias,extra,w,run)=>{const n=[name].concat(alias||[]).map(fold).filter(Boolean);out.push({kind,name,sub,c,n,x:(extra||[]).filter(Boolean).map(e=>[fold(e),e]),w:w||0,run});};
- for(const k in ORG){const o=ORG[k],sites=(o[2]||[]).map(city).filter(Boolean);if(sites[0])(cities[o.hub]=cities[o.hub]||new Set()).add(sites[0]);
-  add('Company',o[0],[SEG[o[1]]&&SEG[o[1]][0],sites[0]].filter(Boolean).join(' · '),col(o[1]),(o[3]||[]).concat(k.length<=5?[k]:[]),sites,deg[k],()=>go({level:'company',co:k,hub:o.hub}));}
- for(const k in P){const p=P[k],m=CO[p.co];if(!m)continue;add('Product',p.n,[m.n,p.kind].filter(Boolean).join(' · '),col((p.parts&&p.parts[0]||{}).seg),[],[m.n+' '+(p.kind||'')+' '+p.n+' '+(p.spec||'')],0,()=>go({level:'product',p:k,co:p.co,hub:m.hub}));}
- HUBS.forEach(h=>add('Place',h.n,h.r,col(h.seg),[],[h.r].concat([...(cities[h.id]||[])]),0,()=>go({level:'hub',hub:h.id})));
+ const add=(kind,name,sub,c,alias,extra,w,run)=>{const n=[name].concat(alias||[]).map(fold).filter(Boolean);out.push({kind,name,sub,c,n,x:(extra||[]).map(e=>[fold(e[0]+' '+(e[1]||'')),e[0]]),w:w||0,run});};
+ for(const k in ORG){const o=ORG[k],sites=(o[2]||[]).filter(city).map(k=>[city(k),full(k)]);if(sites[0])(cities[o.hub]=cities[o.hub]||new Map()).set(...sites[0]);
+  add('Company',o[0],[SEG[o[1]]&&SEG[o[1]][0],sites[0]&&sites[0][0]].filter(Boolean).join(' · '),col(o[1]),(o[3]||[]).concat(k.length<=5?[k]:[]),sites,deg[k],()=>go({level:'company',co:k,hub:o.hub}));}
+ for(const k in P){const p=P[k],m=CO[p.co];if(!m)continue;add('Product',p.n,[m.n,p.kind].filter(Boolean).join(' · '),col((p.parts&&p.parts[0]||{}).seg),[],[[m.n+' '+(p.kind||'')+' '+p.n+' '+(p.spec||'')]],0,()=>go({level:'product',p:k,co:p.co,hub:m.hub}));}
+ HUBS.forEach(h=>add('Place',h.n,h.r,col(h.seg),[],[[h.r]].concat([...(cities[h.id]||[])]),0,()=>go({level:'hub',hub:h.id})));
  if(window.CHIPT&&CHIPT.open)add('Tour','Chip tour','See inside a power chip in 3D','#ff9a5c',['see inside a chip','inside a chip','tour of a chip','3d chip tour'],[],1e6,()=>CHIPT.open('the Atlas'));
  return out;}
 function rate(it,s,t,ts){let best=99;const all=x=>ts.every(w=>(' '+x).includes(' '+w));
  it.n.forEach((n,i)=>{let r=99;if(n===s)r=0;else if(n.startsWith(s))r=1;else if((' '+n).includes(' '+s))r=2;else if(t.length>2&&(tight(n).startsWith(t)||ts.length>1&&all(n)))r=3;else if(t.length>2&&n.includes(s))r=4;if(r<99)r+=i?.2:0;if(r<best)best=r;});
- let via='';if(best>4.5&&t.length>2)for(const [x,raw] of it.x)if(all(x)){best=6;via=raw;break;}
+ let via='';if(best>4.5&&t.length>2)for(const [x,raw] of it.x)if(all(x)){best=it.kind==='Place'?5.5:6;via=raw;break;}
  return [best,via];}
 const KIND={Tour:0,Company:1,Place:2,Product:3};
 function find(v){const s=fold(v);if(!s)return [];const t=tight(s),ts=s.split(' '),r=[];
