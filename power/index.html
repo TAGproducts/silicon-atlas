@@ -6035,7 +6035,7 @@ body.wk-on #tbeacon{z-index:61}.tour-pulse{animation:tpulse 1.4s ease-out infini
  if(window.speechSynthesis){pickVoice();speechSynthesis.onvoiceschanged=pickVoice;}
  function stopAudio(){tok++;clearTimeout(timer);try{AUD.pause();}catch(e){}if(window.speechSynthesis)speechSynthesis.cancel();}
  function advanceLater(ms){const t=tok;clearTimeout(timer);timer=setTimeout(()=>{if(t===tok&&on&&!paused)go1(i+1);},ms);}
- const AUD=new Audio();AUD.preload='auto';window.__tourAUD=AUD;let audFail=true;
+ const AUD=new Audio();AUD.preload='auto';window.__tourAUD=AUD;let audFail=false;
  const BLB={},BLP={};let NOBLOB=0;function clipURL(n){return new URL('tour/sarah3/'+String(n+1).padStart(2,'0')+'.mp3?v=3',location.href).href;}function prefetch(n){if(n>=STEPS.length||BLP[n])return;BLP[n]=1;try{fetch(clipURL(n)).then(r=>r.ok?r.blob():null).then(b=>{if(b)BLB[n]=URL.createObjectURL(b);}).catch(()=>{});}catch(e){}}function playClip(n,text){const t=++tok;clearTimeout(timer);AUD.onended=()=>{if(t===tok)advanceLater((STEPS[i]&&STEPS[i].hold)||80);};AUD.onerror=()=>{if(t!==tok)return;if(AUD.src.startsWith('blob:')){for(const k in BLB)delete BLB[k];NOBLOB=1;AUD.src=clipURL(n);AUD.play().catch(()=>{});return;}audFail=true;speakTTS(text);};
   AUD.src=(!NOBLOB&&BLB[n])||clipURL(n);AUD.currentTime=0;prefetch(n+1);prefetch(n+2);const p=AUD.play();if(p&&p.catch)p.catch(()=>{if(t!==tok||AUD.src.startsWith('blob:'))return;audFail=true;speakTTS(text);});}
  function speak(text){if(snd&&!audFail){playClip(i,text);return;}speakTTS(text);}
@@ -6047,17 +6047,17 @@ body.wk-on #tbeacon{z-index:61}.tour-pulse{animation:tpulse 1.4s ease-out infini
  function render(){const s=STEPS[i];$('.tr-step').textContent=`Tour · ${i+1} of ${STEPS.length}`;$('.tr-h').textContent=s.h;$('.tr-p').textContent=s.t;$('.tr-bar i').style.width=((i+1)/STEPS.length*100)+'%';window.__tourI=i;
   $('[data-t="prev"]').disabled=i===0;$('[data-t="next"]').textContent=i===STEPS.length-1?'Finish ✓':'Next ›';$('[data-t="play"]').textContent=paused?'▶ Play':'❚❚ Pause';$('[data-t="snd"]').textContent=snd?'🔊 Sound on':'🔇 Sound off';}
  const CUES=[
-  [['This globe','globe'],['the supply lines','sel|#pc h2']],
-  [['Pick a stage','sel|#pc .stg[data-stage="wbg"]'],['the globe lights up','globe']],
-  [['Southern Germany','hub|bavaria'],['Tap any company','sel|#pc .row[data-eco]']],
-  [['Each company','sel|#pc h2'],['who supplies it','sel|#pc .stats'],['a source for every line','sel|#pc a.src']],
-  [['This is an','sel|#ex3d'],['Every layer','sel|.x3l[data-i="2"]']],
-  [['Tap the power modules','sel|#bench .layer[data-i="4"], .x3l[data-i="4"]'],['the globe traces','globe'],['alternate suppliers','sel|#altsec, #prodalt']],
-  [['Supply health','sel|#lens button[data-lens="health"]'],['where the chain is strained','lbl'],['every warning','txt|h3|Weakest links']],
-  [['Take a company','sel|#pc h2'],['which products lose','txt|h3|Hit hardest']],
-  [['Market pulse','sel|#lens button[data-lens="market"]'],['open jobs','sel|#hmode button[data-h="jobs"]']],
-  [['Talent web','sel|#lens button[data-lens="talent"]'],['share engineers','globe'],['TAG Talent Bench','sel|#tbench','benchLock']],
-  [['contact TAG','sel|#brand','logoHold']]
+  [['This globe','globe',null,2.6],['the supply lines','sel|#pc h2',null,7.7]],
+  [['Pick a stage','sel|#pc .stg[data-stage="wbg"]',null,2.1],['the globe lights up','globe',null,6.0]],
+  [['Southern Germany','hub|bavaria',null,2.1],['Tap any company','sel|#pc .row[data-eco]',null,5.4]],
+  [['Each company','sel|#pc h2',null,2.1],['who supplies it','sel|#pc .stats',null,3.6],['a source for every line','sel|#pc a.src',null,5.2]],
+  [['This is an','sel|#ex3d',null,2.1],['Every layer','sel|.x3l[data-i="2"]',null,5.5]],
+  [['Tap the power modules','sel|#bench .layer[data-i="4"], .x3l[data-i="4"]',null,1.4],['the globe traces','globe',null,3.2],['alternate suppliers','sel|#altsec, #prodalt',null,5.7]],
+  [['Supply health','sel|#lens button[data-lens="health"]',null,0],['where the chain is strained','lbl',null,2.9],['every warning','txt|h3|Weakest links',null,4.7]],
+  [['Take a company','sel|#pc h2',null,3.7],['which products lose','txt|h3|Hit hardest',null,6.0]],
+  [['Market pulse','sel|#lens button[data-lens="market"]',null,0.5],['open jobs','sel|#hmode button[data-h="jobs"]',null,3.5]],
+  [['Talent web','sel|#lens button[data-lens="talent"]',null,0],['share engineers','globe',null,3.0],['TAG Talent Bench','sel|#tbench','benchLock',7.0]],
+  [['contact TAG','sel|#brand','logoHold',2.7]]
  ];
  const BC=document.createElement('div');BC.id='tbeacon';const SP=document.createElement('div');SP.id='tspot';document.body.append(SP,BC);
  let cueRaf=0,cueTok=0,cueT1=0,cueT2=0;
@@ -6220,7 +6220,7 @@ addEventListener('resize',q);addEventListener('orientationchange',q);setTimeout(
  m.querySelector('[data-m="next"]').onclick=e=>{e.stopPropagation();cl('[data-t="next"]');};
  m.querySelector('.tm-x').onclick=e=>{e.stopPropagation();cl('.tr-x');};
  m.querySelector('.tm-line').onclick=e=>{e.stopPropagation();cl('[data-t="play"]');};
- const D=[8.68,9.36,7.660000000000001,7.660000000000001,8.34,8.68,6.640000000000001,8.0,7.32,9.02,8.0],TOT=D.reduce((a,b)=>a+b,0),fill=m.querySelector('i'),pv=m.querySelector('[data-m="prev"]');
+ const D=[9.4,9.1,7.3,6.8,8.2,8,6.9,7.9,7.5,10.7,6.9],TOT=D.reduce((a,b)=>a+b,0),fill=m.querySelector('i'),pv=m.querySelector('[data-m="prev"]');
  function pos(){if(innerWidth>760){T.style.bottom='';T.style.right='';return;}let b;if(document.body.classList.contains('wk-on'))b=14;else{const pn=document.getElementById('panel'),pt=pn?pn.getBoundingClientRect().top:innerHeight;b=Math.round(innerHeight-pt+10);}
   let r=12;const bd=document.getElementById('brand');if(bd&&!document.body.classList.contains('wk-on')){const br=bd.getBoundingClientRect(),top=innerHeight-b-34,bot=innerHeight-b;if(br.width>0&&br.bottom>top&&br.top<bot)r=Math.round(innerWidth-br.left+10);}
   if(innerWidth-r-12<170)r=12;T.style.bottom=b+'px';T.style.right=r+'px';}
