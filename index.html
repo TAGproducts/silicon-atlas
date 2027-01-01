@@ -1486,7 +1486,7 @@ const DEF_ROLE={l3harris:"Radios, EW, space and rocket motors",rtx:"Radar, missi
  if(ATLAS==='si'){const nm=HUBS.find(h=>h.id==='nm');if(nm&&ORG.intel&&!nm.eco.some(e=>e[3]==='intel'))nm.eco.push(["Intel","fab","Fab 9 and 11X, Rio Rancho: Foveros packaging","intel"]);}}
 
 /* ---------- recent awards: contracts and public funding announced in roughly the last 90 days (business-development signal) ---------- */
-const AW_ASOF='Dec 31, 2026';
+const AW_ASOF='Jan 1, 2027';
 const AWARDS={
  l3harris:[{d:'2026-10-23',ty:'contract',t:'Up to $60M: Army long-range counter-drone interceptor (XRC)',u:'https://www.l3harris.com/newsroom/press-release/2026/10/l3harris-receives-contract-develop-long-range-drone-interceptor',s:'L3Harris'},
   {d:'2026-10-19',ty:'contract',t:'$876M: Navy Next Generation Jammer Low Band, engineering and manufacturing development (Salt Lake City)',u:'https://www.l3harris.com/newsroom/press-release/2026/10/l3harris-advances-us-navy-next-generation-jammer-low-band-program',s:'L3Harris'},
@@ -5568,7 +5568,7 @@ function pickPart(i){const p=P[st.p],pt=p.parts[i];selPart=i;if(X3)X3.select(i);
  if(isMobile())box.scrollIntoView({behavior:'smooth',block:'start'});}
 
 /* ---------- market snapshot: id: [market cap $B, YTD %]  (companiesmarketcap.com, quotes from Oct 23–26 2026) ---------- */
-const MKT_ASOF="Nov 14, 2026";const UPDATED='Dec 31, 2026';
+const MKT_ASOF="Nov 14, 2026";const UPDATED='Jan 1, 2027';
 const MKT={
 nvidia:[5094,13.1],tsmc:[2170,37.7],broadcom:[1580,-7.1],samsung:[1046,95.9],amd:[864,141.3],skhynix:[719,113.8],asml:[606,46.9],intel:[460,135.7],micron:[993,207.5],
 amat:[308,46.8],lam:[288,34.4],ti:[260,64.1],arm:[225,92.4],marvell:[205,175.9],mediatek:[197,169.4],kla:[190,19.3],qualcomm:[188,2.8],advantest:[142,64.6],tel:[131,31.8],
@@ -6037,6 +6037,7 @@ CONSTR.forEach(c=>{c.score=conScore(c.m);});
 
 /* ---------- DAILY SWEEP: supply health. Edited by the daily scheduled task. An entry whose k matches an existing CONSTR k updates it; a new k adds a constraint. Fields: {k, who:[orgKeys], to:'*' or [orgKeys], ty:[linkTypes] (optional), title, detail, m:['horizon'|'gap'|'backlog'|'lead'|'util', number], date:'Mon YYYY', src:'https://...', srcN:'Publisher'} ---------- */
 const DAILY_CON=[
+ {k:'siwafer',who:['globalwafers'],to:'*',ty:['wafer'],title:'GlobalWafers 2027 wafer capacity booked',detail:'GlobalWafers CEO Doris Hsu said on Dec 21 that its 2027 capacity in all wafer sizes is booked during the AI boom, and the company has raised prices for next year. Shareholders approved up to $500M in convertible bonds with Micron as sole subscriber.',m:['horizon',12],date:'Dec 2026',src:'https://focustaiwan.tw/business/202612210022',srcN:'Focus Taiwan (CNA)'},
  {k:'tools',title:'Fab tool lead times 16–24 months, tight into 2027',detail:'Huawei rotating chairman Xu Zhijun warned in his New Year address that supplies of advanced chip processes, equipment and materials could stay tight for an extended period, echoing SMIC, which says new tool orders are quoted 16–24 months. New U.S. export rules on chipmaking tools, including immersion DUV, are expected to take effect on Jan 1.',date:'Dec 2026',src:'https://www.trendforce.com/news/2026/12/30/news-huawei-echoes-smics-warning-flags-prolonged-tightness-in-advanced-chipmaking-processes-equipment-and-materials',srcN:'TrendForce'},
  {k:'n2',detail:'TSMC advanced-node capacity is reported booked through 2028, and DigiTimes reports overall TSMC utilization near 97% going into 2027. Advanced-node wafer prices are reported to rise 5–10% in 2027, with surcharges for orders above committed volumes; CEO C.C. Wei said on Dec 4 that he has no more wafers to share.',date:'Dec 2026',src:'https://wccftech.com/tsmc-2nm-3nm-5nm-nodes-hit-97-percent-utilization-ai-demand/',srcN:'Wccftech, citing DigiTimes'},
  {k:'ibidensub',who:['ibiden'],to:['nvidia','intel','amd','cisco'],ty:['pkg'],title:'Ibiden substrates nearly sold out to 2035',detail:'Ibiden President Koji Kawashima told Bloomberg that existing and planned substrate capacity is nearly fully booked through 2035 by customers including Nvidia, Intel, AMD and Cisco. Ibiden expects capacity to double by 2030 while demand reaches about 3.5 times today, which he said the industry combined would struggle to meet.',m:['backlog',9],date:'Dec 2026',src:'https://www.trendforce.com/news/2026/12/23/news-ibidens-substrate-capacity-reportedly-nearly-sold-out-through-2035-leaving-no-room-for-chinese-customers/',srcN:'TrendForce, citing Bloomberg'},
