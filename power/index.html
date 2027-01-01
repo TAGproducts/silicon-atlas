@@ -6320,11 +6320,16 @@ window.TPICK={show,hide};})();
 /* Links from the TAG website's menu: ?tour=atlas shows one start button (a browser lets sound start only after a tap), ?tour=chip opens the chip tour. */
 (function(){const m=/[?&]tour=(atlas|chip)\b/.exec(location.search);if(!m||!window.tourStart||!window.CHIPT)return;
 if(m[1]==='chip'){CHIPT.open('the Atlas',true);return;}
+/* &start=1: a tap on Silicon Atlas's tour menu. That tap still counts for sound in most browsers, so the tour starts by itself; where sound is held back, the start card shows. */
+if(/[?&]start=1\b/.test(location.search)){try{history.replaceState(history.state,'',location.pathname);}catch(e){}
+ let ac=null;try{ac=new (window.AudioContext||window.webkitAudioContext)();}catch(e){}
+ setTimeout(()=>{const ok=ac&&ac.state==='running';try{ac&&ac.close();}catch(e){}if(!document.getElementById('tour').hidden)return;if(ok)tourStart();else card0();},700);return;}
+card0();function card0(){
 const b=document.createElement('div');b.id='tourgo';b.setAttribute('role','dialog');b.setAttribute('aria-modal','true');b.setAttribute('aria-label','Power Atlas tour');
 b.innerHTML='<div><h2>Power Atlas tour</h2><p>A voice leads you around the map.</p><button type="button" class="go">\u25B6\uFE0E Start the tour</button><button type="button" class="no">Look around first</button></div>';
 document.body.appendChild(b);const go=b.querySelector('.go'),no=b.querySelector('.no');
 function shut(){b.remove();removeEventListener('keydown',key,true);}
 function key(e){if(e.key==='Escape')shut();else if(e.key==='Tab')(document.activeElement===go?no:go).focus();else return;e.preventDefault();e.stopImmediatePropagation();}
-addEventListener('keydown',key,true);go.onclick=()=>{shut();tourStart();};no.onclick=shut;b.addEventListener('click',e=>{if(e.target===b)shut();});go.focus({preventScroll:true});})();
+addEventListener('keydown',key,true);go.onclick=()=>{shut();tourStart();};no.onclick=shut;b.addEventListener('click',e=>{if(e.target===b)shut();});go.focus({preventScroll:true});}})();
 </script>
 </body></html>
