@@ -1150,7 +1150,7 @@ function ahead() {                                            // fetch the next 
 function speak() { talk = 1; setTimeout(ahead, 2500); var p = V.play(); if (p && p.catch) p.catch(function (e) { if (talk === 1 && e.name !== "AbortError") { hush(); if (e.name !== "NotAllowedError") lost(); } }); }
 function lost() { var h = $("hint"); h.textContent = "The voice didn't load. Check the connection."; h.style.opacity = 1; setTimeout(hint, 6000); }
 function makeVoice() {
-    V = new Audio(); V.at = -1; V.preload = "auto"; V.onerror = function () { if (talk) { hush(); V.at = -1; lost(); } };
+    V = new Audio(); V.at = -1; V.muted = muted && !snd; V.preload = "auto"; V.onerror = function () { if (talk) { hush(); V.at = -1; lost(); } };
     V.onended = function () { if (talk !== 1) return; if (idx + 1 < STOPS.length) { talk = 3; rest = .7; } else { over = true; FS.on = 0; V.at = -1; hush(); } };
     V.onpause = function () { if (talk === 1 && !V.ended) hush(); };
 }
@@ -1158,9 +1158,9 @@ function play() {
   shut();
   if (talk) { hush(); return; } hint();
   quiet(); if (!V) makeVoice();
-  if (over && idx === STOPS.length - 1) { over = false; if (!snd && !muted) sound(true); talk = 2; go(0); V.play(); V.pause(); face(); fsShow(); return; }
+  if (over && idx === STOPS.length - 1) { over = false; if (!snd) { muted = false; sound(true); } talk = 2; go(0); V.play(); V.pause(); face(); fsShow(); return; }
   over = false; if (V.at !== idx || V.ended) { V.at = -1; if (isOff) flip(false); cue(); }
-  if (!snd && !muted) sound(true); speak(); if (!here()) { talk = 2; V.pause(); } fsShow();                // the tap itself has to start the sound on an iPhone
+  if (!snd && (!FS.on || !muted)) { muted = false; sound(true); } speak(); if (!here()) { talk = 2; V.pause(); } fsShow();                // the tap itself has to start the sound on an iPhone
   face();
 }
 function voice(dt) {                                          // called every frame: start on arrival, switch with the words, move on at the end
@@ -1282,7 +1282,8 @@ var SOFT = {"soft": [[0.0, 0.055], [0.065, 0.055], [0.13, 0.055], [0.195, 0.055]
 // ---------- turning the sound on: always from a tap, off again with the same button
 var AC = null, SNG = null, snd = false, muted = false, sndAt = 0, lvl = -1, off_ = 0;
 function sound(v) {
-  var C = window.AudioContext || window.webkitAudioContext, b = document.getElementById("snd"); if (!C) return; snd = v; clearTimeout(off_); b.setAttribute("aria-pressed", String(v));
+  var C = window.AudioContext || window.webkitAudioContext, b = document.getElementById("snd"); if (!C) return; snd = v; clearTimeout(off_); b.setAttribute("aria-pressed", String(v)); b.title = v ? "Turn the sound off" : "Turn the sound on, best with headphones"; b.className = !v && muted ? "still" : ""; if (V) V.muted = !v && muted;      // off means everything, Magellan too
+ 
   if (v) {
     if (!AC) { AC = new C(); var x = new XMLHttpRequest(); x.open("GET", "sound/soft.wav"); x.responseType = "arraybuffer"; x.onload = function () { AC.decodeAudioData(x.response, function (d) { SNG = Sound(AC, d, SOFT); SNG.out.gain.value = 0; lvl = -1; SNG.hum(.34, AC.currentTime, 1.2); }, function () {}); }; x.send(); }
     AC.resume(); EAR = function (k, e) { if (!SNG || AC.state !== "running") return; var w = talk === 1 || HL.say && V && !V.paused && !V.ended ? .36 : 1; if (w !== lvl) { lvl = w; SNG.level(w, w < 1 ? .3 : .7); } if (k === "bolt") SNG.bolt(e); else { var n = AC.currentTime; if (n - sndAt < .028) return; sndAt = n; SNG.frame(e); } };
@@ -1304,7 +1305,7 @@ function sign() { var h = $("hint"); h.textContent = "Drag to look. Hold to heat
 // ---------- high definition: two taps on the speaker, no setting to find
 var HD = 0, tapAt = -9, flashT = 0;
 function setHD(v) { HD = v ? 1 : 0; if (HD) q = 1; fN = fT = 0; var n = document.getElementById("hd"); if (!n) { n = document.createElement("span"); n.id = "hd"; n.setAttribute("role", "status"); cv.parentNode.appendChild(n); } n.textContent = HD ? "HD" : "HD off"; n.className = "on"; clearTimeout(flashT); flashT = setTimeout(function () { n.className = ""; }, 900); document.getElementById("snd").setAttribute("data-hd", HD); }
-document.getElementById("snd").onclick = function () { var n = Date.now(); if (n - tapAt < 380) { tapAt = -9; sound(!snd); setHD(!HD); return; } tapAt = n; muted = snd; sound(!snd); if (muted) quiet(); };
+document.getElementById("snd").onclick = function () { var n = Date.now(); if (n - tapAt < 380) { tapAt = -9; sound(!snd); if (snd) muted = false; setHD(!HD); return; } tapAt = n; muted = snd; sound(!snd); if (muted) quiet(); };
 // ---------- electrons circle the tour button until someone presses it
 var ORBT = null;
 (function () {

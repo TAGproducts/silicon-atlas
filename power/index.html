@@ -395,7 +395,7 @@ h2{font-size:28px;letter-spacing:.01em;background:linear-gradient(180deg,#fff 30
 /* The chip tour, full screen over the map. It loads only when picked under "Take the tour" or in the search. Keep this block and the few CHIPT marks below. */
 window.CHIPT={on:false};
 CHIPT.open=function(name,link){if(CHIPT.on)return;var d=document.createElement('div'),f=document.createElement('iframe'),b=document.createElement('button');
- d.id='chipt';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');d.setAttribute('aria-label','Inside a power chip');f.title='Inside a power chip';f.src='../chip-tour/?v=7';f.allow='fullscreen; autoplay';f.setAttribute('allowfullscreen','');b.type='button';b.textContent='\u2039 Back to '+name;b.onclick=CHIPT.back;
+ d.id='chipt';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');d.setAttribute('aria-label','Inside a power chip');f.title='Inside a power chip';f.src='../chip-tour/?v=8';f.allow='fullscreen; autoplay';f.setAttribute('allowfullscreen','');b.type='button';b.textContent='\u2039 Back to '+name;b.onclick=CHIPT.back;
  d.appendChild(f);d.appendChild(b);document.body.appendChild(d);CHIPT.on=true;CHIPT.pushed=false;if(!link)try{history.pushState(history.state,'');CHIPT.pushed=true;}catch(e){CHIPT.pushed=false;}b.focus();};
 CHIPT.hide=function(){var d=document.getElementById('chipt');if(d)d.parentNode.removeChild(d);CHIPT.on=false;};
 CHIPT.back=function(){if(!CHIPT.on)return;if(CHIPT.pushed)history.back();else CHIPT.hide();};
