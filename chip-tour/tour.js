@@ -1116,11 +1116,23 @@ if (CH.length < 2) $("tabs").style.display = "none";
 })();
 $("prev").onclick = function () { go(idx - 1); }; $("next").onclick = function () { go(idx + 1); }; $("on").onclick = function () { flip(false); }; $("off").onclick = function () { flip(true); };
 $("names").onclick = function () { named = !named; this.setAttribute("aria-pressed", String(named)); if (!named) paint(); };
-function full(v) { $("stage").className = v ? "full" : ""; $("full").setAttribute("aria-pressed", String(v)); $("full").setAttribute("aria-label", v ? "Show the text" : "Hide the text for a bigger view"); if (!v) level(STOPS[idx]); }
-$("full").onclick = function () { full($("stage").className !== "full"); };
+function full(v) { $("stage").className = v ? "full" : ""; $("full").setAttribute("aria-pressed", String(v)); $("full").setAttribute("aria-label", v ? "Leave full screen" : "Full screen"); if (!v) level(STOPS[idx]); }
+// ---------- the walkthrough fills the screen: the full screen button presses itself, the view grows, and the button glows once more to show the way back
+var FS = { on: 0, t: 0, g: 0, real: 0 };
+function fsEl() { return document.fullscreenElement || document.webkitFullscreenElement || null; }
+function fsIn() { var d = document.documentElement, f = d.requestFullscreen || d.webkitRequestFullscreen, p; if (!f || fsEl()) return; try { p = f.call(d); if (p && p.catch) p.catch(function () {}); } catch (e) {} }      // where a browser says no, the picture still fills the window
+function fsOut() { var f = document.exitFullscreen || document.webkitExitFullscreen, p; if (!f || !fsEl()) return; try { p = f.call(document); if (p && p.catch) p.catch(function () {}); } catch (e) {} }
+function isFull() { return $("stage").className === "full"; }
+function fsGlow() { var b = $("full"); clearTimeout(FS.g); b.classList.remove("press"); b.classList.remove("glow"); void b.offsetWidth; b.classList.add("glow"); FS.g = setTimeout(function () { b.classList.remove("glow"); }, 3600); }
+function fsShow() {                                           // once per walkthrough; a pause or leaving full screen doesn't bring it back
+  if (FS.on) return; FS.on = 1; if (isFull()) { fsIn(); fsGlow(); return; } var b = $("full"); clearTimeout(FS.t); b.classList.remove("glow"); b.classList.add("press");
+  FS.t = setTimeout(function () { FS.t = 0; b.classList.remove("press"); if (!talk || isFull()) return; full(true); fsIn(); fsGlow(); }, 950);      // browsers take this as part of the tap for about a second
+}
+$("full").onclick = function () { clearTimeout(FS.t); FS.t = 0; this.classList.remove("press"); this.classList.remove("glow"); if (isFull()) { full(false); fsOut(); } else { full(true); fsIn(); } };
+["fullscreenchange", "webkitfullscreenchange"].forEach(function (n) { document.addEventListener(n, function () { if (fsEl()) FS.real = 1; else if (FS.real) { FS.real = 0; $("full").classList.remove("glow"); if (isFull()) full(false); } }); });
 $("about").onclick = function () { hush(); $("sheet").hidden = false; $("close").focus(); }; $("close").onclick = function () { $("sheet").hidden = true; $("about").focus(); };
 window.addEventListener("keydown", function (e) {
-  if (e.key === "Escape") { if ($("sheet").hidden) { try { if (parent !== window && parent.CHIPT) parent.CHIPT.back(); } catch (x) {} } $("sheet").hidden = true; return; } if (!$("sheet").hidden || e.target.tagName === "BUTTON" && (e.key === " " || e.key === "Enter")) return;
+  if (e.key === "Escape") { if ($("sheet").hidden && isFull()) { full(false); fsOut(); return; } if ($("sheet").hidden) { try { if (parent !== window && parent.CHIPT) parent.CHIPT.back(); } catch (x) {} } $("sheet").hidden = true; return; } if (!$("sheet").hidden || e.target.tagName === "BUTTON" && (e.key === " " || e.key === "Enter")) return;
   if (e.key === "ArrowRight" || e.key === "PageDown") go(idx + 1); else if (e.key === "ArrowLeft" || e.key === "PageUp") go(idx - 1); else if (e.key === " ") flip(!isOff); else if (e.key === "a") want.a -= 8; else if (e.key === "d") want.a += 8; else if (e.key === "w") want.p += 6; else if (e.key === "s") want.p -= 6; else if (e.key === "-" || e.key === "_") zoom = Math.max(ZMIN, zoom / 1.15); else if (e.key === "=" || e.key === "+") zoom = Math.min(2.2, zoom * 1.15); else return; e.preventDefault();
 });
 cv.addEventListener("webglcontextlost", function (e) { e.preventDefault(); hush(); $("wait").style.display = "block"; $("wait").textContent = "The phone ran short of memory. Reload the page to go on."; });
@@ -1139,16 +1151,16 @@ function speak() { talk = 1; setTimeout(ahead, 2500); var p = V.play(); if (p &&
 function lost() { var h = $("hint"); h.textContent = "The voice didn't load. Check the connection."; h.style.opacity = 1; setTimeout(hint, 6000); }
 function makeVoice() {
     V = new Audio(); V.at = -1; V.preload = "auto"; V.onerror = function () { if (talk) { hush(); V.at = -1; lost(); } };
-    V.onended = function () { if (talk !== 1) return; if (idx + 1 < STOPS.length) { talk = 3; rest = .7; } else { over = true; V.at = -1; hush(); } };
+    V.onended = function () { if (talk !== 1) return; if (idx + 1 < STOPS.length) { talk = 3; rest = .7; } else { over = true; FS.on = 0; V.at = -1; hush(); } };
     V.onpause = function () { if (talk === 1 && !V.ended) hush(); };
 }
 function play() {
   shut();
   if (talk) { hush(); return; } hint();
   quiet(); if (!V) makeVoice();
-  if (over && idx === STOPS.length - 1) { over = false; talk = 2; go(0); V.play(); V.pause(); face(); return; }
+  if (over && idx === STOPS.length - 1) { over = false; if (!snd && !muted) sound(true); talk = 2; go(0); V.play(); V.pause(); face(); fsShow(); return; }
   over = false; if (V.at !== idx || V.ended) { V.at = -1; if (isOff) flip(false); cue(); }
-  speak(); if (!here()) { talk = 2; V.pause(); }                // the tap itself has to start the sound on an iPhone
+  if (!snd && !muted) sound(true); speak(); if (!here()) { talk = 2; V.pause(); } fsShow();                // the tap itself has to start the sound on an iPhone
   face();
 }
 function voice(dt) {                                          // called every frame: start on arrival, switch with the words, move on at the end
@@ -1282,7 +1294,9 @@ var OPEN = null, OPENV = 1;
 function opening(force) {
   var s; try { s = window.sessionStorage && sessionStorage.getItem("chipOpen"); } catch (e) {} if (!OPENV || calm || s && !force || location.hash && !force || OPEN) return false;
   var v = document.createElement("video"), b = document.createElement("button"), box = document.createElement("div"), pic = cv.parentNode; box.id = "open"; v.muted = true; v.defaultMuted = true; v.playsInline = true; v.setAttribute("playsinline", ""); v.setAttribute("muted", ""); v.setAttribute("aria-hidden", "true"); v.preload = "auto"; v.src = "open/opening.mp4"; b.type = "button"; b.textContent = "Skip"; box.appendChild(v); box.appendChild(b); pic.appendChild(box); OPEN = { box: box, v: v, t0: Date.now(), on: 0 };
-  v.addEventListener("playing", function () { if (OPEN) { OPEN.on = 1; try { sessionStorage.setItem("chipOpen", "1"); } catch (e) {} } }); v.addEventListener("ended", function () { AV.n = 159 / 24; AV.wv = -.01; AV.wt = .6; AV.s = AV.s || "home"; shut(); });      // he goes on with the very wave the film ends on v.addEventListener("error", shut); box.onclick = shut; var p = v.play(); if (p && p.catch) p.catch(function () { shut(); }); setTimeout(function () { if (OPEN && !OPEN.on) shut(); }, 6000);
+  v.addEventListener("playing", function () { if (OPEN) { OPEN.on = 1; try { sessionStorage.setItem("chipOpen", "1"); } catch (e) {} } }); v.addEventListener("ended", function () { AV.n = 159 / 24; AV.wv = -.01; AV.wt = .6; AV.s = AV.s || "home"; shut(); });
+  // the live astronaut goes on with the very wave the film ends on
+  v.addEventListener("error", shut); box.onclick = shut; var p = v.play(); if (p && p.catch) p.catch(function () { shut(); }); setTimeout(function () { if (OPEN && !OPEN.on) shut(); }, 6000);
   $("hint").style.opacity = 0; return true;
 }
 function shut() { if (!OPEN) return; var o = OPEN; OPEN = null; o.v.pause(); o.box.className = "gone"; setTimeout(function () { o.v.removeAttribute("src"); o.v.load(); if (o.box.parentNode) o.box.parentNode.removeChild(o.box); }, 700); sign(); }
