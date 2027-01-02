@@ -398,7 +398,7 @@ h2{font-size:28px;letter-spacing:.01em;background:linear-gradient(180deg,#fff 30
 window.CHIPT={on:false,ids:{sicdie:1,igbt:1,sic:1,gan:1,stakpak:1}};
 CHIPT.btn=function(k){return CHIPT.ids[k]?'<button type="button" id="chiptbtn"><i></i>See inside a chip</button>':'';};
 CHIPT.open=function(name,link){if(CHIPT.on)return;var d=document.createElement('div'),f=document.createElement('iframe'),b=document.createElement('button');
- d.id='chipt';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');d.setAttribute('aria-label','Inside a power chip');f.title='Inside a power chip';f.src='chip-tour/?v=5';b.type='button';b.textContent='\u2039 Back to '+name;b.onclick=CHIPT.back;
+ d.id='chipt';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');d.setAttribute('aria-label','Inside a power chip');f.title='Inside a power chip';f.src='chip-tour/?v=6';b.type='button';b.textContent='\u2039 Back to '+name;b.onclick=CHIPT.back;
  d.appendChild(f);d.appendChild(b);document.body.appendChild(d);CHIPT.on=true;CHIPT.pushed=false;if(!link)try{history.pushState(history.state,'');CHIPT.pushed=true;}catch(e){CHIPT.pushed=false;}b.focus();};
 CHIPT.hide=function(){var d=document.getElementById('chipt');if(d)d.parentNode.removeChild(d);CHIPT.on=false;var b=document.getElementById('chiptbtn');if(b)b.focus();};
 CHIPT.back=function(){if(!CHIPT.on)return;if(CHIPT.pushed)history.back();else CHIPT.hide();};

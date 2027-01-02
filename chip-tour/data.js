@@ -16,11 +16,11 @@ var DESIGNS = [
     labels: [["Contact", [0, 14, -7.2], "The metal where electrons enter."],
              ["Source", [-6, 14, -6.1], "Silicon packed with spare electrons, ready to flow."],
              ["Gate, behind glass", [9, 13, -16], "The same copper-colored gate, seen through its glass wall."]] },
-  { flow: ["trench"], key: "t3", at: 7.62, name: "The channel", cam: [2.4, 0.8, -27.7], yaw: 10, lat: [-26, 54], look: [0, 16],
+  { flow: ["trench"], key: "t3", at: 7.62, name: "The channel", cam: [2.4, 0.8, -27.7], yaw: 10, lat: [-26, 54], look: [0, 8.4],
     on: "The gate pulls electrons tight against the glass. That thin falling sheet is the channel, and it's the only way through.",
     off: "With the gate off, the sheet is gone and nothing crosses.",
     labels: [["Channel", [-8.5, 17, -16], "A sheet of electrons far thinner in a real chip than it looks here."],
-             ["Visitor", [-2.6, 9, -27.8], "About 5 foot 9, with one micron stretched to 66 feet."],
+             ["Visitor", [-2.02, 9, -29.1], "About 5 foot 9, with one micron stretched to 66 feet.", "s"],
              ["Contact", [0, 30, -7.2], "The metal where electrons enter."]] },
   { flow: ["trench"], key: "t4", at: 7.14, name: "The corner", cam: [12, -14.5, -34], yaw: 4, lat: [-36, 44], look: [0, 15],
     on: "Past the channel, electrons round the corner, spread out through the drift layer and fall toward the bottom of the chip.",
@@ -30,7 +30,7 @@ var DESIGNS = [
              ["Gate", [14, -1.9, -22], "Its voltage opens and closes the switch."]] }
  ] },
  { id: "hv", name: "Side by side", stops: [
-  { key: "h1", at: 10.26, world: "hv", name: "Planar or superjunction", cam: [12, -105, -96], yaw: 0, lat: [-28, 52], look: [0, 25],
+  { key: "h1", demo: 1, at: 10.26, world: "hv", name: "Planar or superjunction", cam: [12, -105, -96], yaw: 0, lat: [-28, 52], look: [0, 25],
     flow: ["planar"], kon: "h1planar-on", koff: "h1planar-off", shape: "h1planar", b: { kon: "h1sj-on", koff: "h1sj-off", shape: "h1sj", flow: ["sj"], key: "h1sj" },
     on: "Two ways to build a 600-volt switch, seen from the same spot. Deep columns let the superjunction pack in more charge, so it carries far more current. Drag the divider.",
     off: "Both hold back 600 volts. In the planar design the lines crowd near the top. The superjunction's columns space them almost evenly, top to bottom.",
